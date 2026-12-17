@@ -1,6 +1,6 @@
 # Spec: Labour care (the WHO Labour Care Guide)
 
-Status: **draft, waiting for the project owner's approval.** Written on 17 Dec 2026. Nothing is built. It is written for contract 1 of the O4 module contract. The clinical rules table below is to be approved line by line.
+Status: **draft, waiting for the project owner's approval. Its three questions are answered (17 Dec 2026).** Written on 17 Dec 2026. Nothing is built. It is written for contract 1 of the O4 module contract. The clinical rules table below is to be approved line by line.
 
 ## Purpose
 
@@ -16,7 +16,9 @@ Every clinical value here was read on 17 Dec 2026 from **WHO labour care guide: 
 
 Published papers were also searched (PubMed). They describe the first draft of the Guide, whose alert values differ from the final one in two rows (amniotic fluid and fetal position), so they are not used as a source for any value.
 
-## Three questions for the project owner
+## Three questions for the project owner: answered
+
+**Answered on 17 Dec 2026: the recommended way in each.** The missing concepts and a "Labour care" encounter type are added to the test backend as dictionary entries, through its ordinary API, as test data. A value that meets an alert is saved at once, and the missing plan stays visible. A quiet "due" mark is shown. Each question is kept below with its reasons. The scenarios, the clinical rules table and the "Not verified" list are not yet approved.
 
 ### 1. The test backend has no words for most of what the Guide records. May they be added to its dictionary?
 
@@ -214,7 +216,7 @@ They run on a site built with this module, against the test backend with its mad
 22. **Another shift.** A second user opening the same chart sees the same record; an entry she makes carries her initials in its column.
 23. **A setting is missing.** On a site where the concept for FHR is not set, the screen names that setting and does not offer to start a record.
 
-### Due (only if question 3 is answered A)
+### Due
 
 24. **Due appears and goes.** FHR recorded at 06:00 in the first stage: the clock at 06:29 shows no mark; at 06:31 the next empty FHR cell reads "due"; recording FHR removes it. In the second stage the interval is 5 minutes for FHR and 15 for contractions. Rows whose second-stage interval is "not stated" show no "due" in the second stage.
 
