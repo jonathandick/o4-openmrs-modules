@@ -1,6 +1,6 @@
 # Spec: Labour care (the WHO Labour Care Guide)
 
-Status: **draft, waiting for the project owner's approval. Its three questions are answered (17 Dec 2026).** Written on 17 Dec 2026. Nothing is built. It is written for contract 1 of the O4 module contract. The clinical rules table below is to be approved line by line.
+Status: **approved by the project owner on 17 Dec 2026:** its 24 scenarios and its clinical rules table, as written, and the recommended way in each of its three questions. Written on 17 Dec 2026. Nothing is built. It is written for contract 1 of the O4 module contract.
 
 ## Purpose
 
@@ -18,7 +18,7 @@ Published papers were also searched (PubMed). They describe the first draft of t
 
 ## Three questions for the project owner: answered
 
-**Answered on 17 Dec 2026: the recommended way in each.** The missing concepts and a "Labour care" encounter type are added to the test backend as dictionary entries, through its ordinary API, as test data. A value that meets an alert is saved at once, and the missing plan stays visible. A quiet "due" mark is shown. Each question is kept below with its reasons. The scenarios, the clinical rules table and the "Not verified" list are not yet approved.
+**Answered on 17 Dec 2026: the recommended way in each.** The missing concepts and a "Labour care" encounter type are added to the test backend as dictionary entries, through its ordinary API, as test data. A value that meets an alert is saved at once, and the missing plan stays visible. A quiet "due" mark is shown. Each question is kept below with its reasons. The scenarios and the clinical rules table were approved the same day.
 
 ### 1. The test backend has no words for most of what the Guide records. May they be added to its dictionary?
 
@@ -96,7 +96,7 @@ The page they were drawn from is [mockups/mockups.html](mockups/mockups.html).
 
 ## The clinical rules
 
-To be approved line by line. "How often" is what the manual says for an observation that is within its normal range. Where the manual gives one interval and does not name the stage, the second-stage cell says "not stated".
+Approved as written on 17 Dec 2026. "How often" is what the manual says for an observation that is within its normal range. Where the manual gives one interval and does not name the stage, the second-stage cell says "not stated".
 
 ### Starting and ending
 
@@ -143,7 +143,7 @@ To be approved line by line. "How often" is what the manual says for an observat
 | C5  | Alert when dilatation remains at 9 cm for 2 or more hours.                                                | Table 6; Fig. 1 |
 | C6  | Second stage: alert when birth is not completed 3 hours from its start in a nulliparous woman, 2 hours in a multiparous woman. | Table 6 |
 
-How the module reads C1 to C5, which is its own reading and is for approval: the clock for a dilatation starts at the first examination that found it. The alert is raised when a later examination finds the same dilatation at or after the limit. It is not raised by the clock alone between examinations, because the Guide's wording is "remains at", which only an examination can show. For C6 the clock starts at "pushing began", and the alert is raised by the clock, since the birth not having happened needs no examination. "Nulliparous" is parity 0 as entered at the start.
+How the module reads C1 to C5, which is its own reading, approved with the table: the clock for a dilatation starts at the first examination that found it. The alert is raised when a later examination finds the same dilatation at or after the limit. It is not raised by the clock alone between examinations, because the Guide's wording is "remains at", which only an examination can show. For C6 the clock starts at "pushing began", and the alert is raised by the clock, since the birth not having happened needs no examination. "Nulliparous" is parity 0 as entered at the start.
 
 ## What the module never does
 
@@ -276,7 +276,7 @@ Nothing is compared with O3 or with either implementer's module. The checks are 
 
 ## Not verified
 
-The project owner is asked to confirm or correct each.
+Items 1 to 4 are readings that are part of the clinical rules table, which was approved as written on 17 Dec 2026; they stay listed here because the manual does not settle them, and the project owner can overturn any of them. Items 5 to 7 are not clinical rules.
 
 1. **How often the woman's observations and supportive care are recorded in the second stage.** The manual gives one interval for each (4 hours; 1 hour) and names no stage. The table says "not stated", and the module shows no "due" for them in the second stage.
 2. **Urine.** The Guide prints "P++, A++". The manual's plan column says "If P++, A++ or more", read here as "++ or more" for both. The manual's list of normal values names protein only ("Negative, Trace or +"); the scale for acetone is assumed to be the dipstick's.
