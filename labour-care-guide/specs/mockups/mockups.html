@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labour care mockups</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4f4f4;--page:#e8e8e8;--card:#fff;--ink:#161616;--ink2:#525252;--line:#e0e0e0;--blue:#0f62fe;--red:#da1e28;--redbg:#fff1f1;--teal:#005d5d;--bar:#161616;--note:#fcf4d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.35 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif}
+.intro{max-width:1280px;margin:0 auto;padding:24px 16px 8px}
+.intro h1{font-size:28px;font-weight:400;margin:0 0 8px}
+.intro p{margin:4px 0;color:var(--ink2);max-width:75ch}
+h2.cap{max-width:1280px;margin:32px auto 8px;padding:0 16px;font-size:16px;font-weight:600}
+.scroll{overflow-x:auto;padding:0 16px 8px}
+.screen{width:1280px;margin:0 auto;background:var(--bg);border:1px solid #c6c6c6;position:relative;overflow:hidden}
+.top{background:var(--bar);color:#fff;height:48px;display:flex;align-items:center;padding:0 16px;gap:16px}
+.top b{font-weight:600}.top span{margin-left:auto;color:#c6c6c6;font-size:12px}
+.synth{background:var(--note);border-bottom:1px solid #f1c21b;padding:4px 16px;font-size:12px}
+.banner{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:16px;align-items:center}
+.av{width:48px;height:48px;background:#d0e2ff;display:grid;place-items:center;font-weight:600;color:#0043ce}
+.banner .n{font-size:18px;font-weight:600}.banner .d{color:var(--ink2);font-size:12px}
+.body{display:flex;min-height:560px}
+.nav{width:200px;background:var(--card);border-right:1px solid var(--line);padding:8px 0;flex:none}
+.nav div{padding:9px 16px;color:var(--ink2)}
+.nav .on{color:var(--ink);font-weight:600;border-left:4px solid var(--teal);background:#e8e8e8;padding-left:12px}
+.main{flex:1;padding:16px;min-width:0}
+.main h3{font-size:20px;font-weight:400;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);padding:16px;margin-bottom:12px}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:11px 48px 11px 16px;border:0;font:inherit}
+.btn.sec{background:#393939}.btn.ghost{background:none;color:var(--blue);padding-right:16px}
+.btn.off{background:#c6c6c6;color:#8d8d8d}
+.kv{display:flex;flex-wrap:wrap;gap:8px 32px}.kv div span{display:block;color:var(--ink2);font-size:12px}
+.alerts{border:1px solid var(--red);border-left:4px solid var(--red);background:var(--redbg);padding:12px 16px;margin-bottom:12px}
+.alerts b{display:block;margin-bottom:4px}.alerts li{margin:2px 0}.alerts ul{margin:4px 0 6px;padding-left:18px}
+.alerts small{color:var(--ink2)}
+table.g{border-collapse:collapse;width:100%;background:var(--card);font-size:12px;table-layout:fixed}
+.g th,.g td{border:1px solid var(--line);height:26px;text-align:center;padding:0 2px;font-weight:400}
+.g th.r{text-align:left;padding-left:8px;width:150px}.g td.a{width:86px;color:var(--ink2);font-size:11px}
+.g tr.sec th{background:#e0e0e0;text-align:left;padding-left:8px;font-weight:600;letter-spacing:.3px}
+.g tr.t th{background:#f4f4f4;font-weight:600}
+.g td.al{color:var(--red);font-weight:600;background:var(--redbg)}
+.g td.al i{font-style:normal;border:1.5px solid var(--red);border-radius:10px;padding:0 5px}
+.g td.vd{color:#8d8d8d;text-decoration:line-through}
+.g td.due{background:#edf5ff;color:#0043ce;font-size:10px}
+.g td.s2{background:#f6f2ff}
+.legend{font-size:12px;color:var(--ink2);margin-top:8px}
+.panel{position:absolute;top:48px;right:0;bottom:0;width:420px;background:var(--card);border-left:1px solid #8d8d8d;box-shadow:-4px 0 12px rgba(0,0,0,.15);display:flex;flex-direction:column}
+.panel .h{background:#e0e0e0;padding:12px 16px;font-weight:600;display:flex;justify-content:space-between}
+.panel .c{padding:12px 16px;flex:1;overflow:hidden}
+.panel .f{display:flex}.panel .f .btn{flex:1;padding:14px 16px}
+label{display:block;font-size:12px;color:var(--ink2);margin:10px 0 4px}
+.in{background:#f4f4f4;border-bottom:1px solid #8d8d8d;padding:9px 12px;min-height:38px}
+.in.bad{outline:2px solid var(--red);outline-offset:-2px}
+.row{display:flex;gap:12px}.row>div{flex:1}
+.seg{display:flex}.seg span{flex:1;border:1px solid #8d8d8d;padding:8px 4px;text-align:center;margin-left:-1px}
+.seg .on{background:#161616;color:#fff}
+.msg{color:var(--red);font-size:12px;margin-top:4px}
+.sub{font-weight:600;margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.dim{opacity:.45}
+</style>
+</head>
+<body>
+<div class="intro">
+<h1>Labour care: mockups</h1>
+<p>Drawn before anything is built, to judge the layout and the wording. The woman, her record and every value are made up. The chart around the record is a rough stand-in for the O3 patient chart. Alert values are the "Alert" column of the WHO Labour Care Guide (user's manual, 2020).</p>
+</div>
+<div id="out"></div>
+<script>
+const P={n:'Mary Example',d:'Female · 27 yrs · 14 Mar 1999 · ID 100GEJ (made up)'};
+const times=['06:00','06:30','07:00','07:30','08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30'];
+// rows: [label, alert text, values by column index]; "!" prefix = alert, "~" = struck through, "?" = due
+const full=[
+ ['SUPPORTIVE CARE'],
+ ['Companion','N',{0:'Y',2:'Y',4:'Y',6:'Y',8:'Y'}],
+ ['Pain relief','N',{0:'D',2:'D',4:'Y',6:'Y',8:'Y'}],
+ ['Oral fluid','N',{0:'Y',2:'Y',4:'Y',6:'!N',8:'Y'}],
+ ['Posture','SP',{0:'MO',2:'MO',4:'MO',6:'!SP',8:'MO'}],
+ ['BABY'],
+ ['Baseline FHR','<110, ≥160',{0:'140',1:'138',2:'142',3:'136',4:'144',5:'140',6:'138',7:'134',8:'128',9:'!104',10:'?due'}],
+ ['FHR deceleration','L',{0:'N',1:'N',2:'N',3:'N',4:'N',5:'N',6:'N',7:'E',8:'E',9:'!L'}],
+ ['Amniotic fluid','M+++, B',{0:'I',8:'C'}],
+ ['Fetal position','P, T',{0:'A',8:'A'}],
+ ['Caput','+++',{0:'0',8:'+'}],
+ ['Moulding','+++',{0:'0',8:'+'}],
+ ['WOMAN'],
+ ['Pulse','<60, ≥120',{0:'88',8:'96'}],
+ ['Systolic BP','<80, ≥140',{0:'120',8:'128'}],
+ ['Diastolic BP','≥90',{0:'80',8:'84'}],
+ ['Temperature °C','<35.0, ≥37.5',{0:'36.5',8:'36.9'}],
+ ['Urine','P++, A++',{0:'P– A–',8:'P– A+'}],
+ ['LABOUR PROGRESS'],
+ ['Contractions per 10 min','≤2, >5',{0:'3',1:'3',2:'3',3:'3',4:'4',5:'4',6:'4',7:'4',8:'4',9:'4',10:'?due'}],
+ ['Duration of contractions (s)','<20, >60',{0:'40',1:'40',2:'40',3:'45',4:'40',5:'45',6:'50',7:'50',8:'50',9:'50'}],
+ ['Cervix (cm)','5 ≥6h · 6 ≥5h · 7 ≥3h · 8 ≥2.5h · 9 ≥2h',{0:'5',8:'7'}],
+ ['Descent (fifths)','none',{0:'4/5',8:'3/5'}],
+ ['SHARED DECISIONS'],
+ ['Assessment and plan','',{0:'✎',6:'✎',9:'—'}],
+ ['Initials','',{0:'LA',1:'LA',2:'LA',3:'LA',4:'LA',5:'GP',6:'GP',7:'GP',8:'GP',9:'GP'}]];
+function grid(mode){ // 'first' = only column 0; 'full'; 'void' = full with a struck value
+ let h='<table class="g"><tr class="t"><th class="r">Time</th><td class="a">Alert</td>'+times.map(t=>'<th>'+t+'</th>').join('')+'</tr>';
+ for(const r of full){
+  if(r.length==1){h+='<tr class="sec"><th colspan="'+(times.length+2)+'">'+r[0]+'</th></tr>';continue}
+  h+='<tr><th class="r">'+r[0]+'</th><td class="a">'+r[1]+'</td>';
+  times.forEach((t,i)=>{let v=r[2][i]||'';
+   if(mode=='first'&&i>0)v=(i==1&&(r[0]=='Baseline FHR'||r[0].startsWith('Contractions')))?'?due':'';
+   if(mode=='first'&&v=='✎')v='✎';
+   let c='';
+   if(mode=='void'&&r[0]=='Baseline FHR'&&i==9){h+='<td class="vd">104</td>';return}
+   if(mode=='void'&&r[0]=='FHR deceleration'&&i==9){h+='<td>N</td>';return}
+   if(v[0]=='!'){c='al';v='<i>'+v.slice(1)+'</i>'}else if(v[0]=='?'){c='due';v=v.slice(1)}
+   h+='<td class="'+c+'">'+v+'</td>'});
+  h+='</tr>'}
+ return h+'</table><div class="legend"><span style="color:var(--red);font-weight:600">Red, circled</span>: meets the Guide\'s "Alert" column. <span style="color:#0043ce">due</span>: the Guide\'s interval since the last recording has passed. <s>Struck through</s>: entered in error, kept on the record. ✎: an assessment and plan is written; choose it to read.</div>'}
+function shell(inner,extra){return '<div class="top"><b>OpenMRS</b><div>Maternity Ward</div><span>Lucy Atieno (made up) · Midwife</span></div><div class="synth">Mockup. Synthetic data only: this woman and every value are made up.</div><div class="banner"><div class="av">ME</div><div><div class="n">'+P.n+'</div><div class="d">'+P.d+'</div></div></div><div class="body"><div class="nav"><div>Patient Summary</div><div>Vitals &amp; Biometrics</div><div>Medications</div><div>Results</div><div>Visits</div><div>Allergies</div><div>Conditions</div><div class="on">Labour care</div><div>Attachments</div></div><div class="main">'+inner+'</div></div>'+(extra||'')}
+const head=(now,extra)=>'<h3>Labour care</h3><div class="card"><div class="kv"><div><span>Parity</span>1</div><div><span>Labour onset</span>Spontaneous</div><div><span>Active labour diagnosed</span>12 Dec 2026, 06:00 (5 cm)</div><div><span>Ruptured membranes</span>'+(extra?'12 Dec 2026, 09:40':'No')+'</div><div><span>Risk factors</span>None recorded</div><div><span>Time now</span>'+now+'</div></div></div>';
+const btns='<div style="margin:0 0 12px"><span class="btn">Record observations</span> <span class="btn sec">Assessment and plan</span></div>';
+const alertBox='<div class="alerts"><b>2 observations meet the Guide\'s alert criteria</b><ul><li>Baseline FHR 104 at 10:30 (alert: &lt;110, ≥160)</li><li>FHR deceleration: Late at 10:30 (alert: L)</li></ul>Alert the senior midwife or doctor and record the assessment and action taken. <span style="color:var(--blue)">Record assessment and plan</span><br><small>No assessment and plan has been recorded since 10:30. Earlier alerts with a plan recorded: Oral fluid N and Posture SP at 09:00.</small></div>';
+const startPanel='<div class="panel"><div class="h"><span>Start labour care record</span><span>✕</span></div><div class="c"><p style="margin:0 0 4px;color:var(--ink2)">The Guide is started when the woman is in the active first stage of labour: cervix 5 cm or more.</p><label>Active labour diagnosed: date and time</label><div class="row"><div class="in">12 Dec 2026</div><div class="in">06:00</div></div><label>Cervical dilatation at diagnosis (cm)</label><div class="in bad">4</div><div class="msg">The Labour Care Guide starts at 5 cm or more. This record cannot be started at 4 cm.</div><label>Parity</label><div class="in">1</div><label>Labour onset</label><div class="seg"><span class="on">Spontaneous</span><span>Induced</span></div><label>Ruptured membranes</label><div class="seg"><span class="on">No</span><span>Yes</span><span>Unknown</span></div><label>Risk factors</label><div class="in" style="min-height:64px"></div></div><div class="f"><span class="btn sec">Cancel</span><span class="btn off">Start record</span></div></div>';
+const entryPanel='<div class="panel"><div class="h"><span>Record observations</span><span>✕</span></div><div class="c"><div class="row"><div><label>Time of observation</label><div class="in">10:30</div></div><div><label>Recorded by</label><div class="in">Grace Példa (GP)</div></div></div><p style="margin:8px 0 0;font-size:12px;color:var(--ink2)">Fill in only what was observed. Empty fields are not saved.</p><div class="sub">Baby</div><div class="row"><div><label>Baseline FHR (bpm)</label><div class="in bad">104</div><div class="msg">Alert: &lt;110, ≥160</div></div><div><label>FHR deceleration</label><div class="seg"><span>N</span><span>E</span><span class="on" style="background:var(--red)">L</span><span>V</span></div><div class="msg">Alert: L (late)</div></div></div><div class="sub">Labour progress</div><div class="row"><div><label>Contractions per 10 min</label><div class="in">4</div></div><div><label>Duration (seconds)</label><div class="in">50</div></div></div><div class="sub dim">Woman · Supportive care · Vaginal examination</div><p class="dim" style="font-size:12px;margin:4px 0">Closed. Last recorded 10:00.</p><div class="alerts" style="margin-top:12px"><b>2 values meet the Guide\'s alert criteria</b>Check the values. If they are right, save, alert the senior midwife or doctor, and record the assessment and action taken.</div></div><div class="f"><span class="btn sec">Cancel</span><span class="btn">Save</span></div></div>';
+const voidPanel='<div class="panel"><div class="h"><span>Entered in error</span><span>✕</span></div><div class="c"><p style="margin:0 0 8px">Baseline FHR <b>104</b> bpm, observed 10:30, recorded by GP at 10:32.</p><p style="color:var(--ink2);margin:0 0 8px">The entry is not deleted. It stays on the record, struck through, with your name, the time and your reason. Enter the right value as a new observation.</p><label>Reason (required)</label><div class="in" style="min-height:64px">Typed 104, counted 140. Recounted with the woman\'s pulse.</div><label>Correct value now? (optional)</label><div class="row"><div class="in">140</div><div class="in">10:30</div></div></div><div class="f"><span class="btn sec">Cancel</span><span class="btn" style="background:var(--red)">Mark as entered in error</span></div></div>';
+const planPanel='<div class="panel"><div class="h"><span>Assessment and plan</span><span>✕</span></div><div class="c"><div class="row"><div><label>Time</label><div class="in">10:36</div></div><div><label>Recorded by</label><div class="in">Grace Példa (GP)</div></div></div><label>Alerts this answers</label><div class="in" style="font-size:12px">☑ Baseline FHR 104 at 10:30 &nbsp; ☑ FHR deceleration L at 10:30</div><label>Assessment</label><div class="in" style="min-height:72px">Late decelerations, baseline 104. Woman turned on her left side. Maternal pulse 96.</div><label>Plan (agreed with the woman)</label><div class="in" style="min-height:72px">Dr Sample called 10:34. Prolonged auscultation. Reassess FHR in 5 minutes.</div><p style="font-size:12px;color:var(--ink2)">The app records what was decided. It does not suggest a plan.</p></div><div class="f"><span class="btn sec">Cancel</span><span class="btn">Save</span></div></div>';
+const S=[
+ ['1-not-started','1. The chart of a woman with no labour record',shell('<h3>Labour care</h3><div class="card" style="padding:48px 16px;text-align:center"><p style="font-size:16px;margin:0 0 4px">No labour care record for this visit</p><p style="color:var(--ink2);margin:0 0 16px">The WHO Labour Care Guide is started when the woman enters the active first stage of labour (cervix 5 cm or more).</p><span class="btn">Start labour care record</span></div>')],
+ ['2-start','2. Starting the record (shown refusing 4 cm)',shell('<div class="dim"><h3>Labour care</h3><div class="card" style="height:200px"></div></div>',startPanel)],
+ ['3-admission','3. The record at admission: first observations only',shell(head('06:12')+btns+grid('first'))],
+ ['4-alert','4. Several hours in, with alerts showing',shell(head('10:34',1)+alertBox+btns+grid('full'))],
+ ['5-entry','5. Making an entry (the values that raised the alerts)',shell(head('10:32',1)+btns+'<div class="dim">'+grid('full')+'</div>',entryPanel)],
+ ['6-plan','6. Recording the assessment and plan for an alert',shell(head('10:36',1)+'<div class="dim">'+alertBox+grid('full')+'</div>',planPanel)],
+ ['7-error','7. Correcting a wrong entry',shell(head('10:40',1)+'<div class="dim">'+btns+grid('void')+'</div>',voidPanel)]];
+document.getElementById('out').innerHTML=S.map(s=>'<h2 class="cap">'+s[1]+'</h2><div class="scroll"><div class="screen" id="s'+s[0]+'">'+s[2]+'</div></div>').join('');
+</script>
+</body>
+</html>
