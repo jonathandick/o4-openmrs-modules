@@ -35,6 +35,19 @@ test('5. Only what is filled in is saved', async ({ page }) => {
   );
 });
 
+test('5. Only what is filled in is saved: a field left empty', async ({ page }) => {
+  const api = await backend();
+  await started(page, '06:40');
+  const before = await allValues(page).count();
+  await record(page, '06:30', { baselineFhr: '150' });
+  await expect(values(page, 5, col('06:30'))).toHaveAttribute('data-labour-care-value', '150');
+  await expect(values(page, 17, col('06:30'))).toHaveCount(0);
+  await expect(allValues(page)).toHaveCount(before + 1);
+  const s = await settings(api);
+  const entry = (await labourEncounters(api, w)).find((e) => !e.obs.some((o) => o.concept.uuid === s.concepts['activeLabourDiagnosed']));
+  expect((entry?.obs ?? []).filter((o) => !o.voided).map((o) => [o.concept.uuid, Number(o.value)])).toEqual([[s.concepts['baselineFhr'], 150]]);
+});
+
 test('6. The time of observation places it', async ({ page }) => {
   await started(page, '08:10');
   await record(page, '07:30', { baselineFhr: '150' });

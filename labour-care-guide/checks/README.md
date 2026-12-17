@@ -44,9 +44,11 @@ LCG_MODULE_DIR=<the copy> node --test labour-care-guide/checks/clinical/*.test.m
 ```
 
 A fault is planted through the names the interface gives (a file of `src/clinical/` is wrapped and
-one thing in it made wrong), since the checks do not read the code. Faults 10 and 16 are also
-shown red in the browser: the site is built from the faulty copy (`try-it.sh` steps, with the
-copy's folder after `--o4-package`). Fault 14 is planted in the browser itself:
+one thing in it made wrong), since the checks do not read the code. Fault 10 is also shown red
+in the browser (scenario 5, a field left empty): the site is built from the faulty copy
+(`try-it.sh` steps, with the copy's folder after `--o4-package`). Fault 16 is not: planted in
+`mayStart` and in the cervix's plausibility limit, the start form still refused 4 cm, so something
+the interface does not name also keeps it out; its browser half is to be planted with the code. Fault 14 is planted in the browser itself:
 `LCG_PLANT=14` makes every observation's time the time of saving on its way to the backend.
 
 Faults 7, 11, 12, 13 and 15 cannot be planted yet: 7, 11, 12 and 15 are in parts not built, and

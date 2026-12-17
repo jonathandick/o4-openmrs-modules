@@ -68,7 +68,12 @@ const faults = {
   // 16. The module starts at 4 cm.
   16: [
     'entry.ts',
-    (orig) => `export function mayStart(dilatation: number): boolean {\n  return Number(dilatation) >= 4;\n}\n`,
+    // Both places that keep 4 cm out: the start rule and the plausibility limit for the cervix.
+    (orig) =>
+      `import { readNumber as right } from '${orig}';\n` +
+      `export function mayStart(dilatation: number): boolean {\n  return Number(dilatation) >= 4;\n}\n` +
+      `export function readNumber(key: string, typed: string): any {\n` +
+      `  return /cervi|dilat/i.test(key) && String(typed).trim() === '4' ? { value: 4 } : right(key, typed);\n}\n`,
   ],
 };
 
