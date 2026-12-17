@@ -1,0 +1,113 @@
+{
+  "about": "Test data only. The dictionary entries and the encounter type the Labour care module needs on a test backend whose dictionary lacks them. A real site points the module's settings at its own dictionary instead. Each entry has a fixed id, so the set-up can be run twice and the test site's settings file can name them.",
+  "encounterType": {
+    "setting": "encounterTypeUuid",
+    "uuid": "e7124724-ccd2-4aab-b029-5c58463c65c8",
+    "name": "Labour care",
+    "description": "One save of the Labour care record (WHO Labour Care Guide). Test data."
+  },
+  "concepts": [
+    {
+      "setting": "labourOnsetSpontaneous",
+      "uuid": "1c4a6203-1312-4737-9337-ce53bf3abc64",
+      "name": "Labour onset: spontaneous",
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    {
+      "setting": "labourOnsetInduced",
+      "uuid": "32d7aa5b-bd7c-4e7f-90ba-e7c9afb4b303",
+      "name": "Labour onset: induced",
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    {
+      "setting": "membranesNotRuptured",
+      "uuid": "e91421fc-d1c6-49b6-a9d6-7f0b0637f4eb",
+      "name": "Membranes: not ruptured",
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    {
+      "setting": "membranesRuptured",
+      "uuid": "1a7d8ec8-6276-410b-817b-12132a70ed71",
+      "name": "Membranes: ruptured",
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    {
+      "setting": "membranesUnknown",
+      "uuid": "3420f3ef-3153-4edc-b12c-1abb75a7b26e",
+      "name": "Membranes: not known whether ruptured",
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    {
+      "setting": "activeLabourDiagnosed",
+      "uuid": "235db6dc-322d-4a85-845f-774ed1021b88",
+      "name": "Active labour diagnosed, date and time",
+      "datatype": "Datetime",
+      "class": "Question"
+    },
+    {
+      "setting": "parity",
+      "uuid": "9901e4d1-cd8b-4f0d-a923-ccfc97f2b89d",
+      "name": "Parity at start of labour care record",
+      "datatype": "Numeric",
+      "class": "Question"
+    },
+    {
+      "setting": "labourOnset",
+      "uuid": "4e8c3d1c-20d7-4c19-82e5-e448a6ffb170",
+      "name": "Labour onset",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": ["labourOnsetSpontaneous", "labourOnsetInduced"]
+    },
+    {
+      "setting": "rupturedMembranes",
+      "uuid": "05acdaf0-1c38-4bad-99d2-f766d942810f",
+      "name": "Ruptured membranes at start of labour care record",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": ["membranesNotRuptured", "membranesRuptured", "membranesUnknown"]
+    },
+    {
+      "setting": "rupturedMembranesAt",
+      "uuid": "e6bf877c-d3d4-4558-85db-3b9215def9a3",
+      "name": "Membranes ruptured, date and time",
+      "datatype": "Datetime",
+      "class": "Question"
+    },
+    {
+      "setting": "riskFactors",
+      "uuid": "c7a011a2-cdb9-4bb9-ba69-4e696f4e31d6",
+      "name": "Risk factors at start of labour care record",
+      "datatype": "Text",
+      "class": "Question"
+    },
+    {
+      "setting": "baselineFhr",
+      "uuid": "65483a66-46ae-4ba5-a5d2-0b90a475d3c9",
+      "name": "Baseline fetal heart rate",
+      "datatype": "Numeric",
+      "class": "Finding",
+      "units": "beats/min"
+    },
+    {
+      "setting": "contractionsPer10Min",
+      "uuid": "20fbe41b-9c12-43cd-9509-db10471de9d6",
+      "name": "Uterine contractions per 10 minutes",
+      "datatype": "Numeric",
+      "class": "Finding"
+    },
+    {
+      "setting": "cervicalDilatation",
+      "uuid": "f690b37a-6ad5-4edc-962c-387c018a3598",
+      "name": "Cervical dilatation in labour",
+      "datatype": "Numeric",
+      "class": "Finding",
+      "units": "cm"
+    }
+  ]
+}

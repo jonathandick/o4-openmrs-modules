@@ -1,0 +1,21 @@
+{
+  "@o4-modules/labour-care": {
+    "encounterTypeUuid": "e7124724-ccd2-4aab-b029-5c58463c65c8",
+    "concepts": {
+      "labourOnsetSpontaneous": "1c4a6203-1312-4737-9337-ce53bf3abc64",
+      "labourOnsetInduced": "32d7aa5b-bd7c-4e7f-90ba-e7c9afb4b303",
+      "membranesNotRuptured": "e91421fc-d1c6-49b6-a9d6-7f0b0637f4eb",
+      "membranesRuptured": "1a7d8ec8-6276-410b-817b-12132a70ed71",
+      "membranesUnknown": "3420f3ef-3153-4edc-b12c-1abb75a7b26e",
+      "activeLabourDiagnosed": "235db6dc-322d-4a85-845f-774ed1021b88",
+      "parity": "9901e4d1-cd8b-4f0d-a923-ccfc97f2b89d",
+      "labourOnset": "4e8c3d1c-20d7-4c19-82e5-e448a6ffb170",
+      "rupturedMembranes": "05acdaf0-1c38-4bad-99d2-f766d942810f",
+      "rupturedMembranesAt": "e6bf877c-d3d4-4558-85db-3b9215def9a3",
+      "riskFactors": "c7a011a2-cdb9-4bb9-ba69-4e696f4e31d6",
+      "baselineFhr": "65483a66-46ae-4ba5-a5d2-0b90a475d3c9",
+      "contractionsPer10Min": "20fbe41b-9c12-43cd-9509-db10471de9d6",
+      "cervicalDilatation": "f690b37a-6ad5-4edc-962c-387c018a3598"
+    }
+  }
+}
