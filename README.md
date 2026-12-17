@@ -6,7 +6,7 @@ Early and unfinished. **Not affiliated with or endorsed by OpenMRS.** Not for us
 
 ## How a module is made
 
-1. A spec in the module's `specs/` folder says what the module must do, with acceptance scenarios. A person approves it before any code is written.
+1. A spec in the module's `specs/` folder says what the module must do, with acceptance scenarios. For anything a user will see, it comes with mockups of the screens. A person approves it before any code is written.
 2. Checks are written from the spec.
 3. Coding agents write the module against those checks.
 

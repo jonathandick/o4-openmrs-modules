@@ -59,6 +59,20 @@ A works on the day the module is added, with nothing else to run, and it is how 
 7. **When sending fails,** the dialog says so, keeps what was typed, and offers "Try again", "Copy" and "Download". A report is never lost without the user being told.
 8. **Closing with something typed** asks "Discard this report?". Closing with nothing typed, or after sending, asks nothing.
 
+## Mockups
+
+Drawn before anything is built, for judging the wording and the layout. The chart behind the dialog is a rough stand-in for O3's, and the patient is made up.
+
+| Screen                                      | Picture                                            |
+| ------------------------------------------- | -------------------------------------------------- |
+| 1. In the help menu, on every page          | [mockups/1-main.png](mockups/1-main.png)           |
+| 2. The dialog, as it opens                  | [mockups/2-empty.png](mockups/2-empty.png)         |
+| 3. Filled in, with "What will be sent" open | [mockups/3-filled.png](mockups/3-filled.png)       |
+| 4. The open patient's name stops it         | [mockups/4-stopped.png](mockups/4-stopped.png)     |
+| 5. Sent                                     | [mockups/5-sent.png](mockups/5-sent.png)           |
+| 6. When it cannot be sent                   | [mockups/6-failed.png](mockups/6-failed.png)       |
+| 7. A site with no address for reports       | [mockups/7-noaddress.png](mockups/7-noaddress.png) |
+
 ## What a report holds
 
 A report is one JSON document with a format number, `"reportFormat": 1`. The dialog shows the same content as plain text.
