@@ -10,9 +10,9 @@ This module puts "Report a problem" inside the app. The user says what is wrong 
 
 It is the first half of a loop. The second half, in which a report becomes a draft change for a person to approve and an agent to build, is a later spec. This one is written so that the second half is possible: a report is exact enough to work from without asking the reporter anything.
 
-## Three questions for the project owner
+## Three questions for the project owner: answered
 
-Each is about what a user sees or what a safeguard gives up.
+**Answered on 17 Dec 2026: the recommended way in each.** No picture; the open patient's name stops a report; with no address set, the user is given the report to pass on. Each question is kept below with its reasons. The scenarios are not yet approved.
 
 ### 1. Is a picture of the screen sent with a report?
 
@@ -115,7 +115,7 @@ They run on a site built with this module, against the test backend with its mad
 
 ### The safeguards
 
-11. **The open patient's name stops the report** (as question 2 is answered). On a chart, with the patient's family name typed in either box in any capitals, the dialog shows the word found and "Send" is off. With the word removed, "Send" is on. The same for one of the patient's identifiers.
+11. **The open patient's name stops the report** (question 2). On a chart, with the patient's family name typed in either box in any capitals, the dialog shows the word found and "Send" is off. With the word removed, "Send" is on. The same for one of the patient's identifiers.
 12. **Part of a longer word is not a name.** For a patient whose name is "Ann", the text "the scanner did not start" is not stopped.
 13. **Off the chart nothing is checked,** and the notice is still shown. On the home page the same family name is not stopped; "Do not include patient names or identifiers" is on screen.
 14. **It talks to no one else.** Over a whole session with one report sent, the only request to an address that is not the site's own backend is that one `POST` to the report address. With the dialog never opened, there is none.
@@ -123,7 +123,7 @@ They run on a site built with this module, against the test backend with its mad
 ### When it cannot be sent
 
 15. **A refusal is not a loss.** With the receiver refusing, the dialog says the report was not sent, both texts are still in their boxes, and "Try again", "Copy" and "Download" are offered. "Try again", with the receiver now accepting, sends it with the same reference code.
-16. **No address** (as question 3 is answered). With `reportAddress` empty, "Send" is replaced by "Copy" and "Download", the dialog says the site has not set where reports go, and nothing is sent anywhere. The downloaded file is the same document scenario 5 describes.
+16. **No address** (question 3). With `reportAddress` empty, "Send" is replaced by "Copy" and "Download", the dialog says the site has not set where reports go, and nothing is sent anywhere. The downloaded file is the same document scenario 5 describes.
 17. **Nothing is kept.** After a report is sent, and after one is discarded, reloading the page and opening the dialog shows two empty boxes, and the browser's storage for the site holds none of the report's text.
 
 ### The two pure functions
