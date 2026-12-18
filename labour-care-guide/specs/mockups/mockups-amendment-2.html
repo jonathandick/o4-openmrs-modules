@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labour care mockups: amendment 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+</head>
+<body>
+<style>
+:root{--pg:#f2f4f8;--pgink:#121619;--pgink2:#4d5358;color-scheme:light}
+body{background:var(--pg);color:var(--pgink);margin:0;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font:14px/1.4 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif}
+h1{font-size:24px;font-weight:600;margin:0 0 4px;text-wrap:balance}
+p.lead{max-width:65ch;color:var(--pgink2);margin:0 0 8px}
+h2.cap{font-size:16px;font-weight:600;margin:28px 0 4px;text-wrap:balance}
+p.say{max-width:75ch;color:var(--pgink2);margin:0 0 10px}
+.mk{--bg:#f4f4f4;--card:#fff;--ink:#161616;--ink2:#525252;--line:#e0e0e0;--blue:#0f62fe;--red:#da1e28;--redbg:#fff1f1;--teal:#005d5d;--bar:#004144;--note:#fcf4d6;color:var(--ink)}
+.mk *{box-sizing:border-box}
+.scroll{overflow-x:auto;padding:0 0 8px}
+.screen{width:1280px;height:640px;background:var(--bg);border:1px solid #c6c6c6;position:relative;overflow:hidden}
+.top{background:var(--bar);color:#fff;height:48px;display:flex;align-items:center;padding:0 16px;gap:16px}
+.top b{font-weight:600}.top span{margin-left:auto;color:#d0d0d0;font-size:12px}
+.synth{background:var(--note);border-bottom:1px solid #f1c21b;padding:4px 16px;font-size:12px}
+.body{display:flex;height:566px}
+.nav{width:200px;background:var(--card);border-right:1px solid var(--line);padding:8px 0;flex:none}
+.nav div{padding:7px 16px;color:var(--ink2)}
+.nav .on{color:var(--ink);font-weight:600;border-left:4px solid var(--teal);background:#e8e8e8;padding-left:12px}
+.nav .new{outline:2px dashed var(--teal);outline-offset:-3px}
+.nav .gone{color:#a8a8a8;font-size:12px;font-style:italic;border-top:1px dashed #a8a8a8;border-bottom:1px dashed #a8a8a8;padding:4px 16px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.banner{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:16px;align-items:center}
+.av{width:44px;height:44px;background:#d0e2ff;display:grid;place-items:center;font-weight:600;color:#0043ce}
+.banner .n{font-size:18px;font-weight:600}.banner .d{color:var(--ink2);font-size:12px}
+.banner .vis{margin-left:auto}.tag{display:inline-block;padding:2px 8px;border-radius:12px;background:#d0e2ff;color:#0043ce;font-size:12px}
+.tag.g{background:#e0e0e0;color:#393939}
+.pad{padding:16px;min-width:0}
+.pad h3{font-size:20px;font-weight:400;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);padding:16px;margin-bottom:12px}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:11px 40px 11px 16px}
+.btn.sec{background:#393939}.btn.red{background:var(--red)}
+.kv{display:flex;flex-wrap:wrap;gap:8px 28px}.kv div span{display:block;color:var(--ink2);font-size:12px}
+table.g{border-collapse:collapse;background:var(--card);font-size:12px}
+.g th,.g td{border:1px solid var(--line);height:26px;min-width:46px;text-align:center;padding:2px 4px;font-weight:400}
+.g th.r{text-align:left;min-width:150px}.g td.a{color:var(--ink2);font-size:11px}
+.g tr.t th{background:#f4f4f4;font-weight:600}
+.al{color:var(--red);font-weight:600}
+.ws{width:400px;flex:none;background:var(--card);border-left:1px solid #8d8d8d;display:flex;flex-direction:column}
+.ws .h{background:#e0e0e0;padding:12px 16px;font-weight:600;display:flex;justify-content:space-between}
+.ws .c{padding:8px 16px;flex:1;overflow:hidden}
+.ws .f{display:flex}.ws .f .btn{flex:1;padding:14px 16px}
+.ws label{display:block;font-size:12px;color:var(--ink2);margin:8px 0 3px}
+.in{background:#f4f4f4;border-bottom:1px solid #8d8d8d;padding:7px 12px;min-height:34px}
+.in.typed{background:#fff;outline:2px solid var(--blue);outline-offset:-2px}
+.in.alert{border-bottom:2px solid var(--red)}
+.rail{width:48px;flex:none;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:14px;color:var(--ink2);font-size:11px}
+.rail i{width:20px;height:20px;border:1.5px solid #8d8d8d;border-radius:3px;display:block}
+.dim{position:absolute;inset:48px 0 0 0;background:rgba(22,22,22,.5)}
+.modal{position:absolute;left:390px;top:230px;width:500px;background:#f4f4f4;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.modal .t{font-size:20px;padding:16px 16px 8px;display:flex;justify-content:space-between}
+.modal .x{padding:0 16px 40px;max-width:400px}
+.modal .f{display:flex}.modal .f .btn{flex:1;padding:16px 16px 28px}
+.note{position:absolute;background:var(--note);border:1px solid #f1c21b;padding:6px 10px;font-size:12px;max-width:250px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+</style>
+<h1>Labour care mockups: amendment 2</h1>
+<p class="lead">Five pictures of what changes. Every person and value is made up. The chart around the module is a rough stand-in for the real one; yellow notes are comments on the picture, not part of the screen.</p>
+<div class="mk" id="out"></div>
+<script>
+const items=['Patient summary','Vitals & Biometrics','Medications','Orders','Results','Visits','Allergies','Conditions','Immunizations','Attachments','Programs','Appointments','Billing history','Labour care','Growth chart'];
+const nav=(on,o={})=>'<div class="nav">'+items.map(i=>i==='Labour care'&&o.hide?'<div class="gone">no "Labour care" here</div>':'<div class="'+(i===on?'on':'')+(i==='Labour care'&&o.mark?' new':'')+'">'+i+'</div>').join('')+'</div>';
+const topBar='<div class="top"><b>OpenMRS</b> Maternity Ward (made up)<span>midwife1 (made up)</span></div><div class="synth">Mockup. Made-up patient and values.</div>';
+const banner=(n,sex,id,visit)=>'<div class="banner"><div class="av">'+n.split(' ').map(w=>w[0]).join('')+'</div><div><div class="n">'+n+'</div><div class="d">'+sex+' · '+id+'</div></div><div class="vis">'+(visit?'<span class="tag">Active visit</span>':'<span class="tag g">No active visit</span>')+'</div></div>';
+const amara=v=>banner('Amara Example','Female · 27 yrs · 03-Mar-1999','ID 10000X1 (made up)',v);
+const grid='<div class="card"><div class="kv"><div><span>Parity</span>1</div><div><span>Onset</span>Spontaneous</div><div><span>Active labour diagnosed</span>18 Dec 2026, 06:00 (5 cm)</div><div><span>Membranes</span>Not ruptured</div></div></div><span class="btn">Record observations</span><div style="overflow:hidden;margin-top:12px"><table class="g"><tr class="t"><th class="r">Baby</th><th>Alert</th><th>06:00</th><th>06:30</th><th>07:00</th><th>07:30</th><th>08:00</th><th>08:30</th></tr><tr><th class="r">Baseline FHR</th><td class="a">&lt;110, ≥160</td><td>140</td><td>138</td><td>142</td><td>136</td><td>140</td><td></td></tr><tr class="t"><th class="r">Labour progress</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th></tr><tr><th class="r">Contractions per 10 min</th><td class="a">≤2, &gt;5</td><td>3</td><td>3</td><td>4</td><td>4</td><td>4</td><td></td></tr><tr><th class="r">Cervix (cm)</th><td class="a">time at one dilatation</td><td>5</td><td></td><td></td><td></td><td>6</td><td></td></tr></table></div>';
+const record='<div class="pad"><h3>Labour care</h3>'+grid+'</div>';
+const vitals='<div class="pad"><h3>Vitals and biometrics</h3><div class="card"><div class="kv"><div><span>BP</span>128 / 84 mmHg</div><div><span>Heart rate</span>96 beats/min</div><div><span>Temp</span>36.9 °C</div><div><span>Weight</span>71 kg</div></div></div><div class="card" style="color:#525252">The chart\'s own vitals table (not the module\'s)</div></div>';
+const field=(l,v,c)=>'<label>'+l+'</label><div class="in '+(c||'')+'">'+(v||'')+'</div>';
+const ws=(time,fhr,con,pulse)=>'<div class="ws"><div class="h"><span>Record observations</span><span>✕</span></div><div class="c">'+field('Time of observation',time,time?'':'')+'<div style="font-size:12px;color:#525252;margin-top:3px">'+(fhr?'Set when the first value was typed. It can be changed.':'Follows the clock until a value is typed. It can be changed.')+'</div>'+field('Baseline FHR (beats/min)',fhr,fhr?'typed':'')+field('FHR deceleration','')+field('Contractions per 10 min',con,con?'typed':'')+field('Duration of contractions (s)','')+field('Pulse (beats/min)',pulse,pulse?'typed':'')+'<div style="color:#525252;font-size:12px;margin-top:8px">… the other rows of the Guide, as before</div></div><div class="f"><span class="btn sec">Cancel</span><span class="btn">Save</span></div></div>';
+const rail='<div class="rail"><i></i><i></i><i></i><i></i></div>';
+const scr=(navHtml,mainHtml,extra)=>topBar+'<div class="body">'+navHtml+'<div class="main">'+mainHtml+'</div>'+(extra||'')+'</div>';
+const S=[
+['14','14. A man\'s chart: no "Labour care" in the menu','For a patient recorded as male the entry is not in the menu at all, not even for a moment while the chart loads. Everything else in the menu is as it was.',
+ scr(nav('Patient summary',{hide:1}),banner('Daniel Example','Male · 41 yrs · 12-Jun-1985','ID 10000X2 (made up)',true)+'<div class="pad"><h3>Patient summary</h3><div class="card" style="color:#525252">The chart\'s own summary</div></div>',rail)+'<div class="note" style="left:215px;top:470px">The dashed line only shows where the entry would have been. On the real screen there is no gap.</div>'],
+['15','15. A woman\'s chart: the entry is there, with or without a visit','Shown for every patient not recorded as male. Here she has no visit, so the page says why nothing is offered, as it does today.',
+ scr(nav('Labour care',{mark:1}),amara(false)+'<div class="pad"><h3>Labour care</h3><div class="card">A labour care record is kept in a visit. This patient has no active visit. Start a visit to begin.</div></div>',rail)],
+['16','16. "Record observations" opens in the chart\'s side panel, empty','The form is the same form with the same fields. It now sits in the chart\'s own side panel, and the record moves over to make room instead of being covered.',
+ scr(nav('Labour care'),amara(true)+record,ws('18 Dec 2026, 08:42')+rail)],
+['17','17. Half typed, while another part of her chart is open','She typed FHR, contractions and pulse, then opened "Vitals & Biometrics". The panel stays, with what she typed. Nothing is saved until "Save".',
+ scr(nav('Vitals & Biometrics'),amara(true)+vitals,ws('18 Dec 2026, 08:42','140','4','96')+rail)+'<div class="note" style="left:560px;top:330px">Still open on every page of this woman\'s chart. It never follows her to another patient\'s chart.</div>'],
+['18','18. The warning before a half-typed form is thrown away','Shown on "Cancel", on the ✕, and on leaving this woman\'s chart (home, another patient, logging out through the menu). "Keep editing" brings her back to the form as it was. Reloading the browser page is not covered: the form is lost without a warning.',
+ scr(nav('Vitals & Biometrics'),amara(true)+vitals,ws('18 Dec 2026, 08:42','140','4','96')+rail)+'<div class="dim"></div><div class="modal"><div class="t"><span>Discard unsaved changes?</span><span>✕</span></div><div class="x"><b>Record observations</b> has unsaved changes. Closing it will discard them.</div><div class="f"><span class="btn sec">Keep editing</span><span class="btn red">Discard changes</span></div></div>']
+];
+document.getElementById('out').innerHTML=S.map(s=>'<h2 class="cap">'+s[1]+'</h2><p class="say">'+s[2]+'</p><div class="scroll"><div class="screen" id="s'+s[0]+'">'+s[3]+'</div></div>').join('');
+</script>
+</body>
+</html>
