@@ -19,5 +19,18 @@
       "online": true,
       "offline": false
     }
+  ],
+  "workspaces2": [
+    {
+      "name": "labour-care-entry-workspace",
+      "component": "labourCareEntryWorkspace",
+      "window": "labour-care-entry"
+    }
+  ],
+  "workspaceWindows2": [
+    {
+      "name": "labour-care-entry",
+      "group": "patient-chart"
+    }
   ]
 }

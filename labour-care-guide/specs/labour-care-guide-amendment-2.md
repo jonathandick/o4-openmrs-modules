@@ -116,6 +116,18 @@ Both were tried on 18 Dec 2026 on a scratch copy of the module, built into the f
 59. An entry is saved into a record that has been ended. (59)
 60. With the entry form open, another form's "Save" is covered. (60)
 
+## Built: what the builder states
+
+Stated by the builder of amendment 2, as the checks' README asks. Nothing here changes what was approved.
+
+- **`hideChartEntryFor`** takes the words `male`, `other` and `unknown`, in any letter case. `female`, and any other word, is ignored: the entry is never hidden for a patient recorded as female. The chart gives the entry the patient's recorded sex as the framework's public `usePatient` reads it (`male`, `female`, `other`, `unknown`; the backend's `O` and `U` arrive as `other` and `unknown`, tried 18 Dec 2026). The rule is the pure function `entryHidden` in `src/clinical/chart-entry.ts`, with its own tests. Until the patient has been read the entry draws nothing (G1); if it cannot be read the entry is shown (G3).
+- **How soon an untouched form's time follows the clock:** within 5 seconds. The form looks at the clock every 5 seconds until the first value is typed or the time is changed by hand; from then on it keeps that minute (P6).
+- **The names in `routes.json`:** the workspace is `labour-care-entry-workspace` and its window `labour-care-entry`, in the chart's group `patient-chart`. The page opens it with `launchWorkspace2('labour-care-entry-workspace', { patientUuid })`; the same call again, with the same props, changes nothing (P3). Its content is inside the framework's `Workspace2`, which reports to O3 whether the form has unsaved changes, and that is what makes O3 ask (P4, P5). The form saves for the woman it was opened for, never the one the address names (P5).
+- **"Assessment and plan" is offered whether or not there is an alert.** It is offered on every open record.
+- **Where the module's other forms sit while the entry form is open (P10):** they stay in the module's own panel, which is drawn to the left of O3's side panel while the entry form is open. The form measures its own left edge and passes the distance to the module's panel as a style variable, `--lcg-side-panel-width`; nothing is read from inside O3.
+- **A save from any page** tells the Labour care page through a window event, `labour-care:saved`; a page that is open reads the record again, and one opened later reads it as it opens (P7).
+- **Before it saves** the form reads the record again; if it has ended (or was marked started in error) nothing is saved and `[data-labour-care-save-ended]` is shown (P9).
+
 ## Mockups
 
 Drawn before anything is built. Every person and value is made up. The chart around the module is a rough stand-in for O3's.
