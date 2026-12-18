@@ -1,0 +1,34 @@
+{
+  "@o4-modules/nutrition-followup": {
+    "admissionEncounterTypeUuid": "c54e59d1-506f-49c6-9ea7-a91c21616cd0",
+    "followUpEncounterTypeUuid": "931a589a-dc9f-4029-9f1f-78cf4300e658",
+    "dischargeEncounterTypeUuid": "788a814c-44fb-43b1-af55-c7af49c13d50",
+    "encounterRoleUuid": "a0b03050-c99b-11e0-9572-0800200c9a66",
+    "visitIntervalDays": 7,
+    "missedVisitDays": 14,
+    "nonResponseWeeks": 16,
+    "rutfKcalPerKgPerDay": 200,
+    "rutfKcalPerSachet": 500,
+    "concepts": {
+      "weight": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "height": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "muac": "1343AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "oedema": "460AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "oedemaGrade": "164494AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "oedemaPlus1": "1362AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "oedemaPlus2": "1363AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "oedemaPlus3": "1364AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "appetiteTest": "b36849ca-3d20-4974-871b-699ee1238737",
+      "complications": "03f76bae-dda2-438b-8e77-7b6292ca0e09",
+      "rutfSachets": "251dbb0d-3dd1-4da1-ba1f-3c98c2b419a3",
+      "yes": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "no": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "outcome": "160433AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "cured": "159791AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "defaulted": "160031AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "transferred": "159492AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "nonResponder": "167387AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "died": "159AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  }
+}
