@@ -1,0 +1,365 @@
+// Amendment 2, part 2: "Record observations" opens in the chart's side panel (rules P1 to P10),
+// scenarios 50 to 60. Each scenario makes its own made-up women.
+//
+// The form is `[data-labour-care-panel]`, inside O3's side panel and not inside `[data-labour-care]`.
+// The panel's ✕ and the warning are O3's; the checks find them by what O3 shows (`panelClose`,
+// `discardWarning`, `keepEditing`, `discardChanges` in support.ts). Moving around the chart is done
+// inside the app, through O3's left menu, its logo link and its patient search, never by loading an
+// address afresh, which would reload the browser page and lose the form whatever the module does.
+import {
+  at,
+  backend,
+  chartPage,
+  col,
+  discardChanges,
+  discardWarning,
+  endRecord,
+  expectSamePage,
+  field,
+  homeLink,
+  keepEditing,
+  labourEncounters,
+  lc,
+  liveObs,
+  logIn,
+  madeUpMidwife,
+  madeUpPatient,
+  markPage,
+  menuSettled,
+  open,
+  openEntry,
+  panel,
+  panelClose,
+  record,
+  sameTime,
+  searchAndOpen,
+  settings,
+  startRecord,
+  test,
+  expect,
+  timezoneId,
+  type,
+  values,
+  stopWatch,
+  watchUnder,
+  type Woman,
+} from './support.ts';
+import { devices, type Locator, type Page } from '@playwright/test';
+
+let w: Woman;
+test.beforeEach(async ({ page }) => {
+  await logIn(page);
+  w = await madeUpPatient(await backend());
+});
+
+async function started(page: Page, now: string, who: Woman = w, diagnosedAt = '06:00', parity = '1'): Promise<void> {
+  await open(page, who, now);
+  await startRecord(page, { diagnosedAt, dilatation: '5', parity });
+}
+
+const fhr = (p: Locator): Locator => field(p, 'baselineFhr');
+const chartAddress = (who: Woman): RegExp => new RegExp(`/patient/${who.uuid}/chart`);
+
+/** The labour care observations saved for her beyond the start: every one, by concept and value. */
+async function entries(who: Woman): Promise<[string, number][]> {
+  const api = await backend();
+  const s = await settings(api);
+  const byUuid = Object.fromEntries(Object.entries(s.concepts).map(([k, v]) => [v, k]));
+  return (await labourEncounters(api, who))
+    .filter((e) => !e.obs.some((o) => o.concept.uuid === s.concepts['activeLabourDiagnosed']))
+    .flatMap((e) => e.obs)
+    .filter((o) => !o.voided)
+    .map((o): [string, number] => [byUuid[o.concept.uuid] ?? o.concept.uuid, Number(o.value)])
+    .sort();
+}
+
+/** Every field of the form is empty, but the time of observation. */
+async function expectEmpty(p: Locator): Promise<void> {
+  const typed = await p
+    .locator('input:not([type=hidden]):not([type=radio]):not([type=checkbox]), textarea, select')
+    .evaluateAll((els) =>
+      els
+        .filter((e) => e.getAttribute('data-labour-care-field') !== 'observedAt' && !e.closest('[data-labour-care-field="observedAt"]'))
+        .map((e) => [e.getAttribute('data-labour-care-field') ?? e.getAttribute('name') ?? e.tagName, (e as HTMLInputElement).value])
+        .filter(([, v]) => v !== ''),
+    );
+  expect(typed, 'no field holds a value').toEqual([]);
+  await expect(p.locator('input[type=radio]:checked, input[type=checkbox]:checked'), 'no choice is made').toHaveCount(0);
+}
+
+/** The element at the centre of `target` is `target` or inside it: nothing covers it. */
+async function expectUncovered(page: Page, target: Locator, what: string): Promise<void> {
+  await expect(target, `${what} is in view`).toBeInViewport();
+  const covered = await target.evaluate((e) => {
+    const r = e.getBoundingClientRect();
+    const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return top === null || !(e === top || e.contains(top)) ? (top?.outerHTML.slice(0, 160) ?? 'nothing') : null;
+  });
+  expect(covered, `${what} is not covered`).toBeNull();
+}
+
+test('50. It opens in the side panel', async ({ page }) => {
+  await started(page, '07:10');
+  const p = await openEntry(page);
+  await expect(lc(page).locator('[data-labour-care-panel]'), 'the form is not inside the record').toHaveCount(0);
+  await expect(panelClose(page), 'the form is in O3\'s side panel, with its ✕').toBeVisible();
+  await expectEmpty(p);
+  await expect(field(p, 'observedAt'), 'its time of observation is now').toHaveValue(col('07:10'));
+  // The record beside it, not covered.
+  await expectUncovered(page, lc(page).locator('[data-labour-care-header]'), 'the record\'s header');
+  await expectUncovered(page, lc(page).locator('[data-labour-care-record]'), '"Record observations"');
+  const headings = lc(page).locator('table[data-labour-care-grid] th[data-labour-care-column]');
+  await expectUncovered(page, headings.nth(0), 'the grid\'s first column');
+  await expectUncovered(page, headings.nth(1), 'the grid\'s second column');
+});
+
+test('51. It stays while she moves around the chart', async ({ page }) => {
+  await started(page, '07:10');
+  await markPage(page);
+  const p = await openEntry(page);
+  await type(p, { baselineFhr: '140', contractionsPer10Min: '4' });
+
+  await chartPage(page, 'Vitals & Biometrics');
+  await expect(panel(page)).toBeVisible();
+  await expect(fhr(panel(page))).toHaveValue('140');
+  await expect(field(panel(page), 'contractionsPer10Min')).toHaveValue('4');
+
+  await chartPage(page, 'Labour care');
+  await expect(lc(page)).toHaveAttribute('data-state', 'record', { timeout: 30_000 });
+  await expect(panel(page)).toBeVisible();
+  await expect(fhr(panel(page))).toHaveValue('140');
+  await expect(field(panel(page), 'contractionsPer10Min')).toHaveValue('4');
+
+  await panel(page).locator('[data-labour-care-save]').click();
+  await expect(panel(page)).toBeHidden({ timeout: 30_000 });
+  expect(await entries(w), 'exactly two new observations').toEqual([['baselineFhr', 140], ['contractionsPer10Min', 4]]);
+  await expect(values(page, 5, col('07:00'))).toHaveAttribute('data-labour-care-value', '140');
+  await expect(values(page, 17, col('07:00'))).toHaveAttribute('data-labour-care-value', '4');
+  await expectSamePage(page);
+});
+
+test('52. Saved from another page', async ({ page }) => {
+  await started(page, '07:10');
+  await markPage(page);
+  const p = await openEntry(page);
+  await type(p, { baselineFhr: '140' });
+  await chartPage(page, 'Vitals & Biometrics');
+  await panel(page).locator('[data-labour-care-save]').click();
+  await expect(panel(page)).toBeHidden({ timeout: 30_000 });
+  expect(await entries(w)).toEqual([['baselineFhr', 140]]);
+
+  await chartPage(page, 'Labour care');
+  await expect(lc(page)).toHaveAttribute('data-state', 'record', { timeout: 30_000 });
+  await expect(values(page, 5, col('07:00')), 'the grid shows 140 without a reload').toHaveAttribute('data-labour-care-value', '140');
+  await expectSamePage(page);
+});
+
+test('53. Cancel asks only when there is something to lose', async ({ page }) => {
+  await started(page, '07:10');
+  // Untouched: closes at once.
+  let p = await openEntry(page);
+  await p.locator('[data-labour-care-cancel]').click();
+  await expect(panel(page)).toBeHidden();
+  await expect(discardWarning(page), 'no warning for an untouched form').toHaveCount(0);
+
+  // Touched: "Cancel" asks; "Keep editing" keeps it as it was.
+  p = await openEntry(page);
+  await type(p, { baselineFhr: '140' });
+  await p.locator('[data-labour-care-cancel]').click();
+  await expect(discardWarning(page)).toBeVisible();
+  await expect(discardWarning(page), 'the warning names the form').toContainText('Record observations');
+  await keepEditing(page).click();
+  await expect(discardWarning(page)).toHaveCount(0);
+  await expect(panel(page)).toBeVisible();
+  await expect(fhr(panel(page))).toHaveValue('140');
+
+  // The panel's ✕ asks again; "Discard changes" closes it.
+  await panelClose(page).click();
+  await expect(discardWarning(page)).toBeVisible();
+  await discardChanges(page).click();
+  await expect(discardWarning(page)).toHaveCount(0);
+  await expect(panel(page)).toHaveCount(0);
+  expect(await entries(w), 'nothing new in the backend').toEqual([]);
+});
+
+test('54. Leaving her chart asks first', async ({ page }) => {
+  await started(page, '07:10');
+  const p = await openEntry(page);
+  await type(p, { baselineFhr: '140' });
+
+  await homeLink(page).click();
+  await expect(discardWarning(page)).toBeVisible();
+  await keepEditing(page).click();
+  await expect(discardWarning(page)).toHaveCount(0);
+  await expect(page, 'she is on the woman\'s chart').toHaveURL(chartAddress(w));
+  await expect(panel(page)).toBeVisible();
+  await expect(fhr(panel(page))).toHaveValue('140');
+
+  await homeLink(page).click();
+  await expect(discardWarning(page)).toBeVisible();
+  await discardChanges(page).click();
+  await expect(page).toHaveURL(/\/home(\/|$)/);
+  await expect(discardWarning(page)).toHaveCount(0);
+  await expect(panel(page)).toHaveCount(0);
+  expect(await entries(w), 'nothing new in the backend').toEqual([]);
+});
+
+// Scenario 55 looks, at every frame the browser draws from the moment she sets off for the second
+// woman's chart until that chart has settled after "Discard changes", at whether the address names
+// the second woman; and, whenever it does, at whether any of these is on screen:
+//   - the entry form (`[data-labour-care-panel]`, drawn and not hidden);
+//   - a field holding the 140 she typed;
+//   - the first woman's name (given and family), anywhere in the page's visible text;
+//   - the first woman's record: its header's time of diagnosis, 06:00 (the second woman's is 07:00).
+// Any one of them, at any frame, fails the scenario, and the message lists what was seen and when
+// (whether the warning was up, whether the second woman's name was on screen too).
+test('55. Never on another patient\'s chart', async ({ page }) => {
+  const api = await backend();
+  const second = await madeUpPatient(api);
+  await started(page, '07:20', second, '07:00', '2');
+  await started(page, '07:20');
+  const p = await openEntry(page);
+  await type(p, { baselineFhr: '140' });
+
+  await watchUnder(page, second, w, col('06:00'));
+
+  await searchAndOpen(page, second);
+  await expect(discardWarning(page)).toBeVisible();
+  await discardChanges(page).click();
+  await expect(discardWarning(page)).toHaveCount(0);
+  await expect(page, 'she goes where she was going').toHaveURL(chartAddress(second));
+  await menuSettled(page, second);
+  const leaks = await stopWatch(page);
+  expect.soft(leaks, 'nothing of the first woman is on screen under the second woman\'s address').toEqual([]);
+  await expect(panel(page), 'the second chart shows no entry form').toHaveCount(0);
+
+  // Her own form is untouched.
+  await chartPage(page, 'Labour care');
+  await expect(lc(page)).toHaveAttribute('data-state', 'record', { timeout: 30_000 });
+  await expect(lc(page).locator('[data-labour-care-header-item="diagnosedAt"]')).toHaveAttribute('data-value', col('07:00'));
+  const q = await openEntry(page);
+  await expectEmpty(q);
+  await q.locator('[data-labour-care-cancel]').click();
+  await expect(panel(page)).toBeHidden();
+  await expect(discardWarning(page)).toHaveCount(0);
+
+  expect(await entries(w), 'nothing saved for the first woman').toEqual([]);
+  expect(await entries(second), 'nothing saved for the second woman').toEqual([]);
+});
+
+test('56. The button twice', async ({ page }) => {
+  await started(page, '07:10');
+  const p = await openEntry(page);
+  await type(p, { baselineFhr: '140' });
+  await lc(page).locator('[data-labour-care-record]').click();
+  await page.waitForTimeout(1_000);
+  await expect(discardWarning(page), 'no warning').toHaveCount(0);
+  await expect(panel(page), 'one form').toHaveCount(1);
+  await expect(fhr(panel(page))).toHaveValue('140');
+});
+
+// Scenario 57 moves the browser's clock without reloading the page (a reload would lose the form).
+// How soon the form's time follows the clock is not stated; the check allows a minute.
+const followsWithin = 65_000;
+
+test('57. The time of observation is when she started, not when the form opened', async ({ page }) => {
+  test.setTimeout(8 * 60_000);
+  await started(page, '08:42');
+  const p = await openEntry(page);
+  await expect(field(p, 'observedAt')).toHaveValue(col('08:42'));
+  await page.clock.setFixedTime(new Date(at('08:55')));
+  await expect(field(p, 'observedAt'), 'untouched, it follows the clock').toHaveValue(col('08:55'), { timeout: followsWithin });
+  await type(p, { baselineFhr: '140' });
+  await page.clock.setFixedTime(new Date(at('09:10')));
+  await page.waitForTimeout(followsWithin);
+  await expect(field(p, 'observedAt'), 'once a value is typed, it stays').toHaveValue(col('08:55'));
+  await p.locator('[data-labour-care-save]').click();
+  await expect(panel(page)).toBeHidden({ timeout: 30_000 });
+  const saved = await liveObs(await backend(), w, 'baselineFhr');
+  expect(saved.map((o) => Number(o.value))).toEqual([140]);
+  expect(sameTime(saved[0]!.obsDatetime, '08:55'), `saved with 08:55 as its time (${saved[0]!.obsDatetime})`).toBe(true);
+  await expect(values(page, 5, col('08:30')), 'in the 08:30 column').toHaveAttribute('data-time', col('08:55'));
+});
+
+test('57. A time set by hand is never moved', async ({ page }) => {
+  test.setTimeout(8 * 60_000);
+  await started(page, '08:30');
+  const p = await openEntry(page);
+  await field(p, 'observedAt').fill(col('08:20'));
+  await page.clock.setFixedTime(new Date(at('08:40')));
+  await page.waitForTimeout(followsWithin);
+  await expect(field(p, 'observedAt')).toHaveValue(col('08:20'));
+});
+
+test('58. A failed save on another page loses nothing', async ({ page }) => {
+  await started(page, '07:10');
+  await page.route(/\/ws\/rest\/v1\/encounter$/, (route) =>
+    route.request().method() === 'POST' ? route.fulfill({ status: 500, json: { error: { message: 'refused by the check' } } }) : route.continue(),
+  );
+  const p = await openEntry(page);
+  await type(p, { baselineFhr: '140' });
+  await chartPage(page, 'Vitals & Biometrics');
+  await panel(page).locator('[data-labour-care-save]').click();
+  await expect(panel(page).locator('[data-labour-care-save-failed]')).toBeVisible();
+  await expect(panel(page)).toBeVisible();
+  await expect(fhr(panel(page))).toHaveValue('140');
+  await expect(page).toHaveURL(/\/chart\/Vitals/);
+  expect(await entries(w), 'nothing in the backend').toEqual([]);
+});
+
+test('59. The record was ended meanwhile', async ({ page, browser }) => {
+  await started(page, '09:10');
+  const p = await openEntry(page);
+  await type(p, { baselineFhr: '140' });
+
+  // A second user, in a second browser, ends the record.
+  const midwife = await madeUpMidwife(await backend());
+  const other = await browser.newContext({
+    ...devices['Desktop Chrome'],
+    viewport: { width: 1440, height: 900 },
+    timezoneId,
+    locale: 'en-GB',
+    serviceWorkers: 'block',
+  });
+  try {
+    const page2 = await other.newPage();
+    await logIn(page2, midwife.username, midwife.password);
+    await open(page2, w, '09:15');
+    await endRecord(page2, 'spontaneousVaginalBirth', { at: '09:12' });
+  } finally {
+    await other.close();
+  }
+
+  await p.locator('[data-labour-care-save]').click();
+  await expect(p.locator('[data-labour-care-save-ended]'), 'the panel says the record has ended').toBeVisible({ timeout: 30_000 });
+  await expect(fhr(p), 'what she typed stays on screen').toHaveValue('140');
+  expect(await liveObs(await backend(), w, 'baselineFhr'), 'nothing added to the backend').toEqual([]);
+});
+
+test('60. Another form beside it', async ({ page }) => {
+  await started(page, '10:40');
+  await record(page, '10:30', { baselineFhr: '104' }); // an alert, so there is something to answer
+  const p = await openEntry(page);
+  await type(p, { baselineFhr: '140' });
+
+  await lc(page).locator('[data-labour-care-plan]').click();
+  const plan = page.locator('[data-labour-care-plan-form]');
+  await expect(plan).toBeVisible();
+  for (const [name, text] of [
+    ['assessment', 'Made-up assessment for the check.'],
+    ['plan', 'Made-up plan for the check.'],
+  ] as const) {
+    await expectUncovered(page, field(plan, name), `the plan's "${name}" box`);
+    await field(plan, name).click();
+    await page.keyboard.type(text);
+    await expect(field(plan, name)).toHaveValue(text);
+  }
+  await plan.locator('[data-labour-care-plan-save]').scrollIntoViewIfNeeded();
+  await expectUncovered(page, plan.locator('[data-labour-care-plan-save]'), 'the plan\'s "Save"');
+  await expect(plan.locator('[data-labour-care-plan-save]')).toBeEnabled();
+
+  await expect(fhr(p), 'the entry form still holds 140').toHaveValue('140');
+  await p.locator('[data-labour-care-save]').scrollIntoViewIfNeeded();
+  await expectUncovered(page, p.locator('[data-labour-care-save]'), 'the entry form\'s "Save"');
+  await expect(p.locator('[data-labour-care-save]')).toBeEnabled();
+});
