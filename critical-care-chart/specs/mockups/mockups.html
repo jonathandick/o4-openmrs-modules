@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Critical care chart mockups</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+</head>
+<body>
+<style>
+:root{--pg:#f2f4f8;--pgink:#121619;--pgink2:#4d5358;color-scheme:light}
+body{background:var(--pg);color:var(--pgink);margin:0;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font:14px/1.4 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif}
+h1{font-size:24px;font-weight:600;margin:0 0 4px;text-wrap:balance}
+p.lead{max-width:65ch;color:var(--pgink2);margin:0 0 8px}
+h2.cap{font-size:16px;font-weight:600;margin:28px 0 4px;text-wrap:balance}
+p.say{max-width:75ch;color:var(--pgink2);margin:0 0 10px}
+.mk{--bg:#f4f4f4;--card:#fff;--ink:#161616;--ink2:#525252;--line:#e0e0e0;--blue:#0f62fe;--red:#da1e28;--redbg:#fff1f1;--teal:#005d5d;--bar:#004144;--note:#fcf4d6;--purple:#6929c4;--purplebg:#f6f2ff;color:var(--ink)}
+.mk *{box-sizing:border-box}
+.scroll{overflow-x:auto;padding:0 0 8px}
+.screen{width:1280px;height:1010px;background:var(--bg);border:1px solid #c6c6c6;position:relative;overflow:hidden}
+.screen.small{height:360px;width:900px}
+.top{background:var(--bar);color:#fff;height:48px;display:flex;align-items:center;padding:0 16px;gap:16px}
+.top b{font-weight:600}.top span{margin-left:auto;color:#d0d0d0;font-size:12px}
+.synth{background:var(--note);border-bottom:1px solid #f1c21b;padding:4px 16px;font-size:12px}
+.body{display:flex;height:936px}
+.nav{width:190px;background:var(--card);border-right:1px solid var(--line);padding:8px 0;flex:none}
+.nav div{padding:7px 16px;color:var(--ink2)}
+.nav .on{color:var(--ink);font-weight:600;border-left:4px solid var(--teal);background:#e8e8e8;padding-left:12px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.banner{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:16px;align-items:center}
+.av{width:44px;height:44px;background:#d0e2ff;display:grid;place-items:center;font-weight:600;color:#0043ce}
+.banner .n{font-size:18px;font-weight:600}.banner .d{color:var(--ink2);font-size:12px}
+.banner .vis{margin-left:auto;display:flex;gap:6px}.tag{display:inline-block;padding:2px 8px;border-radius:12px;background:#d0e2ff;color:#0043ce;font-size:12px}
+.tag.g{background:#e0e0e0;color:#393939}.tag.t{background:#9ef0f0;color:#004144}
+.pad{padding:14px 16px;min-width:0;overflow:hidden}
+.pad h3{font-size:20px;font-weight:400;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);padding:14px 16px;margin-bottom:10px}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:10px 40px 10px 16px}
+.btn.sec{background:#393939}.btn.ghost{background:none;color:var(--blue);padding:10px 12px}.btn.off{background:#c6c6c6;color:#8d8d8d}
+.kv{display:flex;flex-wrap:wrap;gap:8px 28px}.kv div span{display:block;color:var(--ink2);font-size:12px}
+.row{display:flex;align-items:center;gap:12px;margin:8px 0}
+.day{display:flex;align-items:center;gap:8px;font-size:13px}.day b{font-weight:600}
+table.g{border-collapse:collapse;background:var(--card);font-size:12px}
+.g th,.g td{border:1px solid var(--line);height:22px;min-width:52px;text-align:center;padding:1px 4px;font-weight:400;white-space:nowrap}
+.g th.r{text-align:left;min-width:178px}.g td.a{color:var(--ink2);font-size:11px;min-width:96px}
+.g tr.t th{background:#f4f4f4;font-weight:600}
+.g tr.calc th.r,.g tr.calc td{background:#fafafa;color:#393939}.g tr.calc th.r{font-style:italic}
+.g td.now{background:#edf5ff}
+.oor{color:var(--red);font-weight:600;border:1.5px solid var(--red);border-radius:9px;padding:0 4px}
+td.oorc{background:var(--redbg)}
+.d2{color:var(--purple);border:1.5px dashed var(--purple);padding:0 3px;font-size:11px}
+td.d2c{background:var(--purplebg)}
+.ws{width:380px;flex:none;background:var(--card);border-left:1px solid #8d8d8d;display:flex;flex-direction:column}
+.ws .h{background:#e0e0e0;padding:10px 16px;font-weight:600;display:flex;justify-content:space-between}
+.ws .c{padding:4px 16px;flex:1;overflow:hidden}
+.ws .f{display:flex}.ws .f .btn{flex:1;padding:12px 16px}
+.ws .grp{font-weight:600;font-size:12px;margin:10px 0 0;border-top:1px solid var(--line);padding-top:6px}
+.ws label{display:block;font-size:11px;color:var(--ink2);margin:5px 0 2px}
+.two{display:flex;gap:8px}.two>div{flex:1}
+.in{background:#f4f4f4;border-bottom:1px solid #8d8d8d;padding:4px 10px;min-height:26px;font-size:13px}
+.in.typed{background:#fff;outline:1px solid #8d8d8d;outline-offset:-1px}
+.in.oorf{border-bottom:2px solid var(--red)}
+.in.bad{outline:2px solid var(--red);outline-offset:-2px;background:#fff}
+.msg{font-size:11px;margin-top:2px}.msg.o{color:var(--red);font-weight:600}.msg.b{color:var(--red)}
+.radio{display:flex;gap:10px;font-size:12px;padding:3px 0}.radio span:before{content:"○ ";color:#8d8d8d}.radio span.on:before{content:"● ";color:var(--ink)}
+.calcline{font-size:12px;color:#393939;background:#f4f4f4;padding:3px 10px;margin-top:4px}
+.rail{width:44px;flex:none;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:14px}
+.rail i{width:18px;height:18px;border:1.5px solid #8d8d8d;border-radius:3px;display:block}
+.note{position:absolute;background:var(--note);border:1px solid #f1c21b;padding:6px 10px;font-size:12px;max-width:260px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.warnbar{background:#fcf4d6;border-left:3px solid #f1c21b;padding:8px 12px;font-size:13px;margin-bottom:10px}
+.infobar{background:#edf5ff;border-left:3px solid var(--blue);padding:8px 12px;font-size:13px;margin-bottom:10px}
+ul.miss{margin:6px 0 0;padding-left:18px;font-family:"IBM Plex Mono",monospace;font-size:12px}
+.legend{font-size:11px;color:var(--ink2);margin-top:6px}
+</style>
+<h1>Critical care chart mockups</h1>
+<p class="lead">Every person, value and place is made up. The chart around the module is a rough stand-in for OpenMRS 3's patient chart; yellow notes are comments on the picture, not part of the screen. Times are the browser's local time.</p>
+<div class="mk" id="out"></div>
+<script>
+const items=['Patient summary','Vitals & Biometrics','Medications','Orders','Results','Visits','Allergies','Conditions','Attachments','Appointments','Critical care chart'];
+const nav=on=>'<div class="nav">'+items.map(i=>'<div class="'+(i===on?'on':'')+'">'+i+'</div>').join('')+'</div>';
+const topBar='<div class="top"><b>OpenMRS</b> Critical Care Unit (made up)<span>nurse1 (made up)</span></div><div class="synth">Mockup. Made-up patient and values.</div>';
+const banner=(tags)=>'<div class="banner"><div class="av">TE</div><div><div class="n">Tomas Example</div><div class="d">Male · 58 yrs · 14-Feb-1968 · ID 10000Y4 (made up)</div></div><div class="vis">'+tags+'</div></div>';
+const visit='<span class="tag">Active visit</span>';
+const adm='<span class="tag t">Admitted · Inpatient Ward (made up)</span>';
+const rail='<div class="rail"><i></i><i></i><i></i><i></i></div>';
+const scr=(navOn,main,extra)=>topBar+'<div class="body">'+nav(navOn)+'<div class="main">'+main+'</div>'+(extra||'')+'</div>';
+const O=v=>'<span class="oor">'+v+'</span>';
+// grid: hours 07..14 of the fluid day starting 07:00 on 18 Dec 2026; now is 14:20
+const H=['07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00'];
+const rowsSpec=[
+ ['t','Circulation'],
+ ['r','Heart rate (/min)','≤50, ≥91',['',O(104),O(112),O(98),O(92),'88','86','']],
+ ['r','Systolic BP (mmHg)','≤110, ≥220',['',O(102),O(86),O(108),'118','124','126','']],
+ ['r','Diastolic BP (mmHg)','none',['','58','52','60','64','66','68','']],
+ ['c','MAP (mmHg), worked out','<65',['','73',O(63),'76','82','85','87','']],
+ ['t','Breathing'],
+ ['r','Respiratory rate (/min)','≤11, ≥21',['',O(24),O(22),'20','18','18','16','']],
+ ['r','SpO2 (%)','≤95',['',O(92),O(94),O(95),'96','97','97','']],
+ ['r','Respiratory support','none',['','NIV','NIV','HFNC','HFNC','HFNC','NC','']],
+ ['r','FiO2 (%)','none',['','60','50','45','40','35','','']],
+ ['r','Oxygen flow (L/min)','none',['','','','50','45','40','4','']],
+ ['r','PEEP (cmH2O)','none',['','8','8','','','','','']],
+ ['t','Neurological and temperature'],
+ ['r','Level of consciousness (AVPU)','V, P, U',['',O('V'),O('V'),'<span class="d2">Confusion</span>','A','A','A','']],
+ ['r','Temperature (°C)','≤36.0, ≥38.1',['',O('38.4'),'',O('38.2'),'','37.8','','']],
+ ['t','Fluids'],
+ ['r','Fluid in, intravenous (mL)','none',['','125','125','100','100','100','80','']],
+ ['r','Fluid in, by mouth or tube (mL)','none',['','50','','','50','','100','']],
+ ['r','Urine output (mL)','see below',['','25','30','45','60','55','70','']],
+ ['r','Other output (mL)','none',['','50','','','','100','','']],
+ ['c','Urine, mL/kg/h (weight 80 kg)','<0.5',['',O('0.31'),O('0.37'),'0.56','0.75','0.68','0.87','']],
+ ['c','In this hour (mL)','',['','175','125','100','150','100','180','']],
+ ['c','Out this hour (mL)','',['','75','30','45','60','155','70','']],
+ ['c','Balance this hour (mL)','',['','+100','+95','+55','+90','−55','+110','']],
+ ['c','Running balance since 07:00 (mL)','',['','+100','+195','+250','+340','+285','+395','']],
+];
+function grid(cols){
+  cols=cols||H.length;
+  let h='<table class="g"><tr class="t"><th class="r"></th><th>Out of range</th>'+H.slice(0,cols).map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+  for(const r of rowsSpec){
+    if(r[0]==='t'){h+='<tr class="t"><th class="r">'+r[1]+'</th><th></th>'+H.slice(0,cols).map(()=>'<th></th>').join('')+'</tr>';continue;}
+    h+='<tr class="'+(r[0]==='c'?'calc':'')+'"><th class="r">'+r[1]+'</th><td class="a">'+r[2]+'</td>'+r[3].slice(0,cols).map((v,i)=>'<td class="'+(v.includes('oor')?'oorc ':'')+(v.includes('d2')?'d2c ':'')+(i===7?'now':'')+'">'+v+'</td>').join('')+'</tr>';
+  }
+  return h+'</table>';
+}
+const header='<div class="card" style="padding:10px 16px"><div class="kv"><div><span>Chart started</span>18 Dec 2026, 07:40</div><div><span>Admitted</span>18 Dec 2026, 06:55</div><div><span>Weight</span>80 kg (18 Dec, 07:40)</div><div><span>Last entry</span>13:05, nurse1</div><div><span>Now</span>14:20</div></div></div>';
+const dayBar='<div class="row"><span class="btn" style="padding:8px 30px 8px 14px">Record observations</span><div class="day" style="margin-left:auto"><span class="btn ghost">◀ Earlier day</span><b>Fluid day: 18 Dec 07:00 – 19 Dec 06:59</b><span class="btn off" style="padding:8px 12px">Later day ▶</span></div></div>';
+const chart=(cols)=>'<div class="pad"><h3>Critical care chart</h3>'+header+dayBar+'<div style="overflow:hidden">'+grid(cols)+'</div><div class="legend">NIV non-invasive ventilation · HFNC high-flow nasal cannula · NC nasal cannula. Columns are clock hours; the day scrolls on to 06:00. Urine per kg is shown rounded down to two decimals.</div></div>';
+const f=(l,v,cls,msg)=>'<label>'+l+'</label><div class="in '+(cls||'')+'">'+(v||'')+'</div>'+(msg||'');
+const S=[
+['1-not-admitted','1. The chart of a patient who is not admitted','The entry is in the chart\'s left menu for every patient. With an active visit but no admission in it, the page says the chart is for an admitted patient and offers nothing to start.',
+ scr('Critical care chart',banner(visit)+'<div class="pad"><h3>Critical care chart</h3><div class="card">The critical care chart is kept for a patient admitted in this visit. This visit has no admission. Admit the patient from the ward to begin.</div></div>',rail)],
+['2-not-started','2. Admitted, no chart yet','One sentence and one button.',
+ scr('Critical care chart',banner(visit+adm)+'<div class="pad"><h3>Critical care chart</h3><div class="card"><p style="margin:0 0 12px">No critical care chart for this visit. Start one when hourly observations begin.</p><span class="btn">Start critical care chart</span></div></div>',rail)],
+['3-start','3. Starting the chart','The start time is now and can be changed; it cannot be before the admission or in the future. Weight is optional: the latest weight on record is shown, and the one typed here is saved with the start.',
+ scr('Critical care chart',banner(visit+adm)+'<div class="pad"><h3>Critical care chart</h3><div class="card" style="max-width:560px"><b>Start critical care chart</b><label style="display:block;font-size:12px;color:#525252;margin:12px 0 3px">Chart starts at</label><div class="in typed" style="font-size:14px">18 Dec 2026, 07:40</div><label style="display:block;font-size:12px;color:#525252;margin:12px 0 3px">Weight (kg), for urine per kg</label><div class="in typed" style="font-size:14px">80</div><div class="msg" style="color:#525252">Latest weight on record: 78 kg, 2 Nov 2026. Leave empty to start without one; urine per kg is then not worked out.</div><div style="margin-top:16px"><span class="btn sec">Cancel</span> <span class="btn">Start chart</span></div></div></div>',rail)],
+['4-chart','4. The chart, seven hours in','Rows in groups, an "Out of range" column printed beside each, clock-hour columns for one fluid day. Out-of-range values are red and circled and their cells tinted. MAP, urine per kg and the fluid lines are worked out and never saved. At 10:00 the consciousness cell holds an answer that is not one of the row\'s values (rule D2 of the Labour Care Guide).',
+ scr('Critical care chart',banner(visit+adm)+chart(),rail)+'<div class="note" style="left:960px;top:640px">Dashed purple: saved under the row\'s concept with an answer that is none of the row\'s four. Shown by the dictionary\'s name, never marked out of range; the page says it was not checked.</div>'],
+['5-entry','5. Recording an hour, in the chart\'s side panel','Opened by "Record observations". Empty fields save nothing. An out-of-range value is marked as it is typed; a value the site\'s dictionary would refuse is refused as it is typed, with the dictionary\'s limits. MAP is worked out as both pressures are typed.',
+ scr('Critical care chart',banner(visit+'<span class="tag t">Admitted</span>')+chart(5).replace('<div><span>Now</span>14:20</div>',''),'<div class="ws"><div class="h"><span>Record observations</span><span>✕</span></div><div class="c">'+f('Time of observation','18 Dec 2026, 14:05','typed','<div class="msg" style="color:#525252">Set when the first value was typed. It can be changed.</div>')+
+ '<div class="grp">Circulation</div><div class="two"><div>'+f('Heart rate (/min)','84','typed')+'</div><div>'+f('Systolic BP (mmHg)','104','typed oorf','<div class="msg o">Out of range: ≤110, ≥220</div>')+'</div><div>'+f('Diastolic BP','60','typed')+'</div></div><div class="calcline">MAP 75 mmHg (worked out, not saved)</div>'+
+ '<div class="grp">Breathing</div><div class="two"><div>'+f('Resp. rate (/min)','18','typed')+'</div><div>'+f('SpO2 (%)','96','typed')+'</div></div>'+
+ '<label>Respiratory support</label><div class="in typed">Nasal cannula ▾</div><div class="two"><div>'+f('FiO2 (%)','0.4','bad','<div class="msg b">This site\'s dictionary accepts whole numbers 0 to 100. 0.4 cannot be saved here.</div>')+'</div><div>'+f('O2 flow (L/min)','3','typed')+'</div><div>'+f('PEEP (cmH2O)','')+'</div></div>'+
+ '<div class="grp">Neurological and temperature</div><label>Level of consciousness</label><div class="radio"><span class="on">A</span><span>V</span><span>P</span><span>U</span></div>'+f('Temperature (°C)','','')+
+ '<div class="grp">Fluids since the last entry (mL)</div><div class="two"><div>'+f('In, IV','80','typed')+'</div><div>'+f('In, mouth/tube','')+'</div><div>'+f('Urine','35','typed')+'</div><div>'+f('Other out','')+'</div></div>'+
+ '</div><div class="f"><span class="btn sec">Cancel</span><span class="btn">Save</span></div></div>'+rail)+'<div class="note" style="left:300px;top:940px">"Save" saves nothing while a value is refused, and says why. An out-of-range value is not refused.</div>'],
+['6-settings-missing','6. A setting is missing','The site has not set every setting. The page names each one that is missing and offers nothing to start, so nothing is saved against the wrong concept. The same page as the Labour Care Guide\'s.',
+ scr('Critical care chart',banner(visit+adm)+'<div class="pad"><h3>Critical care chart</h3><div class="warnbar"><b>This site has not finished setting up the critical care chart.</b> These settings have no value:<ul class="miss"><li>concepts.peep</li><li>concepts.supportHighFlow</li><li>dischargeEncounterTypeUuid</li></ul><div style="margin-top:6px">Nothing can be recorded until they are set. Ask whoever looks after this site\'s settings.</div></div></div>',rail)],
+['7-discharged','7. After discharge: read, not added to','A discharge later than the admission, or the end of the visit, ends the chart for adding. It can still be read, day by day.',
+ scr('Critical care chart',banner(visit+'<span class="tag g">Discharged 18 Dec, 15:10</span>')+'<div class="pad"><h3>Critical care chart</h3><div class="infobar">The patient was discharged at 18 Dec 2026, 15:10. The chart can be read; nothing more can be recorded in it.</div>'+header.replace('14:20','15:30')+'<div class="row"><div class="day" style="margin-left:auto"><span class="btn ghost">◀ Earlier day</span><b>Fluid day: 18 Dec 07:00 – 19 Dec 06:59</b><span class="btn off" style="padding:8px 12px">Later day ▶</span></div></div><div style="overflow:hidden">'+grid(7)+'</div></div>',rail)],
+['8-cells','8. Close-up of cells','Two values in one hour are both shown, earliest first; a worked-out line uses their sum for volumes and each pair for MAP. A value from O3\'s own vitals form under the same concept is shown too (it is the same observation).',
+ '<div style="padding:16px;background:#fff;height:100%"><table class="g" style="font-size:13px"><tr class="t"><th class="r"></th><th>Out of range</th><th>11:00</th><th>12:00</th><th>13:00</th></tr>'+
+ '<tr><th class="r">Heart rate (/min)</th><td class="a">≤50, ≥91</td><td class="oorc">'+O(92)+' 88</td><td>88</td><td>86</td></tr>'+
+ '<tr><th class="r">Urine output (mL)</th><td class="a">see below</td><td>30 30</td><td>55</td><td>70</td></tr>'+
+ '<tr class="calc"><th class="r">Urine, mL/kg/h (weight 80 kg)</th><td class="a">&lt;0.5</td><td>0.75</td><td>0.68</td><td>0.87</td></tr>'+
+ '<tr><th class="r">Level of consciousness (AVPU)</th><td class="a">V, P, U</td><td class="d2c"><span class="d2">Confusion</span></td><td>A</td><td>A</td></tr></table>'+
+ '<div class="legend" style="margin-top:10px;font-size:12px">11:00 heart rate: 92 at 11:05 and 88 at 11:45. Urine: 30 at 11:05 and 30 at 11:45, 60 mL in the hour: 60 ÷ 80 = 0.75 mL/kg/h.<br>Confusion: not one of this row\'s values. Not checked against the row\'s range.</div></div>']
+];
+document.getElementById('out').innerHTML=S.map(s=>'<h2 class="cap">'+s[1]+'</h2><p class="say">'+s[2]+'</p><div class="scroll"><div class="screen'+(s[0]==='8-cells'?' small':'')+'" id="s'+s[0]+'">'+s[3]+'</div></div>').join('');
+</script>
+</body>
+</html>
