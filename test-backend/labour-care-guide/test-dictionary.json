@@ -62,7 +62,10 @@
       "name": "Labour onset",
       "datatype": "Coded",
       "class": "Question",
-      "answers": ["labourOnsetSpontaneous", "labourOnsetInduced"]
+      "answers": [
+        "labourOnsetSpontaneous",
+        "labourOnsetInduced"
+      ]
     },
     {
       "setting": "rupturedMembranes",
@@ -70,7 +73,11 @@
       "name": "Ruptured membranes at start of labour care record",
       "datatype": "Coded",
       "class": "Question",
-      "answers": ["membranesNotRuptured", "membranesRuptured", "membranesUnknown"]
+      "answers": [
+        "membranesNotRuptured",
+        "membranesRuptured",
+        "membranesUnknown"
+      ]
     },
     {
       "setting": "rupturedMembranesAt",
@@ -108,6 +115,196 @@
       "datatype": "Numeric",
       "class": "Finding",
       "units": "cm"
+    },
+    {
+      "setting": "companion",
+      "uuid": "2cbc352c-06db-5277-9867-d441e77b4264",
+      "name": "Labour care guide: Companion (code)",
+      "datatype": "Text",
+      "class": "Finding"
+    },
+    {
+      "setting": "painRelief",
+      "uuid": "7147c76a-7001-565f-a029-95580bf721bd",
+      "name": "Labour care guide: Pain relief (code)",
+      "datatype": "Text",
+      "class": "Finding"
+    },
+    {
+      "setting": "oralFluid",
+      "uuid": "e8954eed-cbd8-58ab-a0bb-ab9992d81c2a",
+      "name": "Labour care guide: Oral fluid (code)",
+      "datatype": "Text",
+      "class": "Finding"
+    },
+    {
+      "setting": "posture",
+      "uuid": "fb3b8c93-5ebc-56f7-88b1-105846f0d901",
+      "name": "Labour care guide: Posture (code)",
+      "datatype": "Text",
+      "class": "Finding"
+    },
+    {
+      "setting": "fhrDeceleration",
+      "uuid": "ef867a71-73c0-5cc5-a0b9-7e51cdec290a",
+      "name": "Labour care guide: Fetal heart rate deceleration (code)",
+      "datatype": "Text",
+      "class": "Finding"
+    },
+    {
+      "setting": "amnioticFluid",
+      "uuid": "6d68eaa3-02d5-59da-a78a-d3bb87747fdf",
+      "name": "Labour care guide: Amniotic fluid (code)",
+      "datatype": "Text",
+      "class": "Finding"
+    },
+    {
+      "setting": "fetalPosition",
+      "uuid": "d6407221-97a7-59d6-8c32-243e671906ba",
+      "name": "Labour care guide: Fetal position (code)",
+      "datatype": "Text",
+      "class": "Finding"
+    },
+    {
+      "setting": "caput",
+      "uuid": "748e4593-5ae1-50f6-94d0-31a09c5cd694",
+      "name": "Labour care guide: Caput (code)",
+      "datatype": "Text",
+      "class": "Finding"
+    },
+    {
+      "setting": "moulding",
+      "uuid": "85030a8c-52e8-5e7b-913d-35ebae5ca23e",
+      "name": "Labour care guide: Moulding (code)",
+      "datatype": "Text",
+      "class": "Finding"
+    },
+    {
+      "setting": "urineProtein",
+      "uuid": "83aaa40d-578a-5e5c-8402-bfd3e744a341",
+      "name": "Labour care guide: Urine protein (code)",
+      "datatype": "Text",
+      "class": "Finding"
+    },
+    {
+      "setting": "urineAcetone",
+      "uuid": "dfb08e4f-3be2-5962-99be-be548e42fb7d",
+      "name": "Labour care guide: Urine acetone (code)",
+      "datatype": "Text",
+      "class": "Finding"
+    },
+    {
+      "setting": "descent",
+      "uuid": "4febdb74-3e37-52b5-a115-f44e21572e89",
+      "name": "Labour care guide: Descent of the head, fifths (code)",
+      "datatype": "Text",
+      "class": "Finding"
+    },
+    {
+      "setting": "contractionDuration",
+      "uuid": "f656d59a-f92a-5a30-8273-3b5707162b9e",
+      "name": "Labour care guide: Duration of contractions",
+      "datatype": "Numeric",
+      "class": "Finding",
+      "units": "seconds"
+    },
+    {
+      "setting": "assessment",
+      "uuid": "6ad73321-4224-5d00-a013-3c36cdbcb07a",
+      "name": "Labour care guide: Assessment",
+      "datatype": "Text",
+      "class": "Question"
+    },
+    {
+      "setting": "plan",
+      "uuid": "5aaad43d-965f-5905-a1b5-b474a33bcf91",
+      "name": "Labour care guide: Plan",
+      "datatype": "Text",
+      "class": "Question"
+    },
+    {
+      "setting": "pushingBegan",
+      "uuid": "ef4b8b7b-b93b-5a5a-b923-bb70b318e7e3",
+      "name": "Labour care guide: Pushing began, date and time",
+      "datatype": "Datetime",
+      "class": "Question"
+    },
+    {
+      "setting": "recordEndedSpontaneousVaginalBirth",
+      "uuid": "8e6e7098-3851-5ca4-aa2b-0e41d125a953",
+      "name": "Labour care guide: record ended, spontaneous vaginal birth",
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    {
+      "setting": "recordEndedAssistedVaginalBirth",
+      "uuid": "e967c98c-076d-55ab-8cb7-ff6741f400fd",
+      "name": "Labour care guide: record ended, assisted vaginal birth",
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    {
+      "setting": "recordEndedCaesareanBirth",
+      "uuid": "d5e6257b-c156-57d4-9b98-d4c3f870bfdb",
+      "name": "Labour care guide: record ended, caesarean birth",
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    {
+      "setting": "recordEndedTransferred",
+      "uuid": "6dc225e9-a5a8-547b-a816-e1f17d96c606",
+      "name": "Labour care guide: record ended, transferred",
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    {
+      "setting": "labourRecordEnded",
+      "uuid": "9f1a632c-1469-55e2-a808-290ffc210eb5",
+      "name": "Labour care guide: How the labour record ended",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "recordEndedSpontaneousVaginalBirth",
+        "recordEndedAssistedVaginalBirth",
+        "recordEndedCaesareanBirth",
+        "recordEndedTransferred"
+      ]
+    },
+    {
+      "setting": "birthRecorded",
+      "uuid": "89f0bfe8-da91-59e6-a50c-2861e0fe6802",
+      "name": "Labour care guide: Birth recorded, date and time",
+      "datatype": "Datetime",
+      "class": "Question"
+    },
+    {
+      "setting": "transferredAt",
+      "uuid": "2dfc75f9-51e6-5c32-a7a2-793174de7724",
+      "name": "Labour care guide: Time she left for another facility",
+      "datatype": "Datetime",
+      "class": "Question"
+    },
+    {
+      "setting": "transferredTo",
+      "uuid": "e3637581-d452-58a0-ae2f-3854dbb497c6",
+      "name": "Labour care guide: Where she was transferred to",
+      "datatype": "Text",
+      "class": "Question"
+    },
+    {
+      "setting": "voidedObservation",
+      "uuid": "f9bea9cf-06b4-508f-a724-e5900b9ed16c",
+      "name": "Labour care guide: Observation marked entered in error (its id)",
+      "datatype": "Text",
+      "class": "Question"
+    }
+  ],
+  "otherEncounterTypes": [
+    {
+      "setting": "correctionsEncounterTypeUuid",
+      "uuid": "b5f965a7-ee49-5cae-a2ec-383d820e17c7",
+      "name": "Labour care corrections",
+      "description": "Lists the observations of the Labour care record marked entered in error, so that they can be found again. Test data."
     }
   ]
 }

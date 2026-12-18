@@ -1,20 +1,28 @@
 // The labour care record in the patient chart's main area. The chart hands it the patient.
 // This file decides which of the record's states is shown; it works out nothing clinical and
 // never calls the backend: reading and saving are the data folder's.
-import React, { useCallback, useEffect, useState } from 'react';
+//
+// The page follows the visit (rule V1): it asks again every few seconds whether the woman has an
+// active visit, and reads the record again when that changes, so a visit started from the chart
+// while this page is open is noticed without a reload.
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useConfig } from '@openmrs/esm-framework';
 import { useTranslation } from 'react-i18next';
 import {
   activeVisit,
-  readRecord,
+  readState,
   type ActiveVisit,
-  type LabourRecord,
+  type VisitState,
 } from '../data/labour-record.ts';
 import { missingSettings, type Settings } from '../settings.ts';
 import { EntryPanel } from './entry-panel.tsx';
-import { RecordView } from './record.tsx';
+import { describeRecord } from './model.ts';
+import { EndForm, ErrorForm, PlanForm, PushingForm } from './panels.tsx';
+import { RecordView, type Correction } from './record.tsx';
+import { ROW_NAMES } from './rows.ts';
 import { StartForm } from './start-form.tsx';
 import { styles } from './styles.ts';
+import { clock, initials } from './times.ts';
 
 interface Props {
   patientUuid: string;
@@ -25,9 +33,17 @@ type Shown =
   | { state: 'loading' }
   | { state: 'failed' }
   | { state: 'no-visit' }
-  | { state: 'not-started'; visit: ActiveVisit }
-  | { state: 'starting'; visit: ActiveVisit }
-  | { state: 'record'; visit: ActiveVisit; record: LabourRecord };
+  | { state: 'ready'; visit: ActiveVisit; data: VisitState };
+
+type Open =
+  | { kind: 'entry' }
+  | { kind: 'plan' }
+  | { kind: 'pushing' }
+  | { kind: 'end' }
+  | { kind: 'error'; correction: Correction };
+
+/** How often the page asks whether the visit has changed. */
+const VISIT_CHECK_MS = 3000;
 
 /** The time now, read again twice a minute, so the grid and the "time now" keep up. */
 function useNow(): number {
@@ -51,7 +67,11 @@ export function LabourCare({ patientUuid, patient }: Props) {
   const female = patient?.gender === 'female';
   const now = useNow();
   const [shown, setShown] = useState<Shown>({ state: 'loading' });
-  const [panelOpen, setPanelOpen] = useState(false);
+  const [starting, setStarting] = useState(false);
+  const [open, setOpen] = useState<Open | undefined>();
+  const [showEarlier, setShowEarlier] = useState(false);
+  const latest = useRef<Shown>(shown);
+  latest.current = shown;
 
   /** Reads the visit and its record from the backend. What is shown is only what it confirmed. */
   const read = useCallback(async () => {
@@ -61,10 +81,8 @@ export function LabourCare({ patientUuid, patient }: Props) {
         setShown({ state: 'no-visit' });
         return;
       }
-      const record = await readRecord(patientUuid, visit.uuid, settings);
-      setShown(
-        record === undefined ? { state: 'not-started', visit } : { state: 'record', visit, record },
-      );
+      const data = await readState(patientUuid, visit.uuid, settings);
+      setShown({ state: 'ready', visit, data });
     } catch {
       setShown({ state: 'failed' });
     }
@@ -74,13 +92,54 @@ export function LabourCare({ patientUuid, patient }: Props) {
     if (settingsReady && female) void read();
   }, [settingsReady, female, read]);
 
+  // Rule V1: notice a visit started (or ended) while the page is open.
+  useEffect(() => {
+    if (!settingsReady || !female) return undefined;
+    const timer = setInterval(() => {
+      void (async () => {
+        try {
+          const current = latest.current;
+          if (current.state === 'loading' || current.state === 'failed') return;
+          const visit = await activeVisit(patientUuid);
+          const known = current.state === 'ready' ? current.visit.uuid : undefined;
+          if (visit?.uuid !== known) await read();
+        } catch {
+          // The next check tries again; what is on the page stays as it was.
+        }
+      })();
+    }, VISIT_CHECK_MS);
+    return () => {
+      clearInterval(timer);
+    };
+  }, [settingsReady, female, patientUuid, read]);
+
+  const record = shown.state === 'ready' ? shown.data.record : undefined;
+  const earlier = shown.state === 'ready' ? shown.data.earlier : undefined;
   const state = !settingsReady
     ? 'settings-missing'
     : patient === undefined
       ? 'loading'
       : !female
         ? 'not-female'
-        : shown.state;
+        : shown.state === 'ready'
+          ? record !== undefined
+            ? 'record'
+            : starting
+              ? 'starting'
+              : 'not-started'
+          : shown.state;
+
+  const close = () => {
+    setOpen(undefined);
+  };
+  const saved = async () => {
+    await read();
+    setOpen(undefined);
+  };
+  const rowName = (key: string) => {
+    const [id, english] = ROW_NAMES[key] ?? [key, key];
+    return t(id, english);
+  };
 
   return (
     <div className="lcg" data-labour-care="" data-state={state}>
@@ -126,11 +185,9 @@ export function LabourCare({ patientUuid, patient }: Props) {
         </p>
       )}
 
-      {state === 'not-started' && shown.state === 'not-started' && (
+      {state === 'not-started' && (
         <div className="lcg-box">
-          <p data-labour-care-none="">
-            {t('noRecord', 'No labour care record for this visit')}
-          </p>
+          <p data-labour-care-none="">{t('noRecord', 'No labour care record for this visit')}</p>
           <p className="lcg-quiet">
             {t(
               'whenStarted',
@@ -142,7 +199,7 @@ export function LabourCare({ patientUuid, patient }: Props) {
             className="cds--btn cds--btn--primary"
             data-labour-care-start=""
             onClick={() => {
-              setShown({ state: 'starting', visit: shown.visit });
+              setStarting(true);
             }}
           >
             {t('startRecord', 'Start labour care record')}
@@ -150,40 +207,128 @@ export function LabourCare({ patientUuid, patient }: Props) {
         </div>
       )}
 
-      {state === 'starting' && shown.state === 'starting' && (
+      {state === 'not-started' && earlier !== undefined && (
+        <div className="lcg-earlier" data-labour-care-earlier="">
+          <p>
+            {t(
+              'earlierRecord',
+              'A record started at {{start}} was marked started in error by {{who}} at {{time}}: {{reason}}.',
+              {
+                start: clock(earlier.record.start.activeLabourDiagnosedAt),
+                who: initials(earlier.markedBy),
+                time: clock(earlier.markedAt),
+                reason: earlier.reason,
+                interpolation: { escapeValue: false },
+              },
+            )}{' '}
+            <button
+              type="button"
+              className="cds--btn cds--btn--ghost"
+              data-labour-care-earlier-show=""
+              onClick={() => {
+                setShowEarlier(!showEarlier);
+              }}
+            >
+              {showEarlier ? t('hideIt', 'Hide it') : t('showIt', 'Show it')}
+            </button>
+          </p>
+          {showEarlier && (
+            <div data-labour-care-earlier-record="">
+              <RecordView record={earlier.record} now={now} earlier />
+            </div>
+          )}
+        </div>
+      )}
+
+      {state === 'starting' && shown.state === 'ready' && (
         <StartForm
           patientUuid={patientUuid}
           visit={shown.visit}
           settings={settings}
           onCancel={() => {
-            setShown({ state: 'not-started', visit: shown.visit });
+            setStarting(false);
           }}
-          onSaved={read}
+          onSaved={async () => {
+            await read();
+            setStarting(false);
+          }}
         />
       )}
 
-      {state === 'record' && shown.state === 'record' && (
+      {state === 'record' && shown.state === 'ready' && record !== undefined && (
         <>
           <RecordView
-            record={shown.record}
+            record={record}
             now={now}
             onRecord={() => {
-              setPanelOpen(true);
+              setOpen({ kind: 'entry' });
+            }}
+            onPlan={() => {
+              setOpen({ kind: 'plan' });
+            }}
+            onPushing={() => {
+              setOpen({ kind: 'pushing' });
+            }}
+            onEnd={() => {
+              setOpen({ kind: 'end' });
+            }}
+            onCorrect={(correction) => {
+              setOpen({ kind: 'error', correction });
             }}
           />
-          {panelOpen && (
+          {open?.kind === 'entry' && (
             <EntryPanel
               patientUuid={patientUuid}
               visit={shown.visit}
               settings={settings}
-              activeLabourDiagnosedAt={shown.record.start.activeLabourDiagnosedAt}
-              onClose={() => {
-                setPanelOpen(false);
-              }}
-              onSaved={async () => {
-                await read();
-                setPanelOpen(false);
-              }}
+              activeLabourDiagnosedAt={record.start.activeLabourDiagnosedAt}
+              secondStage={record.pushingBeganAt !== undefined && Date.now() >= record.pushingBeganAt}
+              onClose={close}
+              onSaved={saved}
+            />
+          )}
+          {open?.kind === 'plan' && (
+            <PlanForm
+              patientUuid={patientUuid}
+              visit={shown.visit}
+              settings={settings}
+              answering={describeRecord(record, now).alerts.map((alert) =>
+                alert.key === 'secondStage'
+                  ? t('secondStageShort', 'Second stage: birth not completed in time')
+                  : `${rowName(alert.key)} ${String(alert.value)} at ${clock(alert.time)}`,
+              )}
+              onClose={close}
+              onSaved={saved}
+            />
+          )}
+          {open?.kind === 'pushing' && (
+            <PushingForm
+              patientUuid={patientUuid}
+              visit={shown.visit}
+              settings={settings}
+              activeLabourDiagnosedAt={record.start.activeLabourDiagnosedAt}
+              onClose={close}
+              onSaved={saved}
+            />
+          )}
+          {open?.kind === 'end' && (
+            <EndForm
+              patientUuid={patientUuid}
+              visit={shown.visit}
+              settings={settings}
+              record={record}
+              onClose={close}
+              onSaved={saved}
+            />
+          )}
+          {open?.kind === 'error' && (
+            <ErrorForm
+              patientUuid={patientUuid}
+              visit={shown.visit}
+              settings={settings}
+              correction={open.correction}
+              onClose={close}
+              onSaved={saved}
             />
           )}
         </>

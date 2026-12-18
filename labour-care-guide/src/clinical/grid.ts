@@ -1,67 +1,69 @@
 // Builds the record's grid and its list of alerts from observations. Pure: observations and
 // times in, a description of the grid out. Alerts are worked out here each time; none is stored.
-import { isAlert, lineFor } from './alerts.ts';
+//
+// A cell holds every value observed in its column, one after another in time order (amendment 1,
+// rules M1 to M9): none is dropped, merged, averaged or chosen. A value marked entered in error
+// keeps its place, is not an alert and is not listed.
+import { isAlert } from './alerts.ts';
 
-/** One observation as the backend confirmed it. */
+/** One observation as the backend confirmed it, in the order it was saved. */
 export interface Observation {
-  /** The backend's id for it. */
-  id: string;
+  uuid: string;
   /** The module's name for the Guide's row, for example "baselineFhr". */
   key: string;
   value: number | string;
   /** The time of observation, in milliseconds since 1970. */
-  at: number;
+  time: number;
+  /** Marked entered in error (voided in the backend). */
+  voided?: boolean;
+}
+
+/** What the record knows besides its observations. */
+export interface RecordFacts {
+  /** When pushing began: from then, columns are 15 minutes and marked second stage. */
+  pushingBeganAt?: number;
+  /** The time of birth or of leaving: the grid stops at its column, and "now" no longer extends it. */
+  endedAt?: number;
+  /** Observations that are alerts by a rule of time (the cervix, C1 to C5), by uuid. */
+  timeAlerts?: readonly string[];
 }
 
 export interface GridColumn {
   /** The column's start, in milliseconds since 1970. */
   start: number;
-  /** The same in local time, as `YYYY-MM-DDTHH:MM`. */
-  id: string;
-  /** What the column's heading reads: `HH:MM`. */
-  label: string;
+  stage: 'first' | 'second';
 }
 
 export interface GridValue {
-  id: string;
+  uuid: string;
   value: number | string;
-  at: number;
+  time: number;
   alert: boolean;
+  voided: boolean;
 }
 
 export interface GridRow {
   key: string;
-  /** The row number in the spec's table. */
-  row: number;
-  /** The "Alert" column, from the alert table. */
-  printedAlert: string;
-  /** One list of values for each column, in the columns' order; empty when nothing was observed. */
-  cells: GridValue[][];
-}
-
-export interface AlertListed {
-  id: string;
-  key: string;
-  row: number;
-  value: number | string;
-  at: number;
-  printedAlert: string;
+  /** The cells that hold something; `column` is the column's `start`. */
+  cells: { column: number; values: GridValue[] }[];
 }
 
 export interface Grid {
   columns: GridColumn[];
   rows: GridRow[];
   /** Every observation that meets the Guide's alert, earliest first. */
-  alerts: AlertListed[];
+  alerts: { uuid: string; key: string; value: number | string; time: number }[];
 }
 
-/** A column in the first stage is half an hour. */
+/** A column in the first stage is half an hour; in the second stage, 15 minutes. */
 export const FIRST_STAGE_COLUMN_MINUTES = 30;
-/** The grid shows at least this many columns (six hours), as the first view of the paper does. */
+export const SECOND_STAGE_COLUMN_MINUTES = 15;
+/** The grid shows at least this many first-stage columns (six hours), as the paper does. */
 export const FEWEST_COLUMNS = 12;
-/** And never more than this many (two days), so an abandoned record cannot grow without end. */
+/** And never more than this many of each stage, so an abandoned record cannot grow without end. */
 export const MOST_COLUMNS = 96;
 
+const minute = 60000;
 const two = (n: number) => String(n).padStart(2, '0');
 
 /** A time as local `YYYY-MM-DDTHH:MM`. */
@@ -77,62 +79,100 @@ export function columnStart(time: number): number {
   return d.getTime();
 }
 
+/** The column a time falls in: the last one that starts at or before it. */
+export function columnFor<C extends { start: number }>(columns: readonly C[], time: number): C | undefined {
+  let found: C | undefined;
+  for (const column of columns) {
+    if (column.start <= time) found = column;
+    else break;
+  }
+  return found;
+}
+
+/** The columns: clock half hours from the diagnosis; from "pushing began", 15 minutes each. */
+function buildColumns(
+  activeLabourDiagnosedAt: number,
+  latest: number,
+  facts: RecordFacts,
+  ended: boolean,
+): GridColumn[] {
+  const columns: GridColumn[] = [];
+  const first = columnStart(activeLabourDiagnosedAt);
+  const firstStep = FIRST_STAGE_COLUMN_MINUTES * minute;
+  const secondStep = SECOND_STAGE_COLUMN_MINUTES * minute;
+  const pushing =
+    facts.pushingBeganAt === undefined
+      ? undefined
+      : Math.max(Math.floor(facts.pushingBeganAt / minute) * minute, first);
+
+  for (let i = 0, start = first; i < MOST_COLUMNS; i += 1, start += firstStep) {
+    if (pushing !== undefined) {
+      if (start >= pushing) break;
+    } else if (start > latest && (ended || i >= FEWEST_COLUMNS)) {
+      break;
+    }
+    columns.push({ start, stage: 'first' });
+  }
+  if (pushing !== undefined) {
+    for (let i = 0, start = pushing; i < MOST_COLUMNS && start <= latest; i += 1, start += secondStep) {
+      columns.push({ start, stage: 'second' });
+    }
+    if (columns.every((c) => c.stage === 'first')) columns.push({ start: pushing, stage: 'second' });
+  }
+  return columns;
+}
+
 /**
  * The grid for the rows named, from the diagnosis of active labour.
  *
- * Columns are clock half hours. The first is the one active labour was diagnosed in. The last is
- * the one holding the later of `now` and the latest observation, with at least FEWEST_COLUMNS.
- * An observation is in the column of the half hour it was observed in.
+ * The last column is the one holding the later of `now` and the latest observation (of the
+ * ending and the latest observation, once the record has ended), with at least FEWEST_COLUMNS
+ * of the first stage for a record still open.
  */
 export function buildGrid(
   rowKeys: readonly string[],
   activeLabourDiagnosedAt: number,
   observations: readonly Observation[],
   now: number,
+  facts: RecordFacts = {},
 ): Grid {
-  const step = FIRST_STAGE_COLUMN_MINUTES * 60000;
-  const first = columnStart(activeLabourDiagnosedAt);
-  const latest = Math.max(now, ...observations.map((o) => o.at));
-  const wanted = Math.floor((columnStart(latest) - first) / step) + 1;
-  const count = Math.min(Math.max(wanted, FEWEST_COLUMNS), MOST_COLUMNS);
-  const columns: GridColumn[] = [];
-  for (let i = 0; i < count; i += 1) {
-    const start = first + i * step;
-    const id = localMinute(start);
-    columns.push({ start, id, label: id.slice(11) });
-  }
+  const shown = observations.filter((o) => rowKeys.includes(o.key));
+  const ended = facts.endedAt !== undefined;
+  const latest = Math.max(
+    ended ? facts.endedAt! : now,
+    activeLabourDiagnosedAt,
+    ...shown.map((o) => o.time),
+  );
+  const columns = buildColumns(activeLabourDiagnosedAt, latest, facts, ended);
+  const timeAlerts = new Set(facts.timeAlerts ?? []);
 
-  const shown = observations
-    .filter((o) => rowKeys.includes(o.key))
-    .slice()
-    .sort((a, b) => a.at - b.at);
+  // Earliest time of observation on top; equal times keep the order of saving (a stable sort).
+  const ordered = shown.slice().sort((a, b) => a.time - b.time);
 
   const rows: GridRow[] = rowKeys.map((key) => {
-    const line = lineFor(key);
-    const cells: GridValue[][] = columns.map(() => []);
-    for (const o of shown) {
+    const cells = new Map<number, GridValue[]>();
+    for (const o of ordered) {
       if (o.key !== key) continue;
-      const index = Math.floor((columnStart(o.at) - first) / step);
-      const cell = cells[index];
-      if (cell === undefined) continue;
-      cell.push({ id: o.id, value: o.value, at: o.at, alert: isAlert(key, o.value) });
+      const column = columnFor(columns, o.time);
+      if (column === undefined) continue;
+      const voided = o.voided === true;
+      const value: GridValue = {
+        uuid: o.uuid,
+        value: o.value,
+        time: o.time,
+        alert: !voided && (isAlert(key, o.value) || timeAlerts.has(o.uuid)),
+        voided,
+      };
+      const cell = cells.get(column.start);
+      if (cell === undefined) cells.set(column.start, [value]);
+      else cell.push(value);
     }
-    return { key, row: line.row, printedAlert: line.printed, cells };
+    return { key, cells: [...cells].map(([column, values]) => ({ column, values })) };
   });
 
-  const alerts: AlertListed[] = shown
-    .filter((o) => isAlert(o.key, o.value))
-    .map((o) => {
-      const line = lineFor(o.key);
-      return {
-        id: o.id,
-        key: o.key,
-        row: line.row,
-        value: o.value,
-        at: o.at,
-        printedAlert: line.printed,
-      };
-    });
+  const alerts = ordered
+    .filter((o) => o.voided !== true && (isAlert(o.key, o.value) || timeAlerts.has(o.uuid)))
+    .map((o) => ({ uuid: o.uuid, key: o.key, value: o.value, time: o.time }));
 
   return { columns, rows, alerts };
 }

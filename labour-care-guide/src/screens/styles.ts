@@ -20,8 +20,22 @@ export const styles = `
 .lcg-grid .lcg-section th { background: #e0e0e0; text-align: left; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
 .lcg-grid .lcg-alert-column { color: #525252; font-weight: 400; }
 .lcg-cell-alert { background: #fff1f1; }
-.lcg-value + .lcg-value { margin-left: 0.375rem; }
-.lcg-value[data-alert="true"] { display: inline-block; color: #da1e28; font-weight: 600; border: 2px solid #da1e28; border-radius: 1rem; padding: 0 0.5rem; }
+.lcg-grid td { vertical-align: top; position: relative; }
+.lcg-valuewrap { display: block; }
+.lcg-value { display: block; width: fit-content; margin: 0 auto 0.125rem; padding: 0 0.5rem; border: 2px solid transparent; border-radius: 1rem; cursor: pointer; white-space: nowrap; }
+.lcg-value[data-alert="true"] { color: #da1e28; font-weight: 600; border-color: #da1e28; }
+.lcg-value[data-voided="true"] { text-decoration: line-through; color: #6f6f6f; }
+.lcg-detail { position: fixed; z-index: 7500; background: #161616; color: #fff; font-size: 0.8125rem; padding: 0.375rem 0.625rem; white-space: nowrap; text-align: left; }
+.lcg-detail button { display: block; margin-top: 0.375rem; background: #fff; color: #161616; border: 0; padding: 0.25rem 0.5rem; cursor: pointer; font: inherit; }
+.lcg-due { display: block; color: #0f62fe; font-size: 0.75rem; font-style: italic; }
+.lcg-ended { cursor: pointer; }
+.lcg-ended[data-voided="true"] { text-decoration: line-through; color: #6f6f6f; }
+.lcg-plan-text { text-align: left; white-space: pre-wrap; font-size: 0.8125rem; padding: 0.25rem; background: #f4f4f4; min-width: 12rem; }
+.lcg-earlier { border: 1px dashed #8d8d8d; padding: 0.75rem 1rem; margin-bottom: 1rem; }
+.lcg-radio { display: block; margin: 0.25rem 0; font-size: 0.875rem; color: #161616; }
+.lcg-warning { background: #fcf4d6; border-left: 4px solid #f1c21b; padding: 0.5rem 0.75rem; margin: 0.5rem 0; font-size: 0.875rem; }
+.lcg-field select { width: 100%; height: 2.5rem; padding: 0 0.75rem; border: 0; border-bottom: 1px solid #8d8d8d; background: #f4f4f4; font: inherit; }
+.lcg-field select[data-alert="true"] { outline: 2px solid #da1e28; }
 .lcg-form { max-width: 34rem; }
 .lcg-field { margin-bottom: 1rem; }
 .lcg-field label, .lcg-field legend { display: block; font-size: 0.75rem; color: #525252; margin-bottom: 0.375rem; }

@@ -62,17 +62,18 @@ const idOfSetting = new Map(dictionary.concepts.map((c) => [c.setting, c.uuid]))
 let added = 0;
 let alreadyThere = 0;
 
-const type = dictionary.encounterType;
-if ((await get(`/encountertype/${type.uuid}`)) === undefined) {
-  await post('/encountertype', {
-    uuid: type.uuid,
-    name: type.name,
-    description: type.description,
-  });
-  added += 1;
-  console.log(`added encounter type: ${type.name}`);
-} else {
-  alreadyThere += 1;
+for (const type of [dictionary.encounterType, ...(dictionary.otherEncounterTypes ?? [])]) {
+  if ((await get(`/encountertype/${type.uuid}`)) === undefined) {
+    await post('/encountertype', {
+      uuid: type.uuid,
+      name: type.name,
+      description: type.description,
+    });
+    added += 1;
+    console.log(`added encounter type: ${type.name}`);
+  } else {
+    alreadyThere += 1;
+  }
 }
 
 // Answers are listed before the questions that use them.

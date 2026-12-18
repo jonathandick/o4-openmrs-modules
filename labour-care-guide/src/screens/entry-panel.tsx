@@ -3,12 +3,13 @@
 // Guide's alert is marked as it is typed. A failed save leaves the panel as it was.
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { GUIDE_INSTRUCTION } from '../clinical/alert-table.ts';
+import { ALERT_TABLE, GUIDE_INSTRUCTION } from '../clinical/alert-table.ts';
 import { isAlert, lineFor } from '../clinical/alerts.ts';
 import { readNumber, refuseTime } from '../clinical/entry.ts';
 import { saveObservations, type ActiveVisit } from '../data/labour-record.ts';
 import type { Settings } from '../settings.ts';
-import { ROW_NAMES } from './rows.ts';
+import { Panel } from './panels.tsx';
+import { ROW_NAMES, SECTION_NAMES, UNITS } from './rows.ts';
 import { fromField, toField } from './times.ts';
 
 interface Props {
@@ -16,35 +17,29 @@ interface Props {
   visit: ActiveVisit;
   settings: Settings;
   activeLabourDiagnosedAt: number;
+  /** In the second stage the cervix is not recorded (the Guide: "not recorded"). */
+  secondStage: boolean;
   onClose: () => void;
   onSaved: () => Promise<void>;
 }
-
-const FIELDS = ['baselineFhr', 'contractionsPer10Min'] as const;
-type Field = (typeof FIELDS)[number];
 
 export function EntryPanel({
   patientUuid,
   visit,
   settings,
   activeLabourDiagnosedAt,
+  secondStage,
   onClose,
   onSaved,
 }: Props) {
   const { t } = useTranslation();
+  const lines = ALERT_TABLE.filter((line) => !(secondStage && line.key === 'cervix'));
   const [observedAt, setObservedAt] = useState(() => toField(Date.now()));
-  const [typed, setTyped] = useState<Record<Field, string>>({
-    baselineFhr: '',
-    contractionsPer10Min: '',
-  });
+  const [typed, setTyped] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const [refused, setRefused] = useState(false);
 
-  const read = {
-    baselineFhr: readNumber('baselineFhr', typed.baselineFhr),
-    contractionsPer10Min: readNumber('contractionsPer10Min', typed.contractionsPer10Min),
-  };
   const at = fromField(observedAt);
   const timeRefusal =
     at === undefined ? 'missing' : refuseTime(at, Date.now(), activeLabourDiagnosedAt);
@@ -60,28 +55,40 @@ export function EntryPanel({
             )
           : undefined;
 
-  const problem = (field: Field): string | undefined => {
-    const result = read[field];
+  const isCoded = (key: string) => {
+    const kind = lineFor(key).rule.kind;
+    return kind === 'coded' || kind === 'never';
+  };
+  /** The value of a field: a number, a code, nothing (left empty) or a refusal. */
+  const read = (key: string) => {
+    const text = typed[key] ?? '';
+    if (isCoded(key)) return text === '' ? ({ empty: true } as const) : ({ value: text } as const);
+    return readNumber(key, text);
+  };
+  const problem = (key: string): string | undefined => {
+    const result = read(key);
     if (!('refused' in result)) return undefined;
     return result.refused === 'outOfRange'
       ? t('outOfRange', 'This cannot be a measurement: it must be from {{min}} to {{max}}.', result)
-      : t('notWholeNumber', 'This is not a whole number.');
+      : result.refused === 'notWhole'
+        ? t('notWholeNumber', 'This is not a whole number.')
+        : t('notANumber', 'This is not a number.');
   };
-  const alerting = FIELDS.filter((field) => {
-    const result = read[field];
-    return 'value' in result && isAlert(field, result.value);
+  const alerting = lines.filter((line) => {
+    const result = read(line.key);
+    return 'value' in result && isAlert(line.key, result.value);
   });
-  const anyRefused = timeProblem !== undefined || FIELDS.some((f) => problem(f) !== undefined);
+  const anyRefused = timeProblem !== undefined || lines.some((line) => problem(line.key) !== undefined);
 
   async function save() {
     if (anyRefused || at === undefined) {
       setRefused(true);
       return;
     }
-    const values: { baselineFhr?: number; contractionsPer10Min?: number } = {};
-    for (const field of FIELDS) {
-      const result = read[field];
-      if ('value' in result) values[field] = result.value;
+    const values: Record<string, number | string> = {};
+    for (const line of lines) {
+      const result = read(line.key);
+      if ('value' in result) values[line.key] = result.value;
     }
     setSaving(true);
     setFailed(false);
@@ -94,125 +101,150 @@ export function EntryPanel({
     }
   }
 
-  const field = (name: Field, unit: string) => {
-    const [id, english] = ROW_NAMES[name] ?? [name, name];
-    const isAlerting = alerting.includes(name);
-    const wrong = problem(name);
-    return (
+  let section: string | undefined;
+  return (
+    <Panel
+      attribute="data-labour-care-panel"
+      title={t('recordObservations', 'Record observations')}
+      onClose={onClose}
+      buttons={
+        <>
+          <button
+            type="button"
+            className="cds--btn cds--btn--secondary"
+            data-labour-care-cancel=""
+            onClick={onClose}
+          >
+            {t('cancel', 'Cancel')}
+          </button>
+          <button
+            type="button"
+            className="cds--btn cds--btn--primary"
+            data-labour-care-save=""
+            disabled={saving}
+            onClick={() => void save()}
+          >
+            {t('save', 'Save')}
+          </button>
+        </>
+      }
+    >
       <div className="lcg-field">
-        <label htmlFor={`lcg-${name}`}>
-          {t(id, english)}
-          {unit}
-        </label>
+        <label htmlFor="lcg-observed-at">{t('timeOfObservation', 'Time of observation')}</label>
         <input
-          id={`lcg-${name}`}
-          type="text"
-          inputMode="numeric"
-          autoComplete="off"
-          data-labour-care-field={name}
-          data-alert={isAlerting ? 'true' : 'false'}
-          value={typed[name]}
+          id="lcg-observed-at"
+          type="datetime-local"
+          data-labour-care-field="observedAt"
+          value={observedAt}
           onChange={(e) => {
-            setTyped({ ...typed, [name]: e.target.value });
+            setObservedAt(e.target.value);
             setRefused(false);
           }}
         />
-        {isAlerting && (
-          <div className="lcg-red" data-labour-care-field-alert={name}>
-            {t('alertPrinted', 'Alert: {{alert}}', {
-              alert: lineFor(name).printed,
-              interpolation: { escapeValue: false },
-            })}
-          </div>
-        )}
-        {wrong !== undefined && (
-          <div className="lcg-red" data-labour-care-field-error={name}>
-            {wrong}
+        {timeProblem !== undefined && (
+          <div className="lcg-red" data-labour-care-field-error="observedAt">
+            {timeProblem}
           </div>
         )}
       </div>
-    );
-  };
-
-  return (
-    <aside className="lcg-panel" data-labour-care-panel="">
-      <div className="lcg-panel-title">
-        <span>{t('recordObservations', 'Record observations')}</span>
-        <button type="button" aria-label={t('close', 'Close')} onClick={onClose}>
-          ×
-        </button>
-      </div>
-      <div className="lcg-panel-body">
-        <div className="lcg-field">
-          <label htmlFor="lcg-observed-at">{t('timeOfObservation', 'Time of observation')}</label>
-          <input
-            id="lcg-observed-at"
-            type="datetime-local"
-            data-labour-care-field="observedAt"
-            value={observedAt}
-            onChange={(e) => {
-              setObservedAt(e.target.value);
-              setRefused(false);
-            }}
-          />
-          {timeProblem !== undefined && (
-            <div className="lcg-red" data-labour-care-field-error="observedAt">
-              {timeProblem}
-            </div>
-          )}
-        </div>
-        <p className="lcg-quiet">
-          {t('fillOnlyObserved', 'Fill in only what was observed. Empty fields are not saved.')}
-        </p>
-        <h4>{t('sectionBaby', 'Baby')}</h4>
-        {field('baselineFhr', ' (bpm)')}
-        <h4>{t('sectionLabourProgress', 'Labour progress')}</h4>
-        {field('contractionsPer10Min', '')}
-        {alerting.length > 0 && (
-          <div className="lcg-alerts" data-labour-care-panel-alerts="">
-            <h3>
-              {alerting.length === 1
-                ? t('oneValueAlert', "1 value meets the Guide's alert criteria")
-                : t('manyValuesAlert', "{{count}} values meet the Guide's alert criteria", {
-                    count: alerting.length,
+      <p className="lcg-quiet">
+        {t('fillOnlyObserved', 'Fill in only what was observed. Empty fields are not saved.')}
+      </p>
+      {lines.map((line) => {
+        const heading = line.section !== section;
+        section = line.section;
+        const [sectionId, sectionEnglish] = SECTION_NAMES[line.section];
+        const [nameId, nameEnglish] = ROW_NAMES[line.key] ?? [line.key, line.key];
+        const isAlerting = alerting.includes(line);
+        const wrong = problem(line.key);
+        const unit = UNITS[line.key];
+        const options =
+          line.rule.kind === 'coded' || line.rule.kind === 'never' ? line.rule.values : undefined;
+        const set = (value: string) => {
+          setTyped({ ...typed, [line.key]: value });
+          setRefused(false);
+        };
+        return (
+          <React.Fragment key={line.key}>
+            {heading && <h4>{t(sectionId, sectionEnglish)}</h4>}
+            <div className="lcg-field">
+              <label htmlFor={`lcg-${line.key}`}>
+                {t(nameId, nameEnglish)}
+                {unit === undefined ? '' : ` (${unit})`}
+              </label>
+              {options === undefined ? (
+                <input
+                  id={`lcg-${line.key}`}
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  data-labour-care-field={line.key}
+                  data-alert={isAlerting ? 'true' : 'false'}
+                  value={typed[line.key] ?? ''}
+                  onChange={(e) => {
+                    set(e.target.value);
+                  }}
+                />
+              ) : (
+                <select
+                  id={`lcg-${line.key}`}
+                  data-labour-care-field={line.key}
+                  data-alert={isAlerting ? 'true' : 'false'}
+                  value={typed[line.key] ?? ''}
+                  onChange={(e) => {
+                    set(e.target.value);
+                  }}
+                >
+                  <option value="">—</option>
+                  {options.map((code) => (
+                    <option key={code} value={code}>
+                      {code}
+                    </option>
+                  ))}
+                </select>
+              )}
+              {isAlerting && (
+                <div className="lcg-red" data-labour-care-field-alert={line.key}>
+                  {t('alertPrinted', 'Alert: {{alert}}', {
+                    alert: line.printed,
+                    interpolation: { escapeValue: false },
                   })}
-            </h3>
-            <p>
-              {t('checkThenSave', 'Check the values. If they are right, save.')}{' '}
-              {t('guideInstruction', GUIDE_INSTRUCTION)}.
-            </p>
-          </div>
-        )}
-        {refused && anyRefused && (
-          <p className="lcg-red" data-labour-care-save-refused="">
-            {t('notSavedRefused', 'Not saved. Correct what is marked above.')}
+                </div>
+              )}
+              {wrong !== undefined && (
+                <div className="lcg-red" data-labour-care-field-error={line.key}>
+                  {wrong}
+                </div>
+              )}
+            </div>
+          </React.Fragment>
+        );
+      })}
+      {alerting.length > 0 && (
+        <div className="lcg-alerts" data-labour-care-panel-alerts="">
+          <h3>
+            {alerting.length === 1
+              ? t('oneValueAlert', "1 value meets the Guide's alert criteria")
+              : t('manyValuesAlert', "{{count}} values meet the Guide's alert criteria", {
+                  count: alerting.length,
+                })}
+          </h3>
+          <p>
+            {t('checkThenSave', 'Check the values. If they are right, save.')}{' '}
+            {t('guideInstruction', GUIDE_INSTRUCTION)}.
           </p>
-        )}
-        {failed && (
-          <p className="lcg-red" data-labour-care-save-failed="">
-            {t('notSaved', 'The entry was not saved. Nothing here is lost: try Save again.')}
-          </p>
-        )}
-      </div>
-      <div className="lcg-panel-buttons">
-        <button
-          type="button"
-          className="cds--btn cds--btn--secondary"
-          data-labour-care-cancel=""
-          onClick={onClose}
-        >
-          {t('cancel', 'Cancel')}
-        </button>
-        <button
-          type="button"
-          className="cds--btn cds--btn--primary"
-          data-labour-care-save=""
-          disabled={saving}
-          onClick={() => void save()}
-        >
-          {t('save', 'Save')}
-        </button>
-      </div>
-    </aside>
+        </div>
+      )}
+      {refused && anyRefused && (
+        <p className="lcg-red" data-labour-care-save-refused="">
+          {t('notSavedRefused', 'Not saved. Correct what is marked above.')}
+        </p>
+      )}
+      {failed && (
+        <p className="lcg-red" data-labour-care-save-failed="">
+          {t('notSaved', 'The entry was not saved. Nothing here is lost: try Save again.')}
+        </p>
+      )}
+    </Panel>
   );
 }

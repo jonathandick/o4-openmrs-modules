@@ -7,7 +7,13 @@ export const START_DILATATION = 5;
 /** The widest values that can be a measurement, by row. Not from the Guide. */
 export const PLAUSIBLE: Readonly<Record<string, { min: number; max: number; whole: boolean }>> = {
   baselineFhr: { min: 0, max: 300, whole: true },
+  pulse: { min: 0, max: 300, whole: true },
+  systolicBp: { min: 0, max: 300, whole: true },
+  diastolicBp: { min: 0, max: 300, whole: true },
+  /** One decimal: 36.9. */
+  temperature: { min: 25, max: 45, whole: false },
   contractionsPer10Min: { min: 0, max: 10, whole: true },
+  contractionDuration: { min: 0, max: 300, whole: true },
   cervix: { min: 5, max: 10, whole: true },
 };
 
@@ -25,7 +31,8 @@ export function readNumber(
   if (text === '') return { empty: true };
   const limits = PLAUSIBLE[key];
   if (limits === undefined) throw new Error(`No limits of plausibility for ${key}`);
-  if (!/^-?\d+(\.\d+)?$/.test(text)) return { refused: 'notANumber', ...limits };
+  const shape = limits.whole ? /^-?\d+(\.\d+)?$/ : /^-?\d+(\.\d)?$/;
+  if (!shape.test(text)) return { refused: 'notANumber', ...limits };
   const value = Number(text);
   if (limits.whole && !Number.isInteger(value)) return { refused: 'notWhole', ...limits };
   if (value < limits.min || value > limits.max) return { refused: 'outOfRange', ...limits };

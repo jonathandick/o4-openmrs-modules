@@ -18,12 +18,47 @@ export const CONCEPT_SETTINGS = [
   'baselineFhr',
   'contractionsPer10Min',
   'cervicalDilatation',
+  // The other rows of the Guide, each by the row's key in the alert table. Pulse, the two blood
+  // pressures and temperature are the concepts O3's "Vitals & Biometrics" reads.
+  'companion',
+  'painRelief',
+  'oralFluid',
+  'posture',
+  'fhrDeceleration',
+  'amnioticFluid',
+  'fetalPosition',
+  'caput',
+  'moulding',
+  'pulse',
+  'systolicBp',
+  'diastolicBp',
+  'temperature',
+  'urineProtein',
+  'urineAcetone',
+  'contractionDuration',
+  'descent',
+  // Assessment and plan; pushing began; how a record ends (amendment 1).
+  'assessment',
+  'plan',
+  'pushingBegan',
+  'labourRecordEnded',
+  'recordEndedSpontaneousVaginalBirth',
+  'recordEndedAssistedVaginalBirth',
+  'recordEndedCaesareanBirth',
+  'recordEndedTransferred',
+  'birthRecorded',
+  'transferredAt',
+  'transferredTo',
+  // Each observation marked entered in error is listed under this, by its id, so that it can be
+  // found again: the backend does not list voided observations.
+  'voidedObservation',
 ] as const;
 
 export type ConceptSetting = (typeof CONCEPT_SETTINGS)[number];
 
 export interface Settings {
   encounterTypeUuid: string;
+  correctionsEncounterTypeUuid: string;
   encounterRoleUuid: string;
   concepts: Record<ConceptSetting, string>;
 }
@@ -36,6 +71,9 @@ const notSet = (description: string) => ({
 
 export const configSchema = {
   encounterTypeUuid: notSet('The encounter type of every save of the labour care record.'),
+  correctionsEncounterTypeUuid: notSet(
+    'The encounter type of the list of observations marked entered in error.',
+  ),
   encounterRoleUuid: {
     _type: Type.String,
     _default: 'a0b03050-c99b-11e0-9572-0800200c9a66',
@@ -51,6 +89,7 @@ export const configSchema = {
 export function missingSettings(settings: Settings): string[] {
   const missing: string[] = [];
   if (!settings.encounterTypeUuid) missing.push('encounterTypeUuid');
+  if (!settings.correctionsEncounterTypeUuid) missing.push('correctionsEncounterTypeUuid');
   for (const name of CONCEPT_SETTINGS) {
     if (!settings.concepts?.[name]) missing.push(`concepts.${name}`);
   }

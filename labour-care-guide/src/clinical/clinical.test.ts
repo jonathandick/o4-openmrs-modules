@@ -5,7 +5,11 @@ import { test } from 'node:test';
 import { ALERT_TABLE, TIME_RULES } from './alert-table.ts';
 import { isAlert } from './alerts.ts';
 import { mayStart, readNumber, refuseTime } from './entry.ts';
+import { dueMarks } from './due.ts';
 import { buildGrid, columnStart, localMinute } from './grid.ts';
+import { planState } from './plan.ts';
+import { secondStageAlert } from './second-stage.ts';
+import { cervixTimeAlerts } from './time-rules.ts';
 
 const at = (text: string) => new Date(text).getTime();
 
@@ -75,24 +79,55 @@ test('the grid: columns from the diagnosis, each observation in its half hour, a
     ['baselineFhr', 'contractionsPer10Min', 'cervix'],
     start,
     [
-      { id: 'a', key: 'cervix', value: 5, at: start },
-      { id: 'b', key: 'baselineFhr', value: 140, at: at('2026-12-12T07:30') },
-      { id: 'c', key: 'baselineFhr', value: 104, at: at('2026-12-12T10:44') },
-      { id: 'd', key: 'contractionsPer10Min', value: 3, at: at('2026-12-12T07:30') },
+      { uuid: 'a', key: 'cervix', value: 5, time: start },
+      { uuid: 'b', key: 'baselineFhr', value: 140, time: at('2026-12-12T07:30') },
+      { uuid: 'c', key: 'baselineFhr', value: 104, time: at('2026-12-12T10:44') },
+      { uuid: 'd', key: 'contractionsPer10Min', value: 3, time: at('2026-12-12T07:30') },
     ],
     at('2026-12-12T10:50'),
   );
-  assert.equal(grid.columns[0]?.id, '2026-12-12T06:00');
+  assert.equal(localMinute(grid.columns[0]?.start ?? 0), '2026-12-12T06:00');
   assert.equal(grid.columns.length, 12);
   assert.equal(localMinute(columnStart(at('2026-12-12T06:10'))), '2026-12-12T06:00');
-  const fhr = grid.rows[0];
-  assert.equal(fhr?.row, 5);
-  assert.equal(fhr?.printedAlert, '<110, ≥160');
-  assert.equal(fhr?.cells[3]?.[0]?.value, 140);
-  assert.equal(fhr?.cells[9]?.[0]?.alert, true);
-  assert.equal(grid.rows[2]?.cells[0]?.[0]?.value, 5);
+  const cell = (row: number, time: string) =>
+    grid.rows[row]?.cells.find((c) => c.column === at(time))?.values;
+  assert.equal(cell(0, '2026-12-12T07:30')?.[0]?.value, 140);
+  assert.equal(cell(0, '2026-12-12T10:30')?.[0]?.alert, true);
+  assert.equal(cell(2, '2026-12-12T06:00')?.[0]?.value, 5);
   assert.deepEqual(
-    grid.alerts.map((a) => [a.key, a.value, localMinute(a.at)]),
+    grid.alerts.map((a) => [a.key, a.value, localMinute(a.time)]),
     [['baselineFhr', 104, '2026-12-12T10:44']],
   );
+});
+
+test('rules C1 to C5: a later examination at the limit alerts, one just short does not', () => {
+  const e = (uuid: string, value: number, time: string) => ({ uuid, value, time: at(time) });
+  assert.deepEqual(
+    cervixTimeAlerts([e('a', 7, '2026-12-12T10:00'), e('b', 7, '2026-12-12T12:50'), e('c', 7, '2026-12-12T13:00')]),
+    ['c'],
+  );
+  assert.deepEqual(cervixTimeAlerts([e('a', 7, '2026-12-12T10:00'), e('b', 8, '2026-12-12T13:00')]), []);
+  assert.deepEqual(cervixTimeAlerts([e('a', 5, '2026-12-12T06:00')]), []);
+});
+
+test('rule C6: by parity, and stopped by the ending', () => {
+  const push = at('2026-12-12T12:00');
+  assert.equal(secondStageAlert(0, push, at('2026-12-12T14:59')), null);
+  assert.equal(secondStageAlert(0, push, at('2026-12-12T15:00')), at('2026-12-12T15:00'));
+  assert.equal(secondStageAlert(1, push, at('2026-12-12T14:00')), at('2026-12-12T14:00'));
+  assert.equal(secondStageAlert(0, push, at('2026-12-12T20:00'), at('2026-12-12T13:30')), null);
+});
+
+test('due: the interval has passed, and a second-stage interval that is not stated gives none', () => {
+  const last = at('2026-12-12T06:00');
+  assert.deepEqual(dueMarks({ baselineFhr: last }, at('2026-12-12T06:29'), false), []);
+  assert.equal(dueMarks({ baselineFhr: last }, at('2026-12-12T06:31'), false)[0]?.dueAt, at('2026-12-12T06:30'));
+  assert.deepEqual(dueMarks({ pulse: last }, at('2026-12-12T20:00'), true), []);
+});
+
+test('a plan answers the alerts before it, not the ones after', () => {
+  assert.deepEqual(planState([10], []), { state: 'none', since: 10 });
+  assert.deepEqual(planState([10], [20]), { state: 'recorded' });
+  assert.deepEqual(planState([10, 30], [20]), { state: 'none', since: 30 });
+  assert.equal(planState([], [20]), undefined);
 });
