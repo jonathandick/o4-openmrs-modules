@@ -377,3 +377,16 @@ None so far.
 - The test backend's MUAC concept (CIEL 1343) is in cm with no limits; nutrition staff measure in mm, so the module converts both ways and guards the range itself. The backend accepts an encounter dated before the patient's birth.
 - The backend lists encounters of one type per call, or of every type; three calls for one page.
 - The episode, the flags and the cured criteria are worked out in the browser for one child; a clinic list would have to repeat this for every child. This is logic the backend could own.
+
+## Built: what the builder states
+
+The interface above is built as written; no name was changed. Where the spec left room, the builder chose as follows (none of these is a clinical rule):
+
+- **K2 and K3 with one question answered.** The table reads K2 before K3, but scenario 5 says "appetite Failed" alone gives K3. Built so: a failed appetite test, or complications Yes, gives K3 even while the other question is unanswered; K2 only when neither answer decides. Both questions are still shown.
+- **The ration field in the admit panel** is shown while the child is or may yet be admitted (K0, K2, K4) and hidden once the table has turned the child away (K1, K3, K5, K6), so it is never required of a child who cannot be saved.
+- **Oedema read back.** An oedema grade observation decides the grade; "No" with no grade is `none`; "Yes" with no grade is unknown (`null`), which never meets the cured criteria.
+- **The two dates of `curedCriteria` and `data-dates`** are in time order, older first.
+- **Signed numbers in data attributes** use an ASCII sign (`+0.2`, `-0.7`); on screen a loss is written with a true minus sign.
+- **Fields** are `data-nut-field` on the input itself for the date and the number boxes, and on the radio group (inputs inside, with `value`) for oedema, appetite, complications and outcome. Weight, height, MUAC and sachets are text boxes, so a value such as `7.15` can be typed and refused with its reason.
+- **More than 100 encounters of one type** are not paged (not needed: some 20 a child).
+- **Not type-checked:** like the other modules here, the module was linted and built, not type-checked.
