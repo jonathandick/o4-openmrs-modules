@@ -37,8 +37,10 @@ const codedRows: Case[] = [
   { row: 8, key: 'fetalPosition', alert: ['P', 'T'], plain: ['A'] },
   { row: 9, key: 'caput', alert: ['+++'], plain: ['0', '+', '++'] },
   { row: 10, key: 'moulding', alert: ['+++'], plain: ['0', '+', '++'] },
-  { row: 15, key: 'urineProtein', alert: ['++', '+++ and over'], plain: ['negative', 'trace', '+'] },
-  { row: 16, key: 'urineAcetone', alert: ['++', '+++ and over'], plain: ['negative', '+'] },
+  // Rows 15 and 16 as amendment 3 changes them: '+++ and over' goes, '+++' and '++++' alert, and
+  // 'trace' is a plain value for row 16 too.
+  { row: 15, key: 'urineProtein', alert: ['++', '+++', '++++'], plain: ['negative', 'trace', '+'] },
+  { row: 16, key: 'urineAcetone', alert: ['++', '+++', '++++'], plain: ['negative', 'trace', '+'] },
 ];
 
 describe('Scenario 10: each row of the table, at its alert', () => {
