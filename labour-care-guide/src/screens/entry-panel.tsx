@@ -1,44 +1,173 @@
-// "Record observations": the side panel. The time of observation is now and can be changed.
+// "Record observations": the entry form, in the patient chart's side panel (O3's workspace; the
+// framework's public `Workspace2` and `launchWorkspace2`). The panel stays open on every page of
+// the woman's chart. The time of observation follows the clock until the first value is typed (P6).
 // Only what is filled in is saved, and nothing is saved until "Save". A value that meets the
-// Guide's alert is marked as it is typed. A failed save leaves the panel as it was.
-import React, { useState } from 'react';
+// Guide's alert is marked as it is typed. A failed save leaves the panel as it was. O3 asks before
+// a touched form is thrown away, because the form reports that it has unsaved changes.
+import React, { useEffect, useRef, useState } from 'react';
+import { useConfig, Workspace2 } from '@openmrs/esm-framework';
 import { useTranslation } from 'react-i18next';
 import { ALERT_TABLE, GUIDE_INSTRUCTION } from '../clinical/alert-table.ts';
 import { isAlert, lineFor } from '../clinical/alerts.ts';
 import { readNumber, refuseTime } from '../clinical/entry.ts';
-import { saveObservations, type ActiveVisit } from '../data/labour-record.ts';
+import {
+  activeVisit,
+  readState,
+  saveObservations,
+  type ActiveVisit,
+  type LabourRecord,
+} from '../data/labour-record.ts';
 import type { Settings } from '../settings.ts';
-import { Panel } from './panels.tsx';
 import { ROW_NAMES, SECTION_NAMES, UNITS } from './rows.ts';
+import { styles } from './styles.ts';
 import { fromField, toField } from './times.ts';
 
-interface Props {
-  patientUuid: string;
-  visit: ActiveVisit;
-  settings: Settings;
-  activeLabourDiagnosedAt: number;
-  /** In the second stage the cervix is not recorded (the Guide: "not recorded"). */
-  secondStage: boolean;
-  onClose: () => void;
-  onSaved: () => Promise<void>;
+/** The workspace's name in routes.json (its window is "labour-care-entry", in the chart's group). */
+export const ENTRY_WORKSPACE = 'labour-care-entry-workspace';
+/** Told to the page after a save, so a Labour care page that is open reads the record again. */
+export const SAVED_EVENT = 'labour-care:saved';
+
+/** How often an untouched form's time of observation looks at the clock. */
+const CLOCK_MS = 5000;
+
+interface WorkspaceProps {
+  workspaceProps: { patientUuid: string } | null;
+  closeWorkspace: (options?: { closeWindow?: boolean; discardUnsavedChanges?: boolean }) => Promise<boolean>;
 }
 
-export function EntryPanel({
+/** What the form needs of the record: the visit, and the record as it stood when last read. */
+interface Context {
+  visit: ActiveVisit;
+  record: LabourRecord;
+}
+
+const hasEnded = (record: LabourRecord | undefined) =>
+  record === undefined || record.endings.some((e) => !e.voided);
+
+/**
+ * P10: the module's other forms open in its own panel at the right of the window. While this form
+ * is in O3's side panel they are drawn to the left of it, not over it: the distance from the
+ * window's right edge to this form's left edge is put in `--lcg-side-panel-width` for them.
+ */
+function useBesideSidePanel(root: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const element = root.current;
+    if (element === null) return undefined;
+    const measure = () => {
+      const left = element.getBoundingClientRect().left;
+      const width = Math.max(0, Math.round(document.documentElement.clientWidth - left));
+      document.documentElement.style.setProperty('--lcg-side-panel-width', `${String(width)}px`);
+    };
+    measure();
+    const timer = setInterval(measure, 500);
+    window.addEventListener('resize', measure);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('resize', measure);
+      document.documentElement.style.removeProperty('--lcg-side-panel-width');
+    };
+  }, [root]);
+}
+
+/** The workspace O3 draws: reads the woman's record itself, since any page of the chart may be showing. */
+export function EntryWorkspace({ workspaceProps, closeWorkspace }: WorkspaceProps) {
+  const { t } = useTranslation();
+  const settings = useConfig() as Settings;
+  const patientUuid = workspaceProps?.patientUuid ?? '';
+  const [context, setContext] = useState<Context | 'loading' | 'ended' | 'failed'>('loading');
+  const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    let current = true;
+    void (async () => {
+      try {
+        const visit = await activeVisit(patientUuid);
+        const state = visit === undefined ? undefined : await readState(patientUuid, visit.uuid, settings);
+        if (!current) return;
+        if (visit === undefined || state?.record === undefined) setContext('ended');
+        else setContext({ visit, record: state.record });
+      } catch {
+        if (current) setContext('failed');
+      }
+    })();
+    return () => {
+      current = false;
+    };
+  }, [patientUuid, settings]);
+
+  return (
+    <Workspace2 title={t('recordObservations', 'Record observations')} hasUnsavedChanges={touched}>
+      <style>{styles}</style>
+      {context === 'loading' && <p className="lcg-quiet" style={{ padding: '1rem' }}>{t('loading', 'Reading the labour care record')}</p>}
+      {context === 'failed' && (
+        <p className="lcg-red" style={{ padding: '1rem' }}>
+          {t('readFailed', 'The labour care record could not be read. Nothing is shown.')}
+        </p>
+      )}
+      {context === 'ended' && (
+        <p className="lcg-red" style={{ padding: '1rem' }} data-labour-care-save-ended="">
+          {t('recordHasEnded', 'This record has ended. Nothing can be added to it.')}
+        </p>
+      )}
+      {typeof context === 'object' && (
+        <EntryForm
+          patientUuid={patientUuid}
+          visit={context.visit}
+          record={context.record}
+          settings={settings}
+          onTouched={setTouched}
+          close={closeWorkspace}
+        />
+      )}
+    </Workspace2>
+  );
+}
+
+function EntryForm({
   patientUuid,
   visit,
+  record,
   settings,
-  activeLabourDiagnosedAt,
-  secondStage,
-  onClose,
-  onSaved,
-}: Props) {
+  onTouched,
+  close,
+}: {
+  patientUuid: string;
+  visit: ActiveVisit;
+  record: LabourRecord;
+  settings: Settings;
+  onTouched: (touched: boolean) => void;
+  close: WorkspaceProps['closeWorkspace'];
+}) {
   const { t } = useTranslation();
+  const activeLabourDiagnosedAt = record.start.activeLabourDiagnosedAt;
+  const secondStage = record.pushingBeganAt !== undefined && Date.now() >= record.pushingBeganAt;
   const lines = ALERT_TABLE.filter((line) => !(secondStage && line.key === 'cervix'));
-  const [observedAt, setObservedAt] = useState(() => toField(Date.now()));
+  // P6: until she starts (types a value, or sets the time by hand) the time is now, and follows
+  // the clock. Then it stays at that minute.
+  const [fixedAt, setFixedAt] = useState<string | undefined>();
+  const [tick, setTick] = useState(0);
   const [typed, setTyped] = useState<Record<string, string>>({});
+  const [ended, setEnded] = useState(false);
+  const observedAt = fixedAt ?? toField(Date.now());
+  useEffect(() => {
+    if (fixedAt !== undefined) return undefined;
+    const timer = setInterval(() => {
+      setTick((n) => n + 1);
+    }, CLOCK_MS);
+    return () => {
+      clearInterval(timer);
+    };
+  }, [fixedAt]);
+  void tick; // the re-draw is what reads the clock again
+  const touched = fixedAt !== undefined;
+  useEffect(() => {
+    onTouched(touched);
+  }, [touched, onTouched]);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const [refused, setRefused] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  useBesideSidePanel(root);
 
   const at = fromField(observedAt);
   const timeRefusal =
@@ -93,8 +222,19 @@ export function EntryPanel({
     setSaving(true);
     setFailed(false);
     try {
+      // P9: the record may have been ended since the form was opened. Read it again first.
+      const now = await activeVisit(patientUuid);
+      const state = now === undefined ? undefined : await readState(patientUuid, now.uuid, settings);
+      if (now === undefined || hasEnded(state?.record)) {
+        setEnded(true);
+        setSaving(false);
+        return;
+      }
+      // The woman is the one the form was opened for, never the one the address names now.
       await saveObservations(patientUuid, visit, settings, at, values);
-      await onSaved();
+      window.dispatchEvent(new CustomEvent(SAVED_EVENT, { detail: { patientUuid } }));
+      // Saved: the panel closes without a warning.
+      await close({ discardUnsavedChanges: true });
     } catch {
       setFailed(true);
       setSaving(false);
@@ -103,32 +243,7 @@ export function EntryPanel({
 
   let section: string | undefined;
   return (
-    <Panel
-      attribute="data-labour-care-panel"
-      title={t('recordObservations', 'Record observations')}
-      onClose={onClose}
-      buttons={
-        <>
-          <button
-            type="button"
-            className="cds--btn cds--btn--secondary"
-            data-labour-care-cancel=""
-            onClick={onClose}
-          >
-            {t('cancel', 'Cancel')}
-          </button>
-          <button
-            type="button"
-            className="cds--btn cds--btn--primary"
-            data-labour-care-save=""
-            disabled={saving}
-            onClick={() => void save()}
-          >
-            {t('save', 'Save')}
-          </button>
-        </>
-      }
-    >
+    <div data-labour-care-panel="" ref={root} style={{ padding: '1rem' }}>
       <div className="lcg-field">
         <label htmlFor="lcg-observed-at">{t('timeOfObservation', 'Time of observation')}</label>
         <input
@@ -137,7 +252,7 @@ export function EntryPanel({
           data-labour-care-field="observedAt"
           value={observedAt}
           onChange={(e) => {
-            setObservedAt(e.target.value);
+            setFixedAt(e.target.value);
             setRefused(false);
           }}
         />
@@ -162,6 +277,8 @@ export function EntryPanel({
           line.rule.kind === 'coded' || line.rule.kind === 'never' ? line.rule.values : undefined;
         const set = (value: string) => {
           setTyped({ ...typed, [line.key]: value });
+          // The first value typed stops the time at that minute; a time set by hand is kept.
+          setFixedAt((was) => was ?? toField(Date.now()));
           setRefused(false);
         };
         return (
@@ -245,6 +362,30 @@ export function EntryPanel({
           {t('notSaved', 'The entry was not saved. Nothing here is lost: try Save again.')}
         </p>
       )}
-    </Panel>
+      {ended && (
+        <p className="lcg-red" data-labour-care-save-ended="">
+          {t('recordHasEnded', 'This record has ended. Nothing can be added to it.')}
+        </p>
+      )}
+      <div className="lcg-workspace-buttons">
+        <button
+          type="button"
+          className="cds--btn cds--btn--secondary"
+          data-labour-care-cancel=""
+          onClick={() => void close()}
+        >
+          {t('cancel', 'Cancel')}
+        </button>
+        <button
+          type="button"
+          className="cds--btn cds--btn--primary"
+          data-labour-care-save=""
+          disabled={saving}
+          onClick={() => void save()}
+        >
+          {t('save', 'Save')}
+        </button>
+      </div>
+    </div>
   );
 }
