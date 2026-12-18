@@ -1,0 +1,41 @@
+{
+  "extensions": [
+    {
+      "name": "hiv-testing-services-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "hivTestingChartEntry",
+      "order": 22,
+      "meta": {
+        "slot": "patient-chart-hiv-testing-dashboard-slot",
+        "path": "hiv-testing"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "hiv-testing-services-page",
+      "slot": "patient-chart-hiv-testing-dashboard-slot",
+      "component": "hivTestingPage",
+      "online": true,
+      "offline": false
+    }
+  ],
+  "workspaces2": [
+    {
+      "name": "hiv-testing-services-record-test",
+      "component": "hivTestingRecordTestWorkspace",
+      "window": "hiv-testing-services"
+    },
+    {
+      "name": "hiv-testing-services-record-linkage",
+      "component": "hivTestingRecordLinkageWorkspace",
+      "window": "hiv-testing-services"
+    }
+  ],
+  "workspaceWindows2": [
+    {
+      "name": "hiv-testing-services",
+      "group": "patient-chart"
+    }
+  ]
+}
