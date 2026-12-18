@@ -16,6 +16,7 @@ import type { Settings } from '../settings.ts';
 
 export interface VlRow extends RawViralLoad {
   reading: Reading;
+  /** The day and time as `YYYY-MM-DDTHH:MM`. */
   latest: boolean;
 }
 
@@ -35,14 +36,14 @@ export interface PanelModel {
 }
 
 export function buildModel(data: PanelData, settings: Settings, today: string): PanelModel {
-  const vlSettings = {
-    notDetected: settings.concepts.viralLoadNotDetected,
-    beyondDetectableLimit: settings.concepts.viralLoadBeyondDetectableLimit,
-  };
-  const all = data.viralLoads.map((r) => ({ ...r, reading: readViralLoad(r, vlSettings) }));
+  const all = data.viralLoads.map((r) => ({ ...r, reading: readViralLoad(r, settings) }));
   const latest = latestResult(all);
   const rows: VlRow[] = [...all]
-    .sort((a, b) => (a.at === b.at ? (a.kind === 'numeric' ? -1 : 1) : b.at.localeCompare(a.at)))
+    .sort((a, b) =>
+      a.obsDatetime === b.obsDatetime
+        ? Number(typeof b.value === 'number') - Number(typeof a.value === 'number')
+        : b.obsDatetime.localeCompare(a.obsDatetime),
+    )
     .map((r) => ({ ...r, latest: r === latest }));
   const latestRead = latestResult(rows.filter((r) => r.reading !== 'unread'));
   const state = enrolmentState(data.enrolments);

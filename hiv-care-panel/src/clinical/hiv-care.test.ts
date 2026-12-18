@@ -5,9 +5,10 @@ import { refuseDiscontinueDate, refuseEnrolDate } from './enrolment.ts';
 import { currentArvs } from './regimen.ts';
 import { isOverdue, latestResult, nextViralLoadDue, readViralLoad, type Reading } from './viral-load.ts';
 
-const settings = { notDetected: 'ND', beyondDetectableLimit: 'BDL' };
-const num = (at: string, value: number) => ({ at, kind: 'numeric' as const, value });
-const read = (at: string, value: number, reading: Reading) => ({ at, kind: 'numeric' as const, reading });
+const settings = { concepts: { viralLoadNotDetected: 'ND', viralLoadBeyondDetectableLimit: 'BDL' } };
+const num = (obsDatetime: string, value: number) => ({ obsDatetime, value });
+const code = (uuid: string) => ({ uuid, display: uuid });
+const read = (obsDatetime: string, value: number, reading: Reading) => ({ obsDatetime, value, reading });
 
 test('V6 calendar months, clamped to the last day', () => {
   assert.equal(addMonths('2025-08-31', 6), '2026-02-28');
@@ -21,14 +22,14 @@ test('V1 readings and the boundary', () => {
   assert.equal(readViralLoad(num('2026-01-01T00:00', 1000), settings), 'suppressed');
   assert.equal(readViralLoad(num('2026-01-01T00:00', 1001), settings), 'notSuppressed');
   assert.equal(readViralLoad(num('2026-01-01T00:00', 0), settings), 'suppressed');
-  assert.equal(readViralLoad({ at: 'x', kind: 'coded', value: 'ND' }, settings), 'undetectable');
-  assert.equal(readViralLoad({ at: 'x', kind: 'coded', value: 'BDL' }, settings), 'undetectable');
-  assert.equal(readViralLoad({ at: 'x', kind: 'coded', value: 'POOR' }, settings), 'unread');
+  assert.equal(readViralLoad({ obsDatetime: 'x', value: code('ND') }, settings), 'undetectable');
+  assert.equal(readViralLoad({ obsDatetime: 'x', value: code('BDL') }, settings), 'undetectable');
+  assert.equal(readViralLoad({ obsDatetime: 'x', value: code('POOR') }, settings), 'unread');
 });
 
 test('V5 latest, numeric before coded at the same time', () => {
   const a = num('2026-01-01T10:00', 50);
-  const b = { at: '2026-01-01T10:00', kind: 'coded' as const, value: 'ND' };
+  const b = { obsDatetime: '2026-01-01T10:00', value: code('ND') };
   assert.equal(latestResult([b, a]), a);
   assert.equal(latestResult([a, num('2026-02-01T00:00', 5)])?.value, 5);
   assert.equal(latestResult([]), undefined);
@@ -66,7 +67,7 @@ test('V2d not suppressed brings it forward, only on or after ART start', () => {
 });
 
 test('V1d an unread result does not count; V2d with overdue', () => {
-  const results = [read('2026-01-01T00:00', 5000, 'notSuppressed'), { at: '2026-06-01T00:00', kind: 'coded' as const, reading: 'unread' as const }];
+  const results = [read('2026-01-01T00:00', 5000, 'notSuppressed'), { obsDatetime: '2026-06-01T00:00', value: code('POOR'), reading: 'unread' as const }];
   assert.deepEqual(nextViralLoadDue({ enrolled: true, artStartDate: '2024-01-01', results }), { due: '2026-04-01' });
   assert.equal(isOverdue('2026-04-01', '2026-12-18'), true);
 });
@@ -80,14 +81,14 @@ test('V4 nothing worked out without enrolment or ART start', () => {
 test('current ARVs: set members only, one line per drug, earliest date', () => {
   const lines = currentArvs(
     [
-      { conceptId: 'LT', conceptName: 'Lamivudine / tenofovir', dateActivated: '2026-01-05' },
-      { conceptId: 'DTG', conceptName: 'Dolutegravir', dateActivated: '2026-12-18' },
-      { conceptId: 'DTG', conceptName: 'Dolutegravir', dateActivated: '2026-01-05' },
-      { conceptId: 'ASA', conceptName: 'Aspirin', dateActivated: '2026-01-05' },
+      { uuid: '1', concept: { uuid: 'LT', display: 'Lamivudine / tenofovir' }, dateActivated: '2026-01-05' },
+      { uuid: '2', concept: { uuid: 'DTG', display: 'Dolutegravir' }, dateActivated: '2026-12-18' },
+      { uuid: '3', concept: { uuid: 'DTG', display: 'Dolutegravir' }, dateActivated: '2026-01-05' },
+      { uuid: '4', concept: { uuid: 'ASA', display: 'Aspirin' }, dateActivated: '2026-01-05' },
     ],
     ['LT', 'DTG'],
   );
-  assert.deepEqual(lines.map((l) => [l.conceptId, l.since]), [['DTG', '2026-01-05'], ['LT', '2026-01-05']]);
+  assert.deepEqual(lines.map((l) => [l.concept, l.since]), [['DTG', '2026-01-05'], ['LT', '2026-01-05']]);
 });
 
 test('enrol and discontinue dates', () => {

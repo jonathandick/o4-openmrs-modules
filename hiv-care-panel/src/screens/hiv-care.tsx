@@ -113,7 +113,8 @@ function Ready({ patientUuid, data, model }: { patientUuid: string; data: PanelD
   const { t } = useTranslation();
   const noResult = t('noResult', 'No result yet');
   const vlText = (r: RawViralLoad) =>
-    r.kind === 'numeric' ? `${spaced(Number(r.value))} ${r.units ?? ''}`.trim() : r.display;
+    typeof r.value === 'number' ? `${spaced(r.value)} ${r.units ?? ''}`.trim() : r.value.display;
+  const vlValue = (r: RawViralLoad) => String(typeof r.value === 'number' ? r.value : r.value.display);
   const latest = model.latestVl;
   const read = model.latestRead;
 
@@ -191,7 +192,7 @@ function Ready({ patientUuid, data, model }: { patientUuid: string; data: PanelD
           <strong>{t('notSuppressedLead', 'Viral load not suppressed:')}</strong>{' '}
           {t('notSuppressedBody', '{{value}} on {{date}} (over {{limit}}).', {
             value: vlText(read),
-            date: shortDay(read.at.slice(0, 10)),
+            date: shortDay(read.obsDatetime.slice(0, 10)),
             limit: SUPPRESSION_THRESHOLD,
             interpolation: { escapeValue: false },
           })}
@@ -269,13 +270,13 @@ function Ready({ patientUuid, data, model }: { patientUuid: string; data: PanelD
           <div
             className="hcp-field"
             data-hiv-care-field="viralLoad"
-            data-value={String(latest.kind === 'numeric' ? latest.value : latest.display)}
-            data-date={latest.at.slice(0, 10)}
+            data-value={vlValue(latest)}
+            data-date={latest.obsDatetime.slice(0, 10)}
             data-reading={latest.reading}
           >
             <span className="hcp-label">{t('latestViralLoad', 'Latest viral load')}</span>
             <span className={`hcp-value${latest.reading === 'notSuppressed' ? ' hcp-red' : ''}`}>{vlText(latest)}</span>
-            <span className="hcp-sub"> · {shortDay(latest.at.slice(0, 10))}</span>
+            <span className="hcp-sub"> · {shortDay(latest.obsDatetime.slice(0, 10))}</span>
             {latest.reading !== 'unread' && (
               <span className="hcp-pill" data-reading={latest.reading}>
                 {reasonText(t, latest.reading)}
@@ -330,7 +331,7 @@ function Ready({ patientUuid, data, model }: { patientUuid: string; data: PanelD
           >
             <span className="hcp-label">{t('arvs', 'Current ARVs (active orders)')}</span>
             {model.arvs.map((a) => (
-              <div key={a.conceptId} data-hiv-care-arv="" data-concept={a.conceptId} data-since={a.since}>
+              <div key={a.concept} data-hiv-care-arv="" data-concept={a.concept} data-since={a.since}>
                 <span className="hcp-value">{a.name}</span>
                 <span className="hcp-sub"> {t('since', 'since {{date}}', { date: shortDay(a.since) })}</span>
               </div>
@@ -384,15 +385,15 @@ function Ready({ patientUuid, data, model }: { patientUuid: string; data: PanelD
             <tbody>
               {model.rows.slice(0, 5).map((r) => (
                 <tr
-                  key={`${r.at}-${r.kind}`}
+                  key={`${r.obsDatetime}-${typeof r.value}`}
                   data-hiv-care-vl-row=""
-                  data-date={r.at}
-                  data-value={String(r.kind === 'numeric' ? r.value : r.display)}
+                  data-date={r.obsDatetime}
+                  data-value={vlValue(r)}
                   data-reading={r.reading}
                   data-latest={String(r.latest)}
                 >
                   <td>
-                    {shortDay(r.at.slice(0, 10))}
+                    {shortDay(r.obsDatetime.slice(0, 10))}
                     {r.latest && <span className="hcp-quiet"> · {t('latest', 'Latest')}</span>}
                   </td>
                   <td>{vlText(r)}</td>

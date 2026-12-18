@@ -5,6 +5,7 @@
 import { callBackend } from '@o4/backend';
 import type { Enrolment } from '../clinical/enrolment.ts';
 import type { ActiveOrder } from '../clinical/regimen.ts';
+import type { VlResult } from '../clinical/viral-load.ts';
 import type { Settings } from '../settings.ts';
 
 const REST = '/ws/rest/v1';
@@ -18,15 +19,8 @@ export interface Observed<T> {
   units?: string;
 }
 
-/** A viral load result as the backend holds it, with how to show it. */
-export interface RawViralLoad {
-  /** `YYYY-MM-DDTHH:MM` */
-  at: string;
-  kind: 'numeric' | 'coded';
-  /** A number, or the coded answer's concept id. */
-  value: number | string;
-  /** What is shown: a number with its units is made by the screen; a coded answer's name. */
-  display: string;
+/** A viral load result as the backend holds it; `units` is the numeric concept's. */
+export interface RawViralLoad extends VlResult {
   units?: string;
 }
 
@@ -62,8 +56,28 @@ interface RawObs {
   concept?: { uuid: string; units?: string | null };
 }
 
+const pad = (n: number) => String(n).padStart(2, '0');
+/** A date written as the backend keeps it (a date concept's value): the day as written. */
 const day = (s: string) => s.slice(0, 10);
-const minute = (s: string) => s.slice(0, 16);
+/** A moment (the time of an observation, an order, an enrolment) as a day on the clinic's calendar, which is the browser's. */
+const localDay = (s: string) => {
+  const d = new Date(s);
+  return Number.isNaN(d.getTime()) ? s.slice(0, 10) : `${String(d.getFullYear())}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
+/** The same moment as `YYYY-MM-DDTHH:MM` on the clinic's calendar. */
+const minute = (s: string) => {
+  const d = new Date(s);
+  return Number.isNaN(d.getTime()) ? s.slice(0, 16) : `${localDay(s)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+/** The start of a clinic day, written with the clinic's offset, for sending to the backend. */
+function startOfDay(dayText: string): string {
+  const [y, m, d] = dayText.split('-').map(Number) as [number, number, number];
+  const at = new Date(y, m - 1, d, 0, 0, 0, 0);
+  const offset = -at.getTimezoneOffset();
+  const sign = offset < 0 ? '-' : '+';
+  const abs = Math.abs(offset);
+  return `${dayText}T00:00:00.000${sign}${pad(Math.floor(abs / 60))}${pad(abs % 60)}`;
+}
 
 const OBS_REP = 'custom:(uuid,obsDatetime,value:(uuid,display),concept:(uuid,units))';
 
@@ -86,7 +100,7 @@ async function conceptUnits(concept: string): Promise<string | undefined> {
 async function latestDate(patientUuid: string, concept: string): Promise<Observed<string> | undefined> {
   const [o] = await obs(patientUuid, concept, 1);
   if (o === undefined || typeof o.value !== 'string') return undefined;
-  return { value: day(o.value), date: day(o.obsDatetime) };
+  return { value: day(o.value), date: localDay(o.obsDatetime) };
 }
 
 async function readEnrolments(patientUuid: string, programUuid: string): Promise<Enrolment[]> {
@@ -105,8 +119,8 @@ async function readEnrolments(patientUuid: string, programUuid: string): Promise
     .filter((e) => e.program?.uuid === programUuid)
     .map((e) => ({
       id: e.uuid,
-      enrolled: day(e.dateEnrolled),
-      completed: e.dateCompleted ? day(e.dateCompleted) : '',
+      enrolled: localDay(e.dateEnrolled),
+      completed: e.dateCompleted ? localDay(e.dateCompleted) : '',
       reasonId: e.outcome?.uuid ?? '',
       reasonName: e.outcome?.display ?? '',
       programName: e.program?.name ?? '',
@@ -123,27 +137,27 @@ async function readViralLoads(patientUuid: string, settings: Settings): Promise<
   const out: RawViralLoad[] = [];
   for (const o of numeric) {
     if (typeof o.value !== 'number') continue;
-    out.push({ at: minute(o.obsDatetime), kind: 'numeric', value: o.value, display: String(o.value), units });
+    out.push({ obsDatetime: minute(o.obsDatetime), value: o.value, units });
   }
   for (const o of coded) {
     if (!isRef(o.value)) continue;
-    out.push({ at: minute(o.obsDatetime), kind: 'coded', value: o.value.uuid, display: o.value.display });
+    out.push({ obsDatetime: minute(o.obsDatetime), value: { uuid: o.value.uuid, display: o.value.display } });
   }
   return out;
 }
 
 async function readOrders(patientUuid: string): Promise<ActiveOrder[]> {
   const page = await callBackend<
-    Page<{ concept?: { uuid: string; display: string }; dateActivated: string; action?: string }>
+    Page<{ uuid: string; concept?: { uuid: string; display: string }; dateActivated: string; action?: string }>
   >(
     `${REST}/order?patient=${enc(patientUuid)}&t=drugorder&status=ACTIVE&v=custom:(uuid,concept:(uuid,display),dateActivated,action)&limit=100`,
   );
   return page.results
     .filter((o) => o.concept !== undefined && o.action !== 'DISCONTINUE')
     .map((o) => ({
-      conceptId: o.concept?.uuid ?? '',
-      conceptName: o.concept?.display ?? '',
-      dateActivated: day(o.dateActivated),
+      uuid: o.uuid,
+      concept: { uuid: o.concept?.uuid ?? '', display: o.concept?.display ?? '' },
+      dateActivated: localDay(o.dateActivated),
     }));
 }
 
@@ -164,7 +178,7 @@ async function readAppointment(patientUuid: string, today: string, services: str
   try {
     found = await callBackend(`/ws/rest/v1/appointments/search`, {
       method: 'POST',
-      body: { patientUuid, startDate: `${today}T00:00:00.000+0000` },
+      body: { patientUuid, startDate: startOfDay(today) },
     });
   } catch (error) {
     // A site without the appointments module has no such address: no appointments, not a failure.
@@ -185,7 +199,7 @@ async function readAppointment(patientUuid: string, today: string, services: str
 }
 
 function isoDay(value: number | string): string {
-  return typeof value === 'string' ? day(value) : new Date(value).toISOString().slice(0, 10);
+  return localDay(typeof value === 'string' ? value : new Date(value).toISOString());
 }
 
 /** Everything the page shows, read fresh. `today` is the clinic's calendar day, `YYYY-MM-DD`. */
@@ -213,17 +227,17 @@ export async function readPanel(patientUuid: string, settings: Settings, today: 
     enrolments,
     diagnosisDate,
     artStartDate,
-    whoStage: w !== undefined && isRef(w.value) ? { value: w.value.display, date: day(w.obsDatetime) } : undefined,
+    whoStage: w !== undefined && isRef(w.value) ? { value: w.value.display, date: localDay(w.obsDatetime) } : undefined,
     cd4:
       cd !== undefined && typeof cd.value === 'number'
-        ? { value: cd.value, date: day(cd.obsDatetime), units: cd.concept?.units ?? undefined }
+        ? { value: cd.value, date: localDay(cd.obsDatetime), units: cd.concept?.units ?? undefined }
         : undefined,
     viralLoads,
     activeOrders,
     arvConceptIds,
     appointment,
     returnVisitDate:
-      upcoming === undefined ? undefined : { value: day(String(upcoming.value)), date: day(upcoming.obsDatetime) },
+      upcoming === undefined ? undefined : { value: day(String(upcoming.value)), date: localDay(upcoming.obsDatetime) },
   };
 }
 
@@ -269,7 +283,7 @@ export async function enrol(input: { patientUuid: string; programUuid: string; d
     body: {
       patient: input.patientUuid,
       program: input.programUuid,
-      dateEnrolled: `${input.date}T00:00:00.000+0000`,
+      dateEnrolled: startOfDay(input.date),
       location: input.locationUuid,
     },
   });
@@ -280,7 +294,7 @@ export async function discontinue(input: { enrolmentId: string; date: string; re
   await callBackend(`${REST}/programenrollment/${enc(input.enrolmentId)}`, {
     method: 'POST',
     body: {
-      dateCompleted: `${input.date}T00:00:00.000+0000`,
+      dateCompleted: startOfDay(input.date),
       ...(input.reasonId ? { outcome: input.reasonId } : {}),
     },
   });

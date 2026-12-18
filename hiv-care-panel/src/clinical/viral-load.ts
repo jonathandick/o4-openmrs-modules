@@ -25,34 +25,33 @@ export const VL_THRESHOLD_NOTE = 'Thresholds: WHO 2021 and 2023, not verified by
 
 export type Reading = 'undetectable' | 'suppressed' | 'notSuppressed' | 'unread';
 
-/** One viral load result. `at` is the time of observation, `YYYY-MM-DDTHH:MM`, as the backend wrote it. */
+/**
+ * One viral load result, as an observation: its date and time on the clinic's calendar
+ * (`YYYY-MM-DDTHH:MM`) and its value, a number (an observation of the numeric concept) or a coded
+ * answer (an observation of the qualitative concept). `reading` is given by the caller to the
+ * due-date rule, which takes no settings and so cannot read a coded result itself.
+ */
 export interface VlResult {
-  at: string;
-  kind: 'numeric' | 'coded';
-  /** A number for a numeric result; the answer's concept id for a coded one. */
-  value: number | string;
-}
-
-/** A result with its reading, as the screens and rule V2 use it. */
-export interface ReadResult extends VlResult {
-  reading: Reading;
+  obsDatetime: string;
+  value: number | { uuid: string; display: string };
+  reading?: Reading;
 }
 
 export interface VlSettings {
-  /** The concept ids of the two coded answers that read "Undetectable". */
-  notDetected: string;
-  beyondDetectableLimit: string;
+  concepts: { viralLoadNotDetected: string; viralLoadBeyondDetectableLimit: string };
 }
 
 /** Rules V1a to V1d. */
 export function readViralLoad(result: VlResult, settings: VlSettings): Reading {
-  if (result.kind === 'numeric') {
-    const n = Number(result.value);
-    if (!Number.isFinite(n)) return 'unread';
-    return n > SUPPRESSION_THRESHOLD ? 'notSuppressed' : 'suppressed';
+  const v = result.value;
+  if (typeof v === 'number') {
+    if (!Number.isFinite(v)) return 'unread';
+    return v > SUPPRESSION_THRESHOLD ? 'notSuppressed' : 'suppressed';
   }
-  const id = String(result.value);
-  if (id !== '' && (id === settings.notDetected || id === settings.beyondDetectableLimit)) return 'undetectable';
+  const { viralLoadNotDetected, viralLoadBeyondDetectableLimit } = settings.concepts;
+  if (v.uuid !== '' && (v.uuid === viralLoadNotDetected || v.uuid === viralLoadBeyondDetectableLimit)) {
+    return 'undetectable';
+  }
   return 'unread';
 }
 
@@ -60,15 +59,15 @@ export function readViralLoad(result: VlResult, settings: VlSettings): Reading {
 export const dayOf = (at: string): string => at.slice(0, 10);
 
 /** Rule V5: the latest by date and time; at the same time, a numeric result before a coded one. */
-export function latestResult<T extends { at: string; kind: 'numeric' | 'coded' }>(
+export function latestResult<T extends { obsDatetime: string; value: unknown }>(
   results: readonly T[],
 ): T | undefined {
   let best: T | undefined;
   for (const r of results) {
     if (
       best === undefined ||
-      r.at > best.at ||
-      (r.at === best.at && r.kind === 'numeric' && best.kind === 'coded')
+      r.obsDatetime > best.obsDatetime ||
+      (r.obsDatetime === best.obsDatetime && typeof r.value === 'number' && typeof best.value !== 'number')
     ) {
       best = r;
     }
@@ -84,7 +83,7 @@ export type DueBasis = 'art6' | 'art12' | 'last12' | 'notSuppressed3';
 interface DueInput {
   enrolled: boolean;
   artStartDate?: string | null;
-  results: readonly { at: string; kind: 'numeric' | 'coded'; reading: Reading }[];
+  results: readonly VlResult[];
 }
 
 /** Rules V2 and V4, with the rule that decided and the result it counted from. */
@@ -94,19 +93,20 @@ export function workOutDue(
   if (!input.enrolled) return { reason: 'notEnrolled' };
   const art = input.artStartDate;
   if (!art) return { reason: 'noArtStart' };
-  const since = input.results.filter((r) => r.reading !== 'unread' && dayOf(r.at) >= art);
+  const since = input.results.filter(
+    (r) => r.reading !== undefined && r.reading !== 'unread' && dayOf(r.obsDatetime) >= art,
+  );
   const latest = latestResult(since);
   if (latest === undefined) return { due: addMonths(art, 6), basis: 'art6' }; // V2a
-  if (latest.reading === 'notSuppressed') {
-    return { due: addMonths(dayOf(latest.at), 3), basis: 'notSuppressed3', from: dayOf(latest.at) }; // V2d
-  }
-  if (since.every((r) => dayOf(r.at) < addMonths(art, 9))) return { due: addMonths(art, 12), basis: 'art12' }; // V2b
-  return { due: addMonths(dayOf(latest.at), 12), basis: 'last12', from: dayOf(latest.at) }; // V2c
+  const last = dayOf(latest.obsDatetime);
+  if (latest.reading === 'notSuppressed') return { due: addMonths(last, 3), basis: 'notSuppressed3', from: last }; // V2d
+  if (since.every((r) => dayOf(r.obsDatetime) < addMonths(art, 9))) return { due: addMonths(art, 12), basis: 'art12' }; // V2b
+  return { due: addMonths(last, 12), basis: 'last12', from: last }; // V2c
 }
 
 /**
- * Rules V2 and V4. `results` carry their reading; results that read as `unread` do not count (V1d).
- * `artStartDate` is empty or missing when none is recorded.
+ * Rules V2 and V4. Results that read as `unread` do not count (V1d). `artStartDate` is empty or
+ * missing when none is recorded.
  */
 export function nextViralLoadDue(input: DueInput): Due {
   const worked = workOutDue(input);
