@@ -2,6 +2,8 @@
 
 Status: **approved by the project owner on 17 Dec 2026:** its 24 scenarios and its clinical rules table, as written, and the recommended way in each of its three questions. Written on 17 Dec 2026. Nothing is built. It is written for contract 1 of the O4 module contract.
 
+**Amendment 1, approved by the project owner on 18 Dec 2026, is in [labour-care-guide-amendment-1.md](labour-care-guide-amendment-1.md):** a visit started while the page is open, several values in one cell, and how a record ends. Where it changes words of this file (its section "What this changes in the approved spec"), the amendment stands. Read the two together.
+
 ## Purpose
 
 A woman in active labour is watched for hours by a midwife who records the same observations again and again: the baby's heart rate, contractions, the woman's pulse and blood pressure, how far the cervix has opened. Since 2020 the WHO's paper tool for this is the Labour Care Guide. It replaced the partograph. For each observation it gives one "Alert" value, and it asks the midwife to circle any observation that meets it, alert a senior midwife or doctor, and write down the assessment and what was decided with the woman.
