@@ -18,14 +18,14 @@ This is the split OpenMRS 3 already works with (a framework, modules, a distribu
 | Folder | What |
 | --- | --- |
 | [`labour-care-guide/`](labour-care-guide/) | Labour monitoring in the patient chart, following the WHO Labour Care Guide (2020). The first real module. Spec, mockups, code, checks and planted faults. |
-| [`critical-care-chart/`](critical-care-chart/) | **Demonstration.** An hourly observation chart for a critically ill adult inpatient, on the patient chart, with a running fluid balance; modelled on AMPATH's and KenyaEMR's critical care pages. Spec and mockups only; its scenarios have not been approved by the project owner. |
-| [`hiv-care-panel/`](hiv-care-panel/) | **Demonstration.** A page in the patient chart summarising a patient's HIV care (enrolment, latest results, viral load history, current ARVs, next appointment), modelled on the care panels AMPATH and KenyaEMR built, read from the standard backend. Spec and mockups only; its scenarios are not approved by the project owner. |
+| [`critical-care-chart/`](critical-care-chart/) | **Demonstration.** An hourly observation chart for a critically ill adult inpatient, on the patient chart, with a running fluid balance; modelled on AMPATH's and KenyaEMR's critical care pages. Spec, mockups and checks written from the spec; no code yet. Its scenarios have not been approved by the project owner. |
+| [`hiv-care-panel/`](hiv-care-panel/) | **Demonstration.** A page in the patient chart summarising a patient's HIV care (enrolment, latest results, viral load history, current ARVs, next appointment), modelled on the care panels AMPATH and KenyaEMR built, read from the standard backend. Spec, mockups, code and a test set-up, with checks written from the spec; its [`checks/README.md`](hiv-care-panel/checks/README.md) says what has been run. Its scenarios are not approved by the project owner. |
 | [`hiv-testing-services/`](hiv-testing-services/) | **Demonstration.** Recording an HIV test in the patient chart: pre-test details, a screening and a confirmatory rapid test with the final result worked out by a stated rule, the result given and linkage to care, and a page of the client's past tests saying plainly whether a retest or linkage is due; modelled on AMPATH's HIV testing services app. Spec and mockups only; its scenarios are not approved by the project owner. |
-| [`test-backend/`](test-backend/) | What a module needs added to the test backend to be tried: made-up dictionary entries and a site's settings. Kept outside the module, because a module's own files may not call the backend except from `src/data/`. |
+| [`test-backend/`](test-backend/) | What the labour care and HIV care modules need added to the test backend to be tried: made-up dictionary entries and a site's settings. Kept here from before amendment 1 of the contract, which now lets a module keep these in a `test-backend/` folder of its own (see [Contract 1](#contract-1-with-amendment-1)). Neither module has moved them yet. |
 
-## Contract 1
+## Contract 1 (with amendment 1)
 
-This is a reader's summary. The authority is the foundation's build, which enforces every line below and names the module, the file and the fault when it refuses one.
+This is a reader's summary. The contract itself is the foundation's reader's copy, [`specs/o4-modules.md` in the public copy](https://github.com/jonathandick/o4-openmrs/blob/main/specs/o4-modules.md): contract 1 and its amendment 1 (a module's own `test-backend/` folder). The authority behind both is the foundation's build, which applies the rules to every module it compiles and names the module, the file and the fault when it refuses one. The build refuses the faults listed under "must not" below; it does not check everything this section says (see [What the rules do not check](#what-the-rules-do-not-check-said-plainly)).
 
 **A module is** a folder with a `package.json`, a `src/routes.json` and a start file. Its `package.json` says which contract it was written for: `"o4Contract": 1`.
 
@@ -34,19 +34,47 @@ This is a reader's summary. The authority is the foundation's build, which enfor
 - React, and react-router's own functions for links, moves and the address.
 - OpenMRS 3's framework through its public entry, `@openmrs/esm-framework`: settings, translations, the logged-in user and location, the patient of the chart, and the shared parts of the screen.
 - Carbon, the design library OpenMRS 3 uses.
-- The foundation's one function for calling the backend, `callBackend` from `@o4/backend`, **from files in `src/data/` only**.
+- The foundation's one function for calling the backend, `callBackend` from `@o4/backend`, **from files in `src/data/` only** (and from the module's own `test-backend/` folder, below).
 - Ordinary libraries of its own, pinned.
 
-**A module must not:**
+**A module must not** (each is refused by the build and by `lint:module`):
 
-- Import from the foundation's folders by path, or from the inside of the framework (`@openmrs/esm-framework/...`, or another `@openmrs/esm-*` package).
-- Call the backend from anywhere but `src/data/`, by any means: `callBackend`, `openmrsFetch`, `fetch` or `XMLHttpRequest`.
-- Run a string as code: `eval`, `new Function`, or a string handed to `setTimeout` or `setInterval`.
-- Use single-spa, draw a router of its own, or write to the browser's history directly.
+- Import from the foundation's folders by a relative path that leaves the module's folder (`../`), or from the inside of the framework (`@openmrs/esm-framework/...`, or another `@openmrs/esm-*` package).
+- Call the backend from anywhere but `src/data/` (or `test-backend/`), by any means: importing `@o4/backend`, the names `openmrsFetch` or `openmrsObservableFetch`, the browser's `fetch` or `XMLHttpRequest`. A thing of the module's own called `fetch` is refused too: choose another name.
+- Run a string as code: `eval`, `new Function(...)` or `Function(...)`, or a string handed to `setTimeout` or `setInterval`.
+- Use single-spa, draw a router of its own (`BrowserRouter`, `HashRouter`, `MemoryRouter`, `RouterProvider`, `createBrowserRouter`), write to the browser's history (`.pushState`, `.replaceState`), or export a function called `startupApp`.
+- Import from its `test-backend/` folder, from any file outside it, a file of `src/data/` included.
+- Name no `o4Contract`, or a number the foundation does not support (only the build checks this; `lint:module` does not read `package.json`).
 
-**Clinical logic lives in `src/clinical/`**, as pure functions with tests. Files there import nothing from React, the framework or `src/data/`. This keeps every clinical rule in one place that can be read and tested without a screen or a server.
+**Clinical logic lives in `src/clinical/`**, as pure functions with tests. A file there that imports React, react-i18next, react-router, anything under `@openmrs/` or `@o4/`, or a file of `src/data/`, is refused. This keeps every clinical rule in one place that can be read and tested without a screen or a server.
 
-**What the rules leave out, said plainly.** The rule on backend calls reads the module's own files. It does not follow a call hidden inside a library the module installs, and it does not read the module's test files.
+**The rules read** every script file in the module's folder except `node_modules`, folders and files whose name starts with a dot, and the module's tests and browser scenarios (`*.test.*`, `*.spec.*`, `*.scenario.*`).
+
+**A module's `test-backend/` folder (amendment 1).** A module may keep, directly in its own folder, a `test-backend/` folder with what it needs from a test backend to be tried: a set-up script and a site's settings for the module.
+
+- Its files may call the backend; every other rule still applies to them. Only that place is exempt: a folder of the same name elsewhere in the module (`src/screens/test-backend/`) is not.
+- Nothing in it reaches a site: a file outside it that imports from it is refused.
+- The module names what is in it in its `package.json`, both optional, both inside `test-backend/`:
+
+  ```json
+  "o4Check": { "setUp": "test-backend/set-up.mjs", "siteSettings": "test-backend/site-settings.json" }
+  ```
+
+  The build does not read `o4Check`; only `check:module` does. It builds the site with the settings file loaded after the site's own (in O3's settings-file form, keyed by the module's name, so the module's values win), and runs the set-up script as `node <module folder>/<setUp>` after the build and before the browser scenarios, telling it the backend in `O4_BACKEND_URL`, `O4_BACKEND_USER` and `O4_BACKEND_PASSWORD`. Exit code 0 is a pass; the script must be safe to run twice.
+
+The modules here do not use this yet. Labour care and the HIV care panel keep their set-up and site settings in this repository's top-level [`test-backend/`](test-backend/) folder, and their `try-it.sh` runs the set-up and builds the site with the settings by hand. Their set-up scripts read `OPENMRS_BACKEND`, `OPENMRS_USER` and `OPENMRS_PASSWORD`, not the `O4_BACKEND_*` names `check:module` gives, so moving them is more than moving the files.
+
+### What the rules do not check, said plainly
+
+As the contract's [own section of that name](https://github.com/jonathandick/o4-openmrs/blob/main/specs/o4-modules.md#what-the-rules-do-not-check-said-plainly) says:
+
+- **The allowed list as a whole.** The build refuses the faults named above; it does not compare every import with the may-use list. An import of some other library is not refused, and nothing checks that a module's libraries are pinned.
+- **An import by an absolute path** (`/...`). Only a relative path that climbs out of the module's folder is refused.
+- **A call hidden inside a library.** The rule on backend calls reads the module's own files, not the libraries it installs.
+- **A test for each clinical function.** `check:module` is red when a module has no test file at all; it does not check that each function in `src/clinical/` has one.
+- **Types.** No part of the checks type-checks a module.
+
+Checking someone else's module means running their code: their tests, and their set-up script, run on the computer that runs the checks.
 
 ## Building a module
 
@@ -54,9 +82,12 @@ Written for a coding agent and for a person; each step ends in something that ca
 
 ### What you need
 
-- A checkout of the foundation that supports contract 1, beside this repository. A module's checks run from the foundation, because the build, the test backend and the browser tests' set-up live there.
+- A checkout of the foundation beside this repository: the public copy, `git clone https://github.com/jonathandick/o4-openmrs.git`, supports contract 1 with amendment 1. A module's checks run from the foundation, because the build, the test backend and the browser tests' set-up live there.
 - Node (the version in the foundation's `.nvmrc`) and Docker.
-- In the foundation, once: `scripts/openmrs-wait.sh` (the test backend is up), `npm ci`, `npm run site-full:install`.
+- In the foundation, once: `npm ci`, then `npm run site-full:install`. That is all the rules and the build need.
+- For anything that runs against the test backend (steps 10 and 11): start it with `docker compose -f openmrs/docker-compose.yml up -d` and wait for it with `scripts/openmrs-wait.sh` (which only waits; it starts nothing). The images are public; the first start downloads about 1 GB. `check:module` starts the backend itself when it is not running.
+
+With these alone (the public copy, this repository, Node 22, Docker), `lint:module` and the build in step 10 pass on `hiv-care-panel/`, and its `try-it.sh` (step 11) sets up the backend and serves the site with the module's page in the patient chart. `check:module` has not been run on the modules here; see [What does not work yet](#what-does-not-work-yet).
 
 ### 1. Write the spec first
 
@@ -85,6 +116,7 @@ Try each thing the spec assumes about the backend against the test backend befor
   translations/en.json    every text a user reads
   specs/                  the spec, its amendments, mockups
   docs/backend-friction.md  awkward spots met in the backend
+  test-backend/           optional: set-up script and site settings for the checks (amendment 1)
 ```
 
 ### 3. `package.json`
@@ -110,6 +142,8 @@ Try each thing the spec assumes about the backend against the test backend befor
 ```
 
 The module installs none of the peer dependencies. The build supplies them.
+
+A module with a `test-backend/` folder adds `"o4Check": { "setUp": "test-backend/set-up.mjs", "siteSettings": "test-backend/site-settings.json" }` (either may be left out) so that `check:module` runs its set-up and builds with its settings; see [Contract 1](#contract-1-with-amendment-1).
 
 ### 4. `src/routes.json`: what the module adds
 
@@ -169,15 +203,15 @@ All run from the foundation's folder. Use them in this order; each is slower tha
 
 | Command | What it does | Time |
 | --- | --- | --- |
-| `npm run lint:module -- <module folder>` | The contract's rules on the module's files. No site, no build. | about a second |
-| `node packages/assemble/bin/o4-assemble.js build --site sites/reference-48 --o4-package "<name>=<module folder>"` | Builds the full reference site with the module. Refuses a module that breaks the contract, naming the file and the fault. | minutes |
-| `npm run check:module -- <module folder>` | All of it: the rules, the build, the smoke test, the module's tests, its browser scenarios. Red when any part is red. | longer |
+| `npm run lint:module -- <module folder>` | The contract's rules on the module's files, with the build's own functions. No site, no build, no backend. It does not read `package.json`, so it does not check the contract number. | about a second |
+| `node packages/assemble/bin/o4-assemble.js build --site sites/reference-48 --o4-package "<name>=<module folder>"` | Builds the full reference site with the module into `sites/reference-48/dist`. Refuses a module that breaks the contract, naming the file and the fault, and writes nothing. No backend needed. | under a minute to a few minutes |
+| `npm run check:module -- <module folder>` | All of it: the rules, the build (with the module's `o4Check` site settings, if named), the set-up (if named), the smoke test, the module's tests, its browser scenarios. Red when any part is red. Starts the Docker backend if it is not running. | longer |
 
 Never change a test, scenario or rule to make a module pass. If a check is wrong, say so and leave it red.
 
 ### 11. See it running
 
-After the build above: `PORT=4300 npm run site-full:serve` in the foundation, then open `http://localhost:4300/openmrs/spa` and log in as the test backend's admin. A module that needs dictionary entries or settings has a set-up for the test backend in `test-backend/<module>/`; `labour-care-guide/try-it.sh <foundation folder>` does all of it for that module.
+After the build above: `PORT=4300 npm run site-full:serve` in the foundation, then open `http://localhost:4300/openmrs/spa` and log in as the test backend's admin (the backend must be up, as in "What you need"). A module that needs dictionary entries or settings has a set-up for the test backend: under amendment 1 in its own `test-backend/` folder, named in `o4Check`, which `check:module` runs; the modules here still keep theirs in this repository's `test-backend/<module>/`, and `labour-care-guide/try-it.sh <foundation folder>` (or `hiv-care-panel/try-it.sh`) runs the set-up, builds the site with the module's settings and serves it.
 
 ### 12. What a site must give
 
@@ -194,9 +228,9 @@ A module names the settings it needs (`src/settings.ts`) and a site supplies the
 
 ## What does not work yet
 
-- **The public copy of the foundation is older than contract 1.** Building and checking a module needs a foundation checkout that has the contract, `callBackend` and `check:module`. Until a newer public snapshot includes them, the steps above cannot be followed with the public copy alone.
 - **A module cannot check itself alone.** Its checks need the foundation's checkout beside it. This ends when the foundation is published as packages with versions.
-- **Labour care's checks are not yet in the layout step 9 describes.** They are in `labour-care-guide/checks/`, written for Node's own test runner, and are run by hand as that folder's README says. Moving them under `check:module` is in progress.
+- **The modules' tests are not yet in the form step 9 describes, so `check:module` is red on them.** Labour care's and the HIV care panel's tests are written for Node's own test runner (`node:test`): in `src/clinical/*.test.ts`, and in `checks/clinical/*.test.mts`. `check:module` runs `*.test.{js,jsx,mjs,ts,tsx}` with Vitest, which finds no suite in the first and does not look at `.mts` files. Tried on `hiv-care-panel/` with the public copy: its 10 tests pass under Node's runner, and the same file fails under `check:module`'s Vitest setting with "No test suite found". Until they are moved, run them by hand as each module's `checks/README.md` says.
+- **The modules here do not use `o4Check` yet.** Their test set-up and site settings are in the top-level `test-backend/`, run by their `try-it.sh`, and their set-up scripts read different environment variables from the ones `check:module` gives (see [Contract 1](#contract-1-with-amendment-1)). Their browser scenarios are written for the site `try-it.sh` serves on port 4300 after that set-up, not for the one `check:module` serves.
 - **Type-checking is not part of the checks.** Labour care's `src/clinical/` and `src/data/` were type-checked once by hand, strictly, and were clean; its screens are compiled but have not been type-checked.
 - **A module is named by its folder.** Publishing modules with version numbers, and a site naming a module by version, is a later step.
 - **Contract 1 is new.** Its allowed list was drawn from very few modules. Each new one will show what is missing.
