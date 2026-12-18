@@ -1,6 +1,6 @@
 # Labour care: amendment 1 to the spec
 
-Status: **draft, waiting for the project owner's approval.** Nothing in this file is approved, except the one line marked "already answered" under "Several values in one cell". Nothing in it is built, and no check is written from it. The approved spec is [labour-care-guide.md](labour-care-guide.md); its text is not changed by this file. Where this draft would replace approved words, the section "What this would change in the approved spec" lists each one. Written on 18 Dec 2026.
+Status: **approved by the project owner on 18 Dec 2026:** its scenarios 25 to 43, its planted faults 17 to 38, its mockups, and the recommended way (A) in each of its three questions. Written on 18 Dec 2026. Nothing in it is built yet. Where it replaces approved words, the section "What this changes in the approved spec" lists each one, and those changes now stand; the approved spec's own text is not edited, so read the two together.
 
 ## Why
 
@@ -179,9 +179,9 @@ The page they were drawn from is [mockups/mockups-amendment-1.html](mockups/mock
 
 As in the approved spec: nothing is compared with O3 or with either implementer's module, and the checks are written from this text by a session that does not read the module's code.
 
-## What this would change in the approved spec
+## What this changes in the approved spec
 
-Only if approved. Until then the approved text stands as it is.
+Approved on 18 Dec 2026; each change below stands.
 
 - **"What the user sees", item 3:** add "A cell can hold several values; see amendment 1, rules M1 to M9."
 - **"What the user sees", item 9** ("'Birth recorded' with its time closes the record") becomes: "'End the record', with one of five reasons, closes the record."

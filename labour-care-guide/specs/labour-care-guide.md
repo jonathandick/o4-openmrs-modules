@@ -2,7 +2,7 @@
 
 Status: **approved by the project owner on 17 Dec 2026:** its 24 scenarios and its clinical rules table, as written, and the recommended way in each of its three questions. Written on 17 Dec 2026. Nothing is built. It is written for contract 1 of the O4 module contract.
 
-**A draft amendment, not approved, is in [labour-care-guide-amendment-1.md](labour-care-guide-amendment-1.md)** (18 Dec 2026): a visit started while the page is open, several values in one cell, and how a record ends. It waits for the project owner's approval. Until then the text of this file stands as it is.
+**Amendment 1, approved by the project owner on 18 Dec 2026, is in [labour-care-guide-amendment-1.md](labour-care-guide-amendment-1.md):** a visit started while the page is open, several values in one cell, and how a record ends. Where it changes words of this file (its section "What this changes in the approved spec"), the amendment stands. Read the two together.
 
 ## Purpose
 
