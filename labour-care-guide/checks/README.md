@@ -421,7 +421,9 @@ node --test labour-care-guide/checks/set-up/*.test.mts
   and runs the set-up again. The 39 made-up ids are written into the check (they leave the set-up
   with the amendment). "Related mapping" is the map type "Associated with" (the amendment). It also
   asks, from "The test set-up", that the coded CIEL questions it adds hold the module's answer
-  lists, and that each setting the amendment points at a CIEL concept names that CIEL id.
+  lists, and that each setting the amendment points at a CIEL concept names that CIEL id. It also
+  asks that CIEL 164148, 167151, 168727, 168728 and 168729 are each made with datatype N/A and
+  class Finding, as the amendment states them (read from CIEL on Open Concept Lab).
 
 ### Changed to follow amendment 3
 
@@ -483,9 +485,10 @@ Described here; planting them is for a later session. Each is caught by the scen
   `checks/`, and is the builder's. Until it is changed as the amendment's "The test set-up" says, the
   test site's settings file has none of the 26 new settings, so every browser scenario of 61 to 71
   that reads one fails on that as well, and scenario 72 is red.
-- **The CIEL datatype of 164148, 167151, 168727, 168728 and 168729** is stated neither in the
-  amendment nor in `docs/concepts.md`, so scenario 72 does not check it. It checks CIEL 1170 as
-  "Coded", as `docs/concepts.md` reads it.
+- **The CIEL datatype of 164148, 167151, 168727, 168728 and 168729** is no longer left out: the
+  amendment now states it (N/A, class Finding), and scenario 72 checks both in a test of its own.
+  Their entries in the check's list of 27 still read "not stated"; that list is left as it was. It
+  checks CIEL 1170 as "Coded", as `docs/concepts.md` reads it.
 - Scenario 70: limits changed while a form is open (the amendment accepts they are not seen); a
   decimal to a whole-number concept.
 - Scenario 71: the page's words that the value "was not checked against the Guide's alert"
