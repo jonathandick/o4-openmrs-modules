@@ -1,0 +1,41 @@
+{
+  "extensions": [
+    {
+      "name": "hiv-care-panel-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "hivCareChartEntry",
+      "order": 21,
+      "meta": {
+        "slot": "patient-chart-hiv-care-dashboard-slot",
+        "path": "hiv-care"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "hiv-care-panel-page",
+      "slot": "patient-chart-hiv-care-dashboard-slot",
+      "component": "hivCarePage",
+      "online": true,
+      "offline": false
+    }
+  ],
+  "workspaces2": [
+    {
+      "name": "hiv-care-panel-enrol",
+      "component": "hivCareEnrolWorkspace",
+      "window": "hiv-care-panel"
+    },
+    {
+      "name": "hiv-care-panel-discontinue",
+      "component": "hivCareDiscontinueWorkspace",
+      "window": "hiv-care-panel"
+    }
+  ],
+  "workspaceWindows2": [
+    {
+      "name": "hiv-care-panel",
+      "group": "patient-chart"
+    }
+  ]
+}

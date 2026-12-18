@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIV testing mockups</title>
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--ink:#161616;--soft:#525252;--line:#c6c6c6;--head:#e8e8e8;--red:#da1e28;--tint:#fff1f1;--blue:#0f62fe;--note:#edf5ff;--green:#198038;--gtint:#defbe6;--amber:#8e6a00;--atint:#fcf4d6;--grey:#6f6f6f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}}
+:root[data-theme="dark"]{--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 4px}
+p.lead,p.what{color:var(--soft);margin:4px 0 14px;max-width:72ch}
+.shot{background:var(--card);border:1px solid var(--line);display:flex;min-height:200px;overflow-x:auto}
+.nav{width:170px;flex:none;border-right:1px solid var(--line);padding:10px 0;font-size:14px;background:var(--bg)}
+.nav div{padding:6px 14px;color:var(--soft)}.nav .on{background:var(--card);color:var(--ink);font-weight:600;border-left:3px solid var(--blue)}
+.area{flex:1;padding:16px 18px;min-width:560px}
+.banner{font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.top h3{margin:0;font-size:20px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:12px;font-weight:600}
+.tag.g{background:var(--gtint);color:var(--green)}.tag.r{background:var(--tint);color:var(--red)}.tag.a{background:var(--atint);color:var(--amber)}.tag.n{background:var(--head);color:var(--soft)}
+.btn{display:inline-block;padding:8px 14px;background:var(--head);font-size:14px}.btn.pri{background:var(--blue);color:#fff}.btn.ghost{background:none;border:1px solid var(--line)}
+.notice{border-left:4px solid var(--red);background:var(--tint);padding:8px 12px;margin:0 0 12px;font-size:14px}
+.notice.a{border-color:var(--amber);background:var(--atint)}.notice.i{border-color:var(--blue);background:var(--note)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.cell{padding:9px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.cell:nth-child(2n){border-right:0}
+.cell label{display:block;font-size:12px;color:var(--soft)}
+.cell .v{font-weight:600}.cell .d{font-size:13px;color:var(--soft)}
+.none{color:var(--grey);font-style:italic;font-weight:400}
+.red{color:var(--red)}.amber{color:var(--amber)}
+h4{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:var(--head);font-weight:600}
+.panel{width:360px;flex:none;border-left:1px solid var(--line);background:var(--card)}
+.panel header{background:var(--head);padding:10px 14px;font-weight:600;display:flex;justify-content:space-between}
+.panel .body{padding:14px}
+.f{margin:0 0 14px}.f label{display:block;font-size:13px;color:var(--soft);margin-bottom:3px}
+.box{border:1px solid var(--line);border-bottom:2px solid var(--soft);padding:7px 10px;background:var(--bg);display:flex;justify-content:space-between}
+.box.err{border-color:var(--red)}
+.hint{color:var(--soft);font-size:13px;margin-top:3px}.errt{color:var(--red);font-size:13px;margin-top:3px}
+.btns{display:flex;margin-top:16px}.btns .btn{flex:1;padding:11px 14px}.off{opacity:.45}
+.dim{opacity:.5}
+ul.miss{margin:6px 0 0;padding-left:20px;font-family:ui-monospace,monospace;font-size:13px}
+.radio{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}.radio span::before{content:"○ ";color:var(--soft)}.radio span.sel::before{content:"◉ ";color:var(--blue)}.radio span.sel{font-weight:600}
+.check::before{content:"☑ ";color:var(--blue)}.check.no::before{content:"☐ ";color:var(--soft)}
+.sec{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);border-bottom:1px solid var(--line);margin:16px 0 10px;padding-bottom:3px}
+.final{border:1px solid var(--line);padding:9px 12px;background:var(--bg)}
+.panel{width:380px}
+a{color:var(--blue)}
+.mock{display:inline-block;font-size:12px;padding:1px 8px;border:1px dashed var(--amber);color:var(--amber)}
+</style>
+</head>
+<body>
+<main>
+<h1>HIV testing: mockups</h1>
+<p class="lead">Demonstration. Drawn before anything is built. Every person, date and value is made up. The chart around the page is a rough stand-in for O3's patient chart. "Today" in every picture is 18 Dec 2026.</p>
+<h2>1. Never tested</h2>
+<p class="what">No HIV test is recorded for this client. The status says so plainly; the one action is "Record a test".</p>
+<div class="shot" id="shot1" data-file="1-never-tested.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Results</div><div>Orders</div><div class="on">HIV testing</div><div>HIV care</div><div>Visits</div></div>
+<div class="area">
+<div class="banner">Baraka Testclient (made up) · M · 29 y · OpenMRS ID 100HTS</div>
+<div class="top"><h3>HIV testing</h3><span class="btn pri">Record a test</span></div>
+<div class="notice i" data-hts-status><b>No HIV test recorded.</b></div>
+<h4>Tests</h4>
+<p class="none">No HIV test has been recorded for this client.</p>
+</div></div>
+
+<h2>2. Last test negative, retest suggested later</h2>
+<p class="what">The latest test decides the status. After a negative result the page gives the date from which a retest is suggested if the client remains at risk (12 months, the site's setting). Before that date nothing is said to be due.</p>
+<div class="shot" id="shot2" data-file="2-negative.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Results</div><div>Orders</div><div class="on">HIV testing</div><div>HIV care</div><div>Visits</div></div>
+<div class="area">
+<div class="banner">Baraka Testclient (made up) · M · 29 y · OpenMRS ID 100HTS</div>
+<div class="top"><h3>HIV testing</h3><span class="btn pri">Record a test</span></div>
+<div class="notice i"><span class="tag n">Last test negative</span> &nbsp;3 Jun 2026. Retest suggested from <b>3 Jun 2027</b> if the client remains at risk.</div>
+<h4>Tests</h4>
+<table><tr><th>Date</th><th>Testing point</th><th>Screening</th><th>Confirmatory</th><th>Final result</th><th>Result given</th><th>Linked to care</th></tr>
+<tr><td>3 Jun 2026, 10:15</td><td>Outpatient department</td><td>Non-reactive</td><td class="none">Not done</td><td>Negative</td><td>Yes</td><td class="none">—</td></tr>
+<tr><td>14 Feb 2025, 09:40</td><td>Voluntary counseling and testing center</td><td>Non-reactive</td><td class="none">Not done</td><td>Negative</td><td>Yes</td><td class="none">—</td></tr>
+</table>
+<p class="hint">Retest interval: 12 months, the site's setting, from WHO 2019; not verified by the project owner.</p>
+</div></div>
+
+<h2>3. Positive, not yet linked to care</h2>
+<p class="what">A positive final result with no linkage recorded and no enrolment in the HIV programme. Red, with "Record linkage". The reason recorded for not linking, if any, is shown.</p>
+<div class="shot" id="shot3" data-file="3-positive-not-linked.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Results</div><div>Orders</div><div class="on">HIV testing</div><div>HIV care</div><div>Visits</div></div>
+<div class="area">
+<div class="banner">Baraka Testclient (made up) · M · 29 y · OpenMRS ID 100HTS</div>
+<div class="top"><h3>HIV testing</h3><span><span class="btn ghost">Record a test</span> <span class="btn pri">Record linkage</span></span></div>
+<div class="notice"><span class="tag r">HIV positive</span> &nbsp;on 11 Dec 2026. <b>Not yet linked to HIV care.</b> Last recorded: not linked, reason "Refusal of treatment by patient" (11 Dec 2026).</div>
+<h4>Tests</h4>
+<table><tr><th>Date</th><th>Testing point</th><th>Screening</th><th>Confirmatory</th><th>Final result</th><th>Result given</th><th>Linked to care</th></tr>
+<tr><td>11 Dec 2026, 14:05</td><td>Outpatient department</td><td>Reactive</td><td>Reactive</td><td class="red"><b>Positive</b></td><td>Yes</td><td>No: Refusal of treatment by patient</td></tr>
+<tr><td>3 Jun 2026, 10:15</td><td>Outpatient department</td><td>Non-reactive</td><td class="none">Not done</td><td>Negative</td><td>Yes</td><td class="none">—</td></tr>
+</table>
+</div></div>
+
+<h2>4. Positive and linked, enrolled in HIV care</h2>
+<p class="what">Linkage recorded with a date, or an enrolment in the site's HIV programme. When the patient is enrolled now, the page says so and links to the "HIV care" page if the site has it.</p>
+<div class="shot" id="shot4" data-file="4-positive-linked.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Results</div><div>Orders</div><div class="on">HIV testing</div><div>HIV care</div><div>Visits</div></div>
+<div class="area">
+<div class="banner">Baraka Testclient (made up) · M · 29 y · OpenMRS ID 100HTS</div>
+<div class="top"><h3>HIV testing</h3><span class="btn ghost">Record a test</span></div>
+<div class="notice" style="border-color:var(--green);background:var(--gtint)"><span class="tag g">HIV positive · linked</span> &nbsp;Positive on 11 Dec 2026. Linked to HIV care on 16 Dec 2026.</div>
+<div class="notice i">Enrolled in HIV Care and Treatment since 16 Dec 2026. <a href="#">Open HIV care →</a></div>
+<h4>Tests</h4>
+<table><tr><th>Date</th><th>Testing point</th><th>Screening</th><th>Confirmatory</th><th>Final result</th><th>Result given</th><th>Linked to care</th></tr>
+<tr><td>11 Dec 2026, 14:05</td><td>Outpatient department</td><td>Reactive</td><td>Reactive</td><td class="red"><b>Positive</b></td><td>Yes</td><td>Yes, 16 Dec 2026</td></tr>
+</table>
+</div></div>
+
+<h2>5. Recording a test: reactive, then reactive</h2>
+<p class="what">"Record a test" opens the chart's side panel. Pre-test details, then the screening test; the confirmatory test appears only when the screening test is reactive. The final result is worked out, never typed. Post-test details follow the result; linkage is asked only after a positive result.</p>
+<div class="shot" id="shot5" data-file="5-record-positive.png">
+<div class="area dim">
+<div class="top"><h3>HIV testing</h3><span class="btn pri">Record a test</span></div>
+<div class="notice i"><b>No HIV test recorded.</b></div>
+</div>
+<div class="panel"><header><span>Record an HIV test</span><span>✕</span></header><div class="body">
+<div class="sec">Before the test</div>
+<div class="f"><label>Date of test</label><div class="box"><span>18 Dec 2026</span><span>📅</span></div></div>
+<div class="f"><label>Testing point</label><div class="box"><span>Outpatient department</span><span>▾</span></div></div>
+<div class="f"><label>Tested for HIV before?</label><div class="radio"><span class="sel">Yes</span><span>No</span></div></div>
+<div class="f"><span class="check">The client consents to be tested</span></div>
+<div class="sec">The test</div>
+<div class="f"><label>Screening test</label><div class="radio"><span class="sel">Reactive</span><span>Non-reactive</span><span>Invalid</span></div></div>
+<div class="f"><label>Confirmatory test</label><div class="radio"><span class="sel">Reactive</span><span>Non-reactive</span><span>Invalid</span></div></div>
+<div class="f"><label>Final result (worked out)</label><div class="final"><span class="tag r">Positive</span> <span class="hint">both tests reactive</span></div></div>
+<div class="sec">After the test</div>
+<div class="f"><label>Result given to the client?</label><div class="radio"><span class="sel">Yes</span><span>No</span></div></div>
+<div class="f"><label>Linked to HIV care?</label><div class="radio"><span class="sel">Yes</span><span>No</span><span>Not yet known</span></div></div>
+<div class="f"><label>Date linked</label><div class="box"><span>18 Dec 2026</span><span>📅</span></div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri">Save</span></div>
+</div></div>
+</div>
+
+<h2>6. Recording a test: discordant, and an invalid test</h2>
+<p class="what">Left: reactive then non-reactive is inconclusive, with the retest date (14 days). Right: an invalid test gives no result; the form asks for the test to be repeated and cannot be saved until it is.</p>
+<div class="shot" id="shot6" data-file="6-record-inconclusive-invalid.png">
+<div class="panel" style="border-left:0"><header><span>Record an HIV test</span><span>✕</span></header><div class="body">
+<div class="sec">The test</div>
+<div class="f"><label>Screening test</label><div class="radio"><span class="sel">Reactive</span><span>Non-reactive</span><span>Invalid</span></div></div>
+<div class="f"><label>Confirmatory test</label><div class="radio"><span>Reactive</span><span class="sel">Non-reactive</span><span>Invalid</span></div></div>
+<div class="f"><label>Final result (worked out)</label><div class="final"><span class="tag a">Inconclusive</span> <span class="hint">reactive, then non-reactive</span></div><div class="hint">Retest in 14 days: from <b>1 Jan 2027</b>.</div></div>
+<div class="sec">After the test</div>
+<div class="f"><label>Result given to the client?</label><div class="radio"><span class="sel">Yes</span><span>No</span></div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri">Save</span></div>
+</div></div>
+<div class="panel"><header><span>Record an HIV test</span><span>✕</span></header><div class="body">
+<div class="sec">The test</div>
+<div class="f"><label>Screening test</label><div class="radio"><span>Reactive</span><span>Non-reactive</span><span class="sel">Invalid</span></div></div>
+<div class="f"><label>Final result (worked out)</label><div class="final"><span class="none">No result</span></div><div class="errt">The screening test is invalid. Repeat it with a new test and record that result here.</div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri off">Save</span></div>
+<p class="hint">Save is off until the test has a valid result.</p>
+</div></div>
+</div>
+
+<h2>7. Recording linkage later</h2>
+<p class="what">From state 3, "Record linkage" opens the side panel for the latest positive test. Yes needs a date, not before the test and not in the future; No takes a reason from the site's list.</p>
+<div class="shot" id="shot7" data-file="7-record-linkage.png">
+<div class="area dim">
+<div class="top"><h3>HIV testing</h3><span class="btn pri">Record linkage</span></div>
+<div class="notice"><span class="tag r">HIV positive</span> &nbsp;on 11 Dec 2026. <b>Not yet linked to HIV care.</b></div>
+</div>
+<div class="panel"><header><span>Record linkage to HIV care</span><span>✕</span></header><div class="body">
+<div class="f"><label>Positive test</label><div class="box"><span>11 Dec 2026, Outpatient department</span></div></div>
+<div class="f"><label>Linked to HIV care?</label><div class="radio"><span class="sel">Yes</span><span>No</span></div></div>
+<div class="f"><label>Date linked</label><div class="box err"><span>9 Dec 2026</span><span>📅</span></div><div class="errt">The date cannot be before the test (11 Dec 2026).</div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri off">Save</span></div>
+</div></div>
+</div>
+
+<h2>8. Conflicting results</h2>
+<p class="what">An earlier positive stays the status. A later negative or inconclusive test is listed and named in an amber notice; the page does not decide between them.</p>
+<div class="shot" id="shot8" data-file="8-conflicting.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Results</div><div>Orders</div><div class="on">HIV testing</div><div>HIV care</div><div>Visits</div></div>
+<div class="area">
+<div class="banner">Baraka Testclient (made up) · M · 29 y · OpenMRS ID 100HTS</div>
+<div class="top"><h3>HIV testing</h3><span><span class="btn ghost">Record a test</span> <span class="btn pri">Record linkage</span></span></div>
+<div class="notice"><span class="tag r">HIV positive</span> &nbsp;on 2 Sep 2026. <b>Not yet linked to HIV care.</b></div>
+<div class="notice a"><b>Conflicting results.</b> Positive on 2 Sep 2026, then negative on 10 Dec 2026. The positive result stands on this page; a clinician should review.</div>
+<h4>Tests</h4>
+<table><tr><th>Date</th><th>Testing point</th><th>Screening</th><th>Confirmatory</th><th>Final result</th><th>Result given</th><th>Linked to care</th></tr>
+<tr><td>10 Dec 2026, 11:30</td><td>Voluntary counseling and testing center</td><td>Non-reactive</td><td class="none">Not done</td><td>Negative</td><td>Yes</td><td class="none">—</td></tr>
+<tr><td>2 Sep 2026, 08:50</td><td>Inpatient care or hospitalization</td><td>Reactive</td><td>Reactive</td><td class="red"><b>Positive</b></td><td>No</td><td class="none">Not yet known</td></tr>
+</table>
+</div></div>
+
+<h2>9. A setting is missing</h2>
+<p class="what">The Labour Care Guide's missing-settings page, reused. Each missing setting by name; nothing read, nothing offered.</p>
+<div class="shot" id="shot9" data-file="9-settings-missing.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Results</div><div>Orders</div><div class="on">HIV testing</div><div>HIV care</div><div>Visits</div></div>
+<div class="area">
+<div class="banner">Baraka Testclient (made up) · M · 29 y · OpenMRS ID 100HTS</div>
+<div class="top"><h3>HIV testing</h3></div>
+<div class="notice a"><b>This site has not finished setting up HIV testing.</b> These settings have no value:
+<ul class="miss"><li>concepts.finalResult</li><li>testingPoints</li></ul>
+Ask the site's administrator. Nothing is shown or offered until they are set.</div>
+</div></div>
+
+</main>
+</body>
+</html>

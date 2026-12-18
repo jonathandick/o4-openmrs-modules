@@ -58,7 +58,13 @@ function need(map, name, kind) {
 
 const datatypes = await idsByName('conceptdatatype');
 const classes = await idsByName('conceptclass');
-const idOfSetting = new Map(dictionary.concepts.map((c) => [c.setting, c.uuid]));
+const sources = await idsByName('conceptsource');
+const mapTypes = await idsByName('conceptmaptype');
+// Concepts are named by `key` in the dictionary file: a CIEL concept ("CIEL 1440") or a setting.
+const idOfKey = new Map([
+  ...(dictionary.existing ?? []).map((c) => [c.key, c.uuid]),
+  ...dictionary.concepts.map((c) => [c.key, c.uuid]),
+]);
 let added = 0;
 let alreadyThere = 0;
 
@@ -76,11 +82,31 @@ for (const type of [dictionary.encounterType, ...(dictionary.otherEncounterTypes
   }
 }
 
-// Answers are listed before the questions that use them.
+/** The reference term of a standard code, made first if the backend has none (the concept comes after). */
+async function referenceTerm(sourceName, code) {
+  const source = need(sources, sourceName, 'concept source');
+  const found = await get(
+    `/conceptreferenceterm?source=${source}&codeOrName=${encodeURIComponent(code)}&v=custom:(uuid,code)&limit=20`,
+  );
+  const same = (found?.results ?? []).find((term) => term.code === code);
+  if (same !== undefined) return same.uuid;
+  return (await post('/conceptreferenceterm', { code, conceptSource: source })).uuid;
+}
+
+// Answers are listed before the questions that use them. The backend answers HTTP 500 to making a
+// concept twice, so each is looked for first; and it will not add an answer to a question that
+// exists (HTTP 400), so a question gets its whole list of answers when it is made.
 for (const concept of dictionary.concepts) {
   if ((await get(`/concept/${concept.uuid}`)) !== undefined) {
     alreadyThere += 1;
     continue;
+  }
+  const mappings = [];
+  for (const map of concept.mappings ?? []) {
+    mappings.push({
+      conceptReferenceTerm: await referenceTerm(map.source, map.code),
+      conceptMapType: need(mapTypes, map.type, 'concept map type'),
+    });
   }
   await post('/concept', {
     uuid: concept.uuid,
@@ -88,9 +114,13 @@ for (const concept of dictionary.concepts) {
     datatype: need(datatypes, concept.datatype, 'datatype'),
     conceptClass: need(classes, concept.class, 'concept class'),
     ...(concept.units === undefined ? {} : { units: concept.units }),
+    ...(concept.lowAbsolute === undefined ? {} : { lowAbsolute: concept.lowAbsolute }),
+    ...(concept.hiAbsolute === undefined ? {} : { hiAbsolute: concept.hiAbsolute }),
+    ...(concept.allowDecimal === undefined ? {} : { allowDecimal: concept.allowDecimal }),
     ...(concept.answers === undefined
       ? {}
-      : { answers: concept.answers.map((setting) => idOfSetting.get(setting)) }),
+      : { answers: concept.answers.map((key) => need(idOfKey, key, 'concept')) }),
+    ...(mappings.length === 0 ? {} : { mappings }),
   });
   added += 1;
   console.log(`added concept: ${concept.name}`);

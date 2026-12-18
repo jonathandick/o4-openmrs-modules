@@ -43,6 +43,7 @@ export function describeRecord(record: LabourRecord, now: number, earlier = fals
     value: o.value,
     time: o.time,
     voided: earlier || o.voided,
+    ...(o.unknown === true ? { unknown: true } : {}),
   }));
   const timeAlerts = cervixTimeAlerts(observations.filter((o) => o.key === 'cervix'));
   const grid = buildGrid(SHOWN_ROWS, record.start.activeLabourDiagnosedAt, observations, now, {

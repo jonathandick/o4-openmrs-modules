@@ -226,3 +226,18 @@ Regimen history, line, switches and reasons; regimen entry (both implementers ha
 - One page is about eight calls: enrolments, several observation reads, the ARV set, active orders, appointments.
 - "Due" and "not suppressed" are worked out in the browser; a clinic list of overdue patients would have to repeat this for every patient. This is logic the backend could own, as both implementers' backend modules do.
 - Appointments are searched with a `POST` and need a start date.
+
+## Clinical choices made for the demonstration
+
+None beyond the spec's. Three small reading choices, none clinical:
+
+- The red notice follows the latest result that reads (V1d leaves an unread coded result out), whatever its date; the due date it names is given only when one can be worked out.
+- The "Latest" tag in the history marks the latest result by V5, an unread coded one included.
+- When the backend's reason list is empty the discontinue form has no reason field; a reason is optional when the list is not.
+
+## Checks set aside
+
+Built against the checks at `d1763cc`, unedited. Run against the built module on the Docker backend: the pure tests 37 of 37, the browser scenarios 19 of 20.
+
+- **Scenario 17 (Current ARVs): the check's own set-up fails on this backend, before it opens the page.** It places two active dolutegravir orders in one encounter (`4-history-arvs-appointments.scenario.ts`, the order dated 2026-12-18); the backend answers HTTP 500 "Order.cannot.have.more.than.one". The spec's trial found duplicate active orders accepted; on this run the same encounter is refused. The check cannot say whether the page lists dolutegravir once. The one-line-per-drug rule is covered by the pure tests (`regimen.test.mts`, and the module's own `hiv-care.test.ts`); the page was not run against duplicate active orders. Not a module fault as far as known; not reported as green.
+- The checks fixed shapes the spec leaves open (results as `{ obsDatetime, value }`, orders as `{ uuid, concept, dateActivated }`, `currentArvs` giving `{ concept, since }`); the module's pure functions were changed to take them. No check was edited.

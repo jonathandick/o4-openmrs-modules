@@ -1,0 +1,10 @@
+# Backend friction: HIV care panel
+
+Awkward spots met in the standard backend (OpenMRS reference application 3.8.0, Docker test backend). Nothing in the backend was changed.
+
+- **The backend accepts what a clinician would not want.** A second active enrolment in one programme, an enrolment before the patient's birth, an outcome unrelated to the programme. The module guards each in the browser (`src/clinical/enrolment.ts`). Duplicate active orders for one drug: the spec found the backend accepts them; the Docker backend refused a second active order for one drug in the same encounter ("Order.cannot.have.more.than.one"), so the module's one-line-per-drug rule could not be tried in the browser against such data (see the spec, "Checks set aside").
+- **One page is about eight calls.** Enrolments, the observation reads (diagnosis date, ART start, WHO stage, CD4, numeric and coded viral load, return visit dates), the concept's units, the ARV set, active drug orders, appointments, and the numeric concept's units. A backend module could return it in one.
+- **"Due" and "not suppressed" are worked out in the browser.** A clinic list of patients overdue for a viral load would have to repeat this for every patient. Both implementers this module is modelled on keep it in a backend module.
+- **Appointments are searched with a `POST`** (`/appointments/search`) and need a start date; without one the backend answers HTTP 500.
+- **Dates and time zones.** The backend keeps a date concept's value as written, but an observation's, order's or enrolment's moment as a moment. The module shows those on the browser's calendar and sends an enrolment or discontinuation date as the start of that day with the browser's offset. A clinic far from the server's zone depends on this; the checks run the browser in Africa/Nairobi and it held.
+- **A concept made twice answers HTTP 500**, so the test set-up looks first. Making a concept with an inline CIEL mapping was refused when the reference term did not exist; the set-up makes the term, then maps.

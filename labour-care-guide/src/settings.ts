@@ -52,6 +52,35 @@ export const CONCEPT_SETTINGS = [
   // Each observation marked entered in error is listed under this, by its id, so that it can be
   // found again: the backend does not list voided observations.
   'voidedObservation',
+  // Amendment 3: the concept of each answer of a coded row (`clinical/answers.ts` says which row
+  // uses which), and the question a transfer is saved under. A site that has not set one is told,
+  // and is not offered the record.
+  'answerYes',
+  'answerNo',
+  'answerDeclined',
+  'postureSupine',
+  'postureMobile',
+  'decelerationNone',
+  'decelerationEarly',
+  'decelerationLate',
+  'decelerationVariable',
+  'amnioticFluidIntact',
+  'amnioticFluidClear',
+  'amnioticFluidMeconium1',
+  'amnioticFluidMeconium2',
+  'amnioticFluidMeconium3',
+  'amnioticFluidBloodStained',
+  'fetalPositionAnterior',
+  'fetalPositionPosterior',
+  'fetalPositionTransverse',
+  'gradeNone',
+  'gradeOnePlus',
+  'gradeTwoPlus',
+  'gradeThreePlus',
+  'gradeFourPlus',
+  'urineNegative',
+  'urineTrace',
+  'disposition',
 ] as const;
 
 export type ConceptSetting = (typeof CONCEPT_SETTINGS)[number];
