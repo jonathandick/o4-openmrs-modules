@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procedures and imaging mockups</title>
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--ink:#161616;--soft:#525252;--line:#c6c6c6;--head:#e8e8e8;--red:#da1e28;--tint:#fff1f1;--blue:#0f62fe;--note:#edf5ff;--green:#198038;--gtint:#defbe6;--amber:#8e6a00;--atint:#fcf4d6;--grey:#6f6f6f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}}
+:root[data-theme="dark"]{--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 4px}
+p.lead,p.what{color:var(--soft);margin:4px 0 14px;max-width:72ch}
+.shot{background:var(--card);border:1px solid var(--line);display:flex;min-height:200px;overflow-x:auto}
+.nav{width:170px;flex:none;border-right:1px solid var(--line);padding:10px 0;font-size:14px;background:var(--bg)}
+.nav div{padding:6px 14px;color:var(--soft)}.nav .on{background:var(--card);color:var(--ink);font-weight:600;border-left:3px solid var(--blue)}
+.area{flex:1;padding:16px 18px;min-width:560px}
+.banner{font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.top h3{margin:0;font-size:20px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:12px;font-weight:600}
+.tag.g{background:var(--gtint);color:var(--green)}.tag.r{background:var(--tint);color:var(--red)}.tag.a{background:var(--atint);color:var(--amber)}.tag.n{background:var(--head);color:var(--soft)}
+.btn{display:inline-block;padding:8px 14px;background:var(--head);font-size:14px}.btn.pri{background:var(--blue);color:#fff}.btn.ghost{background:none;border:1px solid var(--line)}
+.notice{border-left:4px solid var(--red);background:var(--tint);padding:8px 12px;margin:0 0 12px;font-size:14px}
+.notice.a{border-color:var(--amber);background:var(--atint)}.notice.i{border-color:var(--blue);background:var(--note)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.cell{padding:9px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.cell:nth-child(2n){border-right:0}
+.cell label{display:block;font-size:12px;color:var(--soft)}
+.cell .v{font-weight:600}.cell .d{font-size:13px;color:var(--soft)}
+.none{color:var(--grey);font-style:italic;font-weight:400}
+.red{color:var(--red)}.amber{color:var(--amber)}
+h4{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:var(--head);font-weight:600}
+.panel{width:360px;flex:none;border-left:1px solid var(--line);background:var(--card)}
+.panel header{background:var(--head);padding:10px 14px;font-weight:600;display:flex;justify-content:space-between}
+.panel .body{padding:14px}
+.f{margin:0 0 14px}.f label{display:block;font-size:13px;color:var(--soft);margin-bottom:3px}
+.box{border:1px solid var(--line);border-bottom:2px solid var(--soft);padding:7px 10px;background:var(--bg);display:flex;justify-content:space-between}
+.box.err{border-color:var(--red)}
+.hint{color:var(--soft);font-size:13px;margin-top:3px}.errt{color:var(--red);font-size:13px;margin-top:3px}
+.btns{display:flex;margin-top:16px}.btns .btn{flex:1;padding:11px 14px}.off{opacity:.45}
+.dim{opacity:.5}
+ul.miss{margin:6px 0 0;padding-left:20px;font-family:ui-monospace,monospace;font-size:13px}
+.radio{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}.radio span::before{content:"○ ";color:var(--soft)}.radio span.sel::before{content:"◉ ";color:var(--blue)}.radio span.sel{font-weight:600}
+.check::before{content:"☑ ";color:var(--blue)}.check.no::before{content:"☐ ";color:var(--soft)}
+.sec{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);border-bottom:1px solid var(--line);margin:16px 0 10px;padding-bottom:3px}
+.final{border:1px solid var(--line);padding:9px 12px;background:var(--bg)}
+.panel{width:380px}
+a{color:var(--blue)}
+
+.topbar{background:#161616;color:#f4f4f4;font-size:14px;padding:9px 16px;display:flex;justify-content:space-between}
+.page{flex:1;padding:16px 18px;min-width:0}
+.mockbar{border:1px dashed var(--amber);background:var(--atint);color:var(--ink);padding:8px 12px;font-size:14px;margin:0 0 12px}
+.mockbar b{color:var(--amber)}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:0 0 10px;font-size:14px}
+.tabs span{padding:8px 14px;color:var(--soft)}.tabs .on{color:var(--ink);font-weight:600;border-bottom:3px solid var(--blue)}
+.tabs .n{display:inline-block;background:var(--head);border-radius:10px;padding:0 7px;margin-left:6px;font-size:12px;color:var(--soft)}
+.tools{display:flex;gap:10px;align-items:center;margin:0 0 10px;font-size:14px}
+.tools .box{flex:1;max-width:320px}
+.seg{display:flex;border:1px solid var(--line)}.seg span{padding:6px 12px}.seg .on{background:var(--blue);color:#fff}
+td .sub{display:block;font-size:12px;color:var(--soft)}
+td .act{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid var(--line);margin:1px 2px 1px 0;white-space:nowrap}
+td .act.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.k{display:block;font-size:12px;color:var(--soft)}
+textarea,.ta{display:block;width:100%;min-height:64px;border:1px solid var(--line);border-bottom:2px solid var(--soft);background:var(--bg);padding:7px 10px;font-size:14px}
+.ro{font-size:14px;margin:0 0 10px}.ro label{display:block;font-size:12px;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>Procedures and imaging: mockups</h1>
+<p class="lead">Demonstration. Drawn before anything is built. Every person, order, date and value is made up, and in this version every order on the page is mocked inside the module: the test backend has no order type for procedures or imaging and no imaging system. "Now" in every picture is Friday 18 Dec 2026, 10:30.</p>
+
+<h2>1. Ordered: waiting to be started</h2>
+<p class="what">The page opens on "Ordered". Stat orders first, then the rest oldest first; a scheduled order is listed with its date and is not counted as waiting before it. A stat order not started after 1 hour is flagged red, a routine one after 24 hours amber (the site's settings). The amber band says plainly that the data is mocked.</p>
+<div class="shot" id="shot1" data-file="1-ordered.png" style="flex-direction:column">
+<div class="topbar"><span>OpenMRS · Outpatient Clinic</span><span>Clinician Mock A ▾</span></div>
+<div class="page">
+<div class="top"><h3>Procedures and imaging</h3></div>
+<div class="mockbar"><b>Mocked data.</b> This site's backend has no order types for procedures or imaging and no imaging system. Every order on this page is made up and kept only in this browser until the page is reloaded. Nothing is saved to any patient's record.</div>
+<div class="tabs"><span class="on">Ordered<span class="n">4</span></span><span>In progress<span class="n">2</span></span><span>Done<span class="n">2</span></span><span>Not done<span class="n">1</span></span></div>
+<div class="tools"><div class="box"><span class="none">Search by patient name or ID</span><span>⌕</span></div><div class="seg"><span class="on">All</span><span>Procedures</span><span>Imaging</span></div></div>
+<table><tr><th>Ordered</th><th>Patient</th><th>Order</th><th>Urgency</th><th>Reason</th><th>Waiting</th><th></th></tr>
+<tr><td>18 Dec, 09:10<span class="sub">Clinician Mock A</span></td><td>Amani Mockpatient<span class="sub">MOCK-1001 · F · 34 y</span></td><td>X-ray, chest<span class="k">Imaging</span></td><td><span class="tag r">Stat</span></td><td>Cough and fever for 5 days; suspected pneumonia</td><td class="red"><b>1 h 20 min</b><span class="sub">over 1 h</span></td><td><span class="act pri">Start</span><span class="act">Not done</span></td></tr>
+<tr><td>17 Dec, 08:00<span class="sub">Clinician Mock D</span></td><td>Juma Mockpatient<span class="sub">MOCK-1002 · M · 52 y</span></td><td>Ultrasound, abdomen<span class="k">Imaging</span></td><td><span class="tag n">Routine</span></td><td>Right upper quadrant pain</td><td class="amber"><b>26 h 30 min</b><span class="sub">over 24 h</span></td><td><span class="act pri">Start</span><span class="act">Not done</span></td></tr>
+<tr><td>18 Dec, 10:05<span class="sub">Clinician Mock A</span></td><td>Neema Mockpatient<span class="sub">MOCK-1003 · F · 19 y</span></td><td>Suture wound with dressing<span class="k">Procedure</span></td><td><span class="tag n">Routine</span></td><td>Laceration left forearm, 3 cm</td><td>25 min</td><td><span class="act pri">Start</span><span class="act">Not done</span></td></tr>
+<tr><td>16 Dec, 11:00<span class="sub">Clinician Mock D</span></td><td>Zawadi Mockpatient<span class="sub">MOCK-1004 · F · 27 y</span></td><td>Obstetric ultrasound<span class="k">Imaging</span></td><td><span class="tag n">Scheduled</span><span class="sub">for 22 Dec 2026</span></td><td>Dating scan, 20 weeks by last period</td><td class="none">not yet due</td><td><span class="act pri">Start</span><span class="act">Not done</span></td></tr>
+</table>
+</div></div>
+
+<h2>2. In progress</h2>
+<p class="what">"Start" moves an order here at once, with the time and the person who started it. From here the result is recorded or the order marked not done. An imaging order shows the study the imaging system holds for it; in this version that study is mocked.</p>
+<div class="shot" id="shot2" data-file="2-in-progress.png" style="flex-direction:column">
+<div class="topbar"><span>OpenMRS · Outpatient Clinic</span><span>Clinician Mock A ▾</span></div>
+<div class="page">
+<div class="top"><h3>Procedures and imaging</h3></div>
+<div class="mockbar"><b>Mocked data.</b> This site's backend has no order types for procedures or imaging and no imaging system. Every order on this page is made up and kept only in this browser until the page is reloaded. Nothing is saved to any patient's record.</div>
+<div class="tabs"><span>Ordered<span class="n">4</span></span><span class="on">In progress<span class="n">2</span></span><span>Done<span class="n">2</span></span><span>Not done<span class="n">1</span></span></div>
+<div class="tools"><div class="box"><span class="none">Search by patient name or ID</span><span>⌕</span></div><div class="seg"><span class="on">All</span><span>Procedures</span><span>Imaging</span></div></div>
+<table><tr><th>Started</th><th>Patient</th><th>Order</th><th>Urgency</th><th>Images</th><th></th></tr>
+<tr><td>18 Dec, 10:20<span class="sub">Nurse Mock B</span></td><td>Baraka Mockpatient<span class="sub">MOCK-1005 · M · 61 y</span></td><td>12-lead electrocardiogram<span class="k">Procedure</span></td><td><span class="tag r">Stat</span></td><td class="none">—</td><td><span class="act pri">Record result</span><span class="act">Not done</span></td></tr>
+<tr><td>18 Dec, 09:00<span class="sub">Radiographer Mock C</span></td><td>Faraji Mockpatient<span class="sub">MOCK-1006 · M · 45 y</span></td><td>Computed tomography scan, head<span class="k">Imaging</span></td><td><span class="tag n">Routine</span></td><td>MOCK-ACC-0006, 1 series <span class="tag a">mocked</span></td><td><span class="act pri">Record result</span><span class="act">Not done</span></td></tr>
+</table>
+</div></div>
+
+<h2>3. Done, with a result open</h2>
+<p class="what">Newest first, with who did it and the first line of the result. "View" opens the result in the side panel, read only. A result once saved is not changed in this version.</p>
+<div class="shot" id="shot3" data-file="3-done-view.png">
+<div class="page dim">
+<div class="top"><h3>Procedures and imaging</h3></div>
+<div class="mockbar"><b>Mocked data.</b> Every order on this page is made up.</div>
+<div class="tabs"><span>Ordered<span class="n">4</span></span><span>In progress<span class="n">2</span></span><span class="on">Done<span class="n">2</span></span><span>Not done<span class="n">1</span></span></div>
+<table><tr><th>Done</th><th>Patient</th><th>Order</th><th>Result</th><th></th></tr>
+<tr><td>17 Dec, 15:40<span class="sub">Clinician Mock A</span></td><td>Pendo Mockpatient<span class="sub">MOCK-1007</span></td><td>Incision and drainage of abscess of skin</td><td>Abscess right axilla drained…</td><td><span class="act">View</span></td></tr>
+<tr><td>16 Dec, 14:45<span class="sub">Radiographer Mock C</span></td><td>Hamisi Mockpatient<span class="sub">MOCK-1008</span></td><td>X-ray, chest</td><td>Patchy opacity right lower zone…</td><td><span class="act pri">View</span></td></tr>
+</table>
+</div>
+<div class="panel"><header><span>Result: X-ray, chest</span><span>✕</span></header><div class="body">
+<div class="ro"><label>Patient</label>Hamisi Mockpatient · MOCK-1008 · M · 8 y</div>
+<div class="ro"><label>Ordered</label>16 Dec 2026, 14:00, stat, by Clinician Mock D. Reason: fever and fast breathing</div>
+<div class="ro"><label>Started · done</label>16 Dec 2026, 14:20 · 14:45, by Radiographer Mock C</div>
+<div class="ro"><label>Images</label>MOCK-ACC-0008, 1 series, 2 images <span class="tag a">mocked</span><div class="hint">No imaging system is connected; the images cannot be opened.</div></div>
+<div class="ro"><label>Findings</label>Patchy opacity right lower zone. No pleural effusion. Heart size normal.</div>
+<div class="ro"><label>Impression</label>Right lower lobe pneumonia.</div>
+<div class="btns"><span class="btn">Close</span></div>
+</div></div>
+</div>
+
+<h2>4. Recording an imaging result</h2>
+<p class="what">"Record result" on an imaging order: the time done (starts as now; not before the start, not in the future), the findings (required) and an impression (optional). The study from the imaging system is shown, mocked here. Save moves the order to "Done".</p>
+<div class="shot" id="shot4" data-file="4-record-imaging.png">
+<div class="page dim">
+<div class="top"><h3>Procedures and imaging</h3></div>
+<div class="mockbar"><b>Mocked data.</b> Every order on this page is made up.</div>
+<div class="tabs"><span>Ordered<span class="n">4</span></span><span class="on">In progress<span class="n">2</span></span><span>Done<span class="n">2</span></span><span>Not done<span class="n">1</span></span></div>
+<table><tr><th>Started</th><th>Patient</th><th>Order</th></tr>
+<tr><td>18 Dec, 10:20</td><td>Baraka Mockpatient</td><td>12-lead electrocardiogram</td></tr>
+<tr><td>18 Dec, 09:00</td><td>Faraji Mockpatient</td><td>Computed tomography scan, head</td></tr></table>
+</div>
+<div class="panel"><header><span>Record result: CT head</span><span>✕</span></header><div class="body">
+<div class="ro"><label>Patient</label>Faraji Mockpatient · MOCK-1006 · M · 45 y</div>
+<div class="ro"><label>Order</label>Computed tomography scan, head · routine · started 18 Dec 2026, 09:00</div>
+<div class="ro"><label>Images</label>MOCK-ACC-0006, 1 series, 32 images <span class="tag a">mocked</span></div>
+<div class="f"><label>Done at</label><div class="box"><span>18 Dec 2026, 10:30</span><span>📅</span></div></div>
+<div class="f"><label>Findings</label><div class="ta">No intracranial haemorrhage. No mass lesion. Ventricles normal in size.</div></div>
+<div class="f"><label>Impression (optional)</label><div class="ta">Normal CT head.</div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri">Save</span></div>
+</div></div>
+</div>
+
+<h2>5. Recording a procedure result, a time refused</h2>
+<p class="what">A procedure asks what was done (required) and whether there were complications; "Yes" asks for them in words. A time before the procedure was started, or in the future, is refused with the reason, and Save is off.</p>
+<div class="shot" id="shot5" data-file="5-record-procedure.png">
+<div class="page dim">
+<div class="top"><h3>Procedures and imaging</h3></div>
+<div class="mockbar"><b>Mocked data.</b> Every order on this page is made up.</div>
+<div class="tabs"><span>Ordered<span class="n">4</span></span><span class="on">In progress<span class="n">2</span></span><span>Done<span class="n">2</span></span><span>Not done<span class="n">1</span></span></div>
+<table><tr><th>Started</th><th>Patient</th><th>Order</th></tr>
+<tr><td>18 Dec, 10:20</td><td>Baraka Mockpatient</td><td>12-lead electrocardiogram</td></tr>
+<tr><td>18 Dec, 09:00</td><td>Faraji Mockpatient</td><td>Computed tomography scan, head</td></tr></table>
+</div>
+<div class="panel"><header><span>Record result: 12-lead ECG</span><span>✕</span></header><div class="body">
+<div class="ro"><label>Patient</label>Baraka Mockpatient · MOCK-1005 · M · 61 y</div>
+<div class="ro"><label>Order</label>12-lead electrocardiogram · stat · started 18 Dec 2026, 10:20</div>
+<div class="f"><label>Done at</label><div class="box err"><span>18 Dec 2026, 10:10</span><span>📅</span></div><div class="errt">Cannot be before the procedure was started (10:20).</div></div>
+<div class="f"><label>What was done and found</label><div class="ta">12-lead ECG recorded. Sinus rhythm 88/min. ST elevation not seen.</div></div>
+<div class="f"><label>Complications?</label><div class="radio"><span>None</span><span class="sel">Yes</span></div></div>
+<div class="f"><label>Complications</label><div class="ta">Skin irritation at electrode sites.</div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri off">Save</span></div>
+</div></div>
+</div>
+
+<h2>6. Marking an order not done</h2>
+<p class="what">From "Ordered" or "In progress". A reason from the list is required; "Other" needs a few words, any other reason takes an optional note. The order moves to "Not done" with its reason, and stays there.</p>
+<div class="shot" id="shot6" data-file="6-not-done.png">
+<div class="page dim">
+<div class="top"><h3>Procedures and imaging</h3></div>
+<div class="mockbar"><b>Mocked data.</b> Every order on this page is made up.</div>
+<div class="tabs"><span class="on">Ordered<span class="n">4</span></span><span>In progress<span class="n">2</span></span><span>Done<span class="n">2</span></span><span>Not done<span class="n">1</span></span></div>
+<table><tr><th>Ordered</th><th>Patient</th><th>Order</th></tr>
+<tr><td>18 Dec, 09:10</td><td>Amani Mockpatient</td><td>X-ray, chest</td></tr>
+<tr><td>17 Dec, 08:00</td><td>Juma Mockpatient</td><td>Ultrasound, abdomen</td></tr></table>
+</div>
+<div class="panel"><header><span>Not done: Ultrasound, abdomen</span><span>✕</span></header><div class="body">
+<div class="ro"><label>Patient</label>Juma Mockpatient · MOCK-1002 · M · 52 y</div>
+<div class="f"><label>Reason</label><div class="radio" style="flex-direction:column;gap:4px"><span>Equipment failure</span><span>Equipment not available</span><span>Technician not available</span><span>Refusal of treatment by patient</span><span class="sel">Other</span></div></div>
+<div class="f"><label>Note (required for "Other")</label><div class="box err"><span class="none">&nbsp;</span></div><div class="errt">Say in a few words why it was not done.</div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri off">Save</span></div>
+</div></div>
+</div>
+
+<h2>7. Not done, and a search with no match</h2>
+<p class="what">Left: the "Not done" tab, with the reason and who recorded it. Right: "Imaging" chosen and a search that matches nothing; the tab says so and the counts follow the filter.</p>
+<div class="shot" id="shot7" data-file="7-not-done-and-empty.png" style="flex-direction:column">
+<div class="topbar"><span>OpenMRS · Outpatient Clinic</span><span>Clinician Mock A ▾</span></div>
+<div class="page">
+<div class="mockbar"><b>Mocked data.</b> Every order on this page is made up.</div>
+<div class="tabs"><span>Ordered<span class="n">4</span></span><span>In progress<span class="n">2</span></span><span>Done<span class="n">2</span></span><span class="on">Not done<span class="n">1</span></span></div>
+<table><tr><th>Not done</th><th>Patient</th><th>Order</th><th>Urgency</th><th>Reason</th></tr>
+<tr><td>17 Dec, 21:30<span class="sub">Clinician Mock A</span></td><td>Rehema Mockpatient<span class="sub">MOCK-1009 · F · 23 y</span></td><td>Diagnostic lumbar puncture<span class="k">Procedure</span></td><td><span class="tag r">Stat</span></td><td>Equipment not available<span class="sub">No spinal needle in stock; referred to the district hospital.</span></td></tr>
+</table>
+<h4 style="margin-top:22px">With "Imaging" and the search "Wanjiru"</h4>
+<div class="tabs"><span class="on">Ordered<span class="n">0</span></span><span>In progress<span class="n">0</span></span><span>Done<span class="n">0</span></span><span>Not done<span class="n">0</span></span></div>
+<div class="tools"><div class="box"><span>Wanjiru</span><span>✕</span></div><div class="seg"><span>All</span><span>Procedures</span><span class="on">Imaging</span></div></div>
+<p class="none">No imaging order waiting to be started matches "Wanjiru".</p>
+</div></div>
+
+</main>
+</body>
+</html>
