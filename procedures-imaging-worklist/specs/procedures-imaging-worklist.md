@@ -342,3 +342,18 @@ Everything the mock stands in for. Each call below was tried on the test backend
 - The reference application's backend has no order type for procedures or imaging, and concept classes on an order type cannot be set through REST, so a site cannot make a working one without its metadata tools or a backend module.
 - `fulfillerStatus=` (empty) does not ask for orders with no status, and `isStopped=false` does not leave out discontinued orders; a worklist filters on the client.
 - The backend keeps no order among fulfiller statuses and no time or person for each change; a worklist must keep both elsewhere.
+
+## Built: what the builder states
+
+Built on 18 Dec 2026. The names of "The interface a checks session needs" are kept. Where the spec left a shape open, the build chose:
+
+- `TRANSITIONS` has eleven lines: T1 to T4, T6, and T5 once for each of the six moves from Done or Not done (T5 is one rule; each line names it). `nextStatus` returns `null` for a refusal and for a move no line names (starting an order already in progress).
+- `sortForTab(tab, orders, now)` takes `tab` as a status (`'ordered' | 'inProgress' | 'done' | 'notDone'`) and sorts what it is given; it does not filter by status.
+- `waiting.ts` also exports `splitMinutes` and `thresholdParts` (the words of W1 and W2).
+- `recordResult`'s `result` is `{ findings, impression? }` for imaging and `{ procedureNote, complications }` for a procedure, `complications` being `null` for none and the text after Yes. `markNotDone`'s `reason` is the reason's text (the label); the screen sends the label of the chosen setting entry. A refusal is an `Error` named `TransitionRefused`.
+- `resetMock(load?)` dates the starting list from `load` (default: now), as a reload does.
+- The reason and "Complications?" are radio buttons (as drawn), each carrying `data-piw-field` and its value.
+- Required-field messages show as soon as the panel opens (Save is off until they are met).
+- The module keeps no clinical choice beyond those of C1 to C9; the default reason ids are CIEL's padded with "A"s as named under "The concepts it names".
+
+Run: `npm test` in the module (24 pure tests of `src/clinical/` and `src/data/`); the page was exercised by hand against the built full site (scenarios 1, 2, 3, 4, 9 to 11, 14, 17, 18 seen).
