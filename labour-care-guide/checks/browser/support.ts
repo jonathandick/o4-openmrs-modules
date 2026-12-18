@@ -68,12 +68,17 @@ const letters = (n: number): string =>
 export interface Woman {
   uuid: string;
   visitUuid?: string;
+  /** Given and family name, as the backend has them (amendment 2's checks search by it). */
+  name?: string;
 }
 
-/** A made-up patient, female unless told otherwise, with an active visit unless told otherwise. */
+/**
+ * A made-up patient, female unless told otherwise, with an active visit unless told otherwise.
+ * The backend's recorded sexes: F female, M male, O other, U unknown.
+ */
 export async function madeUpPatient(
   api: APIRequestContext,
-  o: { gender?: 'F' | 'M'; visit?: boolean } = {},
+  o: { gender?: 'F' | 'M' | 'O' | 'U'; visit?: boolean } = {},
 ): Promise<Woman> {
   const idType = (await get<Results<Uuid & { display: string }>>(api, 'patientidentifiertype?v=default')).results.find(
     (t) => t.display === 'OpenMRS ID',
@@ -86,15 +91,17 @@ export async function madeUpPatient(
   const { identifier } = await post<{ identifier: string }>(api, `idgen/identifiersource/${source.uuid}/identifier`, {});
   const location = (await get<Results<Uuid>>(api, `location?q=${encodeURIComponent(loginLocation)}&v=default`)).results[0];
   if (!location) throw new Error(`no location "${loginLocation}"`);
+  const familyName = `Lcgcheck${letters(6)}`;
+  const name = `Abena ${familyName}`;
   const patient = await post<Uuid>(api, 'patient', {
     person: {
       gender: o.gender ?? 'F',
       birthdate: '1997-05-11',
-      names: [{ givenName: 'Abena', familyName: `Lcgcheck${letters(6)}` }],
+      names: [{ givenName: 'Abena', familyName }],
     },
     identifiers: [{ identifier, identifierType: idType.uuid, location: location.uuid, preferred: true }],
   });
-  if (o.visit === false) return { uuid: patient.uuid };
+  if (o.visit === false) return { uuid: patient.uuid, name };
   const visitType = (await get<Results<Uuid & { display: string }>>(api, 'visittype?v=default')).results.find(
     (t) => t.display === 'Facility Visit',
   );
@@ -105,7 +112,7 @@ export async function madeUpPatient(
     location: location.uuid,
     startDatetime: new Date(at('00:01')).toISOString(),
   });
-  return { uuid: patient.uuid, visitUuid: visit.uuid };
+  return { uuid: patient.uuid, visitUuid: visit.uuid, name };
 }
 
 export interface SavedObs {
@@ -427,7 +434,20 @@ export const test = base.extend<{ plant: void }>({
           return route.continue();
         });
       }
-      if (process.env['LCG_PLANT'] === '14') {
+      if (plant === '39' || plant === '41') {
+        // Amendment 2's faults 39 and 41, planted in the site's settings file, which gives the same
+        // menu as the fault: 39, the entry shown for every patient (an empty list); 41, shown only
+        // for a patient recorded as female (hidden for male, other and unknown).
+        await page.route(/labour-care\.config\.json$/, async (route) => {
+          const response = await route.fetch();
+          const all = (await response.json()) as Record<string, Record<string, unknown>>;
+          all[moduleName] = { ...(all[moduleName] ?? {}), hideChartEntryFor: plant === '39' ? [] : ['male', 'other', 'unknown'] };
+          await route.fulfill({ response, json: all });
+        });
+      }
+      if (process.env['LCG_PLANT'] === '14' || plant === '56') {
+        // Amendment 2's fault 56 (the time keeps following the clock after a value is typed, so
+        // the time saved is the time of saving) is planted the same way as fault 14.
         // Fault 14: the time of observation is ignored and the time of saving is used.
         await page.route(/\/ws\/rest\/v1\/encounter$/, async (route) => {
           const req = route.request();
@@ -444,3 +464,217 @@ export const test = base.extend<{ plant: void }>({
   ],
 });
 export { expect };
+
+// ---- Amendment 2: the chart's menu entry by recorded sex, and the entry form in O3's side panel ----
+//
+// Names from amendment 2, "What this changes", "The slice's interface": the menu entry is the link
+// reading "Labour care" (hidden means no such link); `[data-labour-care-panel]` is the form's content
+// inside the chart's side panel, not inside `[data-labour-care]`; the panel's ✕ and the warning are
+// O3's ("Discard unsaved changes?", "Keep editing", "Discard changes" on framework 11.0.0). Where O3
+// is reached (its left menu, its search, its logo link, its side panel's header), it is by the
+// names O3 gives them on screen, as the foundation's own walk of the site does.
+
+/** The chart's left-menu entry, "Labour care". */
+export const chartEntry = (page: Page): Locator => page.getByRole('link', { name: 'Labour care', exact: true });
+
+/** O3's left menu of the patient chart. */
+export const leftMenu = (page: Page): Locator => page.getByRole('navigation', { name: 'Left navigation' });
+
+/** Opens the patient's chart afresh (its default page) with the clock set, and waits for its menu to settle. */
+export async function openChart(page: Page, w: Woman, now = '08:00'): Promise<void> {
+  await page.clock.setFixedTime(new Date(at(now)));
+  await page.goto(`${siteUrl}patient/${w.uuid}/chart`);
+  await menuSettled(page, w);
+}
+
+/**
+ * The chart's menu has settled: O3's own "Vitals & Biometrics" entry is drawn, the patient's name
+ * is on screen (her details have loaded), and three seconds more have passed.
+ */
+export async function menuSettled(page: Page, w: Woman): Promise<void> {
+  await expect(leftMenu(page).getByRole('link', { name: 'Vitals & Biometrics', exact: true })).toBeVisible({ timeout: 60_000 });
+  const family = (w.name ?? '').split(' ').pop() ?? '';
+  await expect(page.getByText(family, { exact: false }).first(), 'her details have loaded').toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(3_000);
+}
+
+/**
+ * Watches, from before the page's first drawing, for links reading each of `names`: a link that is
+ * drawn even for a moment and then taken away is counted. Call before the page is loaded; read
+ * with `linksSeen`.
+ */
+export async function watchLinks(page: Page, names: string[]): Promise<void> {
+  await page.addInitScript((wanted: string[]) => {
+    const w = window as unknown as { lcgLinksSeen?: string[] };
+    w.lcgLinksSeen = [];
+    const note = (root: Node): void => {
+      if (!(root instanceof Element)) return;
+      const links = root.matches('a') ? [root] : [];
+      for (const a of [...links, ...Array.from(root.querySelectorAll('a'))]) {
+        const text = (a.textContent ?? '').trim();
+        if (wanted.includes(text) && !w.lcgLinksSeen!.includes(text)) w.lcgLinksSeen!.push(text);
+      }
+    };
+    new MutationObserver((records) => {
+      for (const r of records) {
+        r.addedNodes.forEach(note);
+        if (r.type === 'characterData' && r.target.parentElement) note(r.target.parentElement.closest('a') ?? r.target.parentElement);
+      }
+      if (document.body) note(document.body);
+    }).observe(document, { childList: true, subtree: true, characterData: true });
+  }, names);
+}
+export const linksSeen = (page: Page): Promise<string[]> =>
+  page.evaluate(() => (window as unknown as { lcgLinksSeen?: string[] }).lcgLinksSeen ?? []);
+
+/** Changes the patient's recorded sex in the backend. */
+export async function recordSex(api: APIRequestContext, w: Woman, gender: 'F' | 'M' | 'O' | 'U'): Promise<void> {
+  await post(api, `person/${w.uuid}`, { gender });
+}
+
+/**
+ * Gives the site other values for some of the module's settings, the way scenario 23 does: the
+ * site's settings file (`labour-care.config.json`) is served with them, so the same build serves.
+ * Call before the page is loaded.
+ */
+export async function withSettings(page: Page, changes: Record<string, unknown>): Promise<void> {
+  await page.route(/labour-care\.config\.json$/, async (route) => {
+    const response = await route.fetch();
+    const all = (await response.json()) as Record<string, Record<string, unknown>>;
+    // Amendment 2's fault 44 (the setting is ignored), planted: the site's file is served unchanged.
+    if (process.env['LCG_PLANT'] !== '44') all[moduleName] = { ...(all[moduleName] ?? {}), ...changes };
+    await route.fulfill({ response, json: all });
+  });
+}
+
+// O3 draws "Discard changes" as a danger button, whose name a screen reader hears as "danger Discard changes".
+const discardName = /(^|\s)Discard changes$/;
+/** O3's warning before a half-typed form is thrown away. */
+export const discardWarning = (page: Page): Locator =>
+  page
+    .locator('[role="dialog"], [role="alertdialog"]')
+    .filter({ has: page.getByRole('button', { name: discardName }) })
+    .filter({ visible: true });
+export const keepEditing = (page: Page): Locator =>
+  discardWarning(page).getByRole('button', { name: 'Keep editing', exact: true });
+export const discardChanges = (page: Page): Locator =>
+  discardWarning(page).getByRole('button', { name: discardName });
+
+/** The side panel's own ✕ (O3's), in the header of the side panel that holds the entry form. */
+export const panelClose = (page: Page): Locator =>
+  page
+    .locator('div')
+    .filter({ has: panel(page) })
+    .filter({ has: page.getByRole('banner', { name: 'Workspace header' }) })
+    .last()
+    .getByRole('banner', { name: 'Workspace header' })
+    .getByRole('button', { name: 'Close', exact: true });
+
+/** Opens "Record observations" from the record and gives the form; sets nothing. */
+export async function openEntry(page: Page): Promise<Locator> {
+  await lc(page).locator('[data-labour-care-record]').click();
+  await expect(panel(page)).toBeVisible();
+  return panel(page);
+}
+
+/** Types values into the open entry form; the time of observation is left as the form has it. */
+export async function type(p: Locator, values: Record<string, string>): Promise<void> {
+  for (const [name, value] of Object.entries(values)) await fill(p, name, value);
+}
+
+/** Follows a link of the chart's left menu, inside the app (no reload). */
+export async function chartPage(page: Page, name: string): Promise<void> {
+  const link = leftMenu(page).getByRole('link', { name, exact: true });
+  await link.click();
+  const href = await link.getAttribute('href');
+  if (href) await expect.poll(() => decodeURI(new URL(page.url()).pathname)).toBe(decodeURI(new URL(href, page.url()).pathname));
+}
+
+/** The home page, through O3's logo link in its top bar, inside the app. Does not wait for it. */
+export const homeLink = (page: Page): Locator =>
+  page.getByRole('link').filter({ has: page.getByRole('img', { name: 'OpenMRS Logo' }) }).first();
+
+/**
+ * Another patient's chart, inside the app, as a user goes there: O3's "Search patient", her name,
+ * and her result in the list drawn as it is typed (Enter would go to O3's search page first).
+ * Does not wait for the chart.
+ */
+export async function searchAndOpen(page: Page, other: Woman): Promise<void> {
+  await page.getByRole('button', { name: 'Search patient' }).click();
+  const box = page.getByRole('searchbox', { name: /Search for a patient/ });
+  await box.fill(other.name ?? '');
+  const result = page.locator(`a[href*="/patient/${other.uuid}/chart"]`).first();
+  await expect(result).toBeVisible({ timeout: 30_000 });
+  await result.click();
+}
+
+/**
+ * Scenario 55's watch. At every frame the browser draws, while the address names `second`, it
+ * notes whether any of the first woman's form or data is on screen: the entry form, a field
+ * holding 140, her name, or her record (its header's time of diagnosis, `firstDiagnosed`).
+ * Read and stopped with `stopWatch`, which gives one line for each thing seen, with when.
+ */
+export async function watchUnder(page: Page, second: Woman, first: Woman, firstDiagnosed: string): Promise<void> {
+  await page.evaluate(
+    ({ secondUuid, firstName, secondName, firstDiagnosed }) => {
+      const g = window as unknown as { lcgLeaks: string[]; lcgStop: boolean };
+      g.lcgLeaks = [];
+      g.lcgStop = false;
+      const t0 = performance.now();
+      const shown = (e: Element): boolean => (e as HTMLElement).checkVisibility({ visibilityProperty: true, opacityProperty: false });
+      const frame = (): void => {
+        if (g.lcgStop) return;
+        if (location.pathname.includes(`/patient/${secondUuid}/`)) {
+          const text = document.body.innerText;
+          const seen: string[] = [];
+          if (Array.from(document.querySelectorAll('[data-labour-care-panel]')).some(shown)) seen.push('the entry form');
+          if (
+            Array.from(document.querySelectorAll('input, textarea')).some(
+              (e) => shown(e) && (e as HTMLInputElement).value === '140',
+            )
+          )
+            seen.push('a field holding 140');
+          if (text.includes(firstName)) seen.push(`her name (${firstName})`);
+          if (
+            Array.from(
+              document.querySelectorAll(`[data-labour-care-header-item="diagnosedAt"][data-value="${firstDiagnosed}"]`),
+            ).some(shown)
+          )
+            seen.push('her record');
+          if (seen.length > 0) {
+            const warning = Array.from(document.querySelectorAll('[role="dialog"], [role="alertdialog"]')).some(
+              (d) => shown(d) && /Discard changes/.test(d.textContent ?? ''),
+            );
+            const line = `${seen.join(', ')} under ${location.pathname}${warning ? ', the warning up' : ''}${
+              text.includes(secondName) ? ', the second woman\'s name on screen too' : ''
+            }`;
+            if (!g.lcgLeaks.some((l) => l.endsWith(line))) g.lcgLeaks.push(`at ${Math.round(performance.now() - t0)} ms: ${line}`);
+          }
+        }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    },
+    { secondUuid: second.uuid, firstName: first.name ?? '', secondName: second.name ?? '', firstDiagnosed },
+  );
+
+}
+export const stopWatch = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const g = window as unknown as { lcgLeaks: string[]; lcgStop: boolean };
+    g.lcgStop = true;
+    return g.lcgLeaks;
+  });
+
+/** A mark on this very page: a reload, or leaving the site and coming back, wipes it. */
+export async function markPage(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    (window as unknown as { lcgSamePage?: boolean }).lcgSamePage = true;
+  });
+}
+export async function expectSamePage(page: Page): Promise<void> {
+  expect(
+    await page.evaluate(() => (window as unknown as { lcgSamePage?: boolean }).lcgSamePage),
+    'the browser page was not reloaded',
+  ).toBe(true);
+}

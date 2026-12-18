@@ -19,6 +19,10 @@
 // most three values a cell), and their screen half waits for the code. Faults 26, 27, 28 and 35
 // are planted in the browser (LCG_PLANT, browser/support.ts); 17, 20, 29 to 31, 33, 34 and 36 to
 // 38 are in the screens or the data folder, whose code these checks do not read.
+//
+// Amendment 2 names no pure function, so none of its faults is planted here. Faults 39, 41 and 44
+// are planted in the browser through the site's settings file and 56 through what is sent to the
+// backend (LCG_PLANT, browser/support.ts); the rest need the module's code (see ../README.md).
 import { cpSync, existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 

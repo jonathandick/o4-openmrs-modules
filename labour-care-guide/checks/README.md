@@ -2,15 +2,17 @@
 
 Written from `../specs/labour-care-guide.md` (its 24 scenarios, its clinical rules table and its
 check plan), from its amendment 1 (`../specs/labour-care-guide-amendment-1.md`: scenarios 25 to 43,
-planted faults 17 to 38, approved 18 Dec 2026) and from the spec's section "The slice's interface",
+planted faults 17 to 38, approved 18 Dec 2026), from its amendment 2
+(`../specs/labour-care-guide-amendment-2.md`: scenarios 44 to 60, planted faults 39 to 60, approved
+18 Dec 2026) and from the spec's section "The slice's interface" as amendment 2 changes it,
 without reading the module's code. The module must pass them unchanged; a check is never changed to
 make the module pass.
 
 | Folder      | What                                                                                                                       | Scenarios                              |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | `clinical/` | Tests of the pure functions of `src/clinical/` (Node's own test runner). No browser, no backend.                          | 3, 5, 7, 10, 11, 13, 15 and 16 (limits), 16 (the rule), 17; the table itself; 26 to 32 (`grid.test.mts`), 38 (`second-stage.test.mts`) |
-| `browser/`  | Playwright scenarios on a site built with the module, against the O4 foundation's Docker test backend. Never dev3.        | 1 to 24; 25 (file 5); 26, 28, 29, 31 (file 6); 33 to 37, 39 to 43 (file 7) |
-| `faults/`   | Plants one of the spec's planted faults in a copy of the module.                                                           | faults 1 to 6, 8 to 10, 14, 16; 18, 19, 21 to 28, 32, 35 |
+| `browser/`  | Playwright scenarios on a site built with the module, against the O4 foundation's Docker test backend. Never dev3.        | 1 to 24; 25 (file 5); 26, 28, 29, 31 (file 6); 33 to 37, 39 to 43 (file 7); 44 to 49 (file 8); 50 to 60 (file 9) |
+| `faults/`   | Plants one of the spec's planted faults in a copy of the module.                                                           | faults 1 to 6, 8 to 10, 14, 16; 18, 19, 21 to 28, 32, 35; 39, 41, 44, 56 (in the browser) |
 
 The test files end in `.test.mts` and `.scenario.ts`, which the foundation's rule on backend calls
 leaves out; the browser scenarios reach the backend through Playwright's request context, only to
@@ -176,3 +178,120 @@ Changing a check to match an approved change of the spec; none is loosened.
   only (scenario 43). Whether a tall row stays readable on a small tablet is not checked. The vitals
   page is read for "96" (scenario 41) after O3 has drawn it, with a control read while the record
   stands; it does not check which concept O3 reads.
+
+## Amendment 2: the menu entry by recorded sex, and the entry form in the chart's side panel
+
+Scenarios 44 to 49 are `browser/8-chart-entry.scenario.ts`, 50 to 60 `browser/9-side-panel.scenario.ts`.
+The amendment asks for no new pure function, so there is no new pure test. Nothing is compared with
+O3: a check asks whether the warning is shown, what it names and what each answer does.
+
+### What the checks lean on
+
+From the amendment's "What this changes", "The slice's interface": the entry is the link reading
+"Labour care" (hidden: no such link anywhere on the page); `[data-labour-care-panel]` is the form's
+content in O3's side panel and not inside `[data-labour-care]`; the new `[data-labour-care-save-ended]`;
+the setting `hideChartEntryFor`; the warning and the panel's ✕ are O3's. The rest are O3's own names
+on screen, found the way the foundation's walk of the site finds them, and tried on 18 Dec 2026 on
+O3's own "Record vitals" side panel of the reference site (framework 11.0.0, chart 13.0.1):
+
+- **The warning**: a dialog holding a button named "Discard changes" (O3 draws it as a danger
+  button, whose name a screen reader hears as "danger Discard changes") and one named "Keep
+  editing". It names the form by its side panel's title ("**Record Vitals and Biometrics** has
+  unsaved changes"), so scenario 53 asks that it contains "Record observations" (rule P4).
+- **The panel's ✕**: the button "Close" in the side panel's header (`banner` "Workspace header")
+  that sits with the form.
+- **Moving around the chart, inside the app** (never by loading an address afresh, which reloads
+  the browser page and loses the form whatever the module does): the chart's left menu
+  (`navigation` "Left navigation"); the home page through O3's logo link; another patient's chart
+  through "Search patient", her name, and her result in the list drawn as it is typed (pressing
+  Enter goes to O3's search page first, which is itself leaving the chart). A mark set on the page
+  shows it was not reloaded (scenarios 46, 51, 52).
+- **"Settled"** for the menu: O3's "Vitals & Biometrics" entry drawn, the patient's name on screen,
+  and three seconds more. Scenarios 44 and 48 also watch every link drawn from before the chart's
+  first drawing, so an entry shown for a moment and then taken away is caught (fault 40); the watch
+  proves itself by seeing "Vitals & Biometrics".
+- **Recorded sex**: the made-up patients are made with the backend's `F`, `M`, `O` and `U` (all
+  accepted by the test backend, tried 18 Dec 2026); scenario 46 changes it with `POST person/<id>`.
+- **The page for a patient not recorded as female**: `data-state="not-female"` (the slice's
+  interface), its text matching "recorded as female", and no start. Today's module already shows
+  this for a man (scenario 49 passes on it).
+
+### How a site gets another value of `hideChartEntryFor` (scenarios 47 and 48)
+
+The amendment lists this as not known. The checks do it the way scenario 23 already gives the site
+a setting: the site's settings file, `labour-care.config.json`, is served to the browser with the
+module's `hideChartEntryFor` changed (`withSettings` in `browser/support.ts`), so the same build
+serves. The values are written as the amendment writes them: `["male", "other", "unknown", "female"]`
+and `[]`. Under the foundation's one command for a module (`check:module`), whether a scenario may
+change what the site serves this way is not settled; this works when the scenarios are run by hand
+as above.
+
+### For the builder to state
+
+- That `hideChartEntryFor` takes the words `male`, `other`, `unknown` (and ignores `female`), as
+  above, and that the backend's `O` and `U` are read as other and unknown.
+- How soon an untouched form's time of observation follows the clock. Scenario 57 moves the
+  browser's clock without a reload and allows 65 seconds for the field to follow it, and waits 65
+  seconds before it says a time has not moved.
+- The names of the workspace and its window in `routes.json` (the amendment asks for them; no
+  check leans on them).
+- Whether "Assessment and plan" (`[data-labour-care-plan]`) is offered with no alert. Scenario 60
+  records an alerting FHR first, so that it is.
+
+### Changed to follow amendment 2
+
+Both were named in the amendment's "What this changes". None is loosened.
+
+- **Scenario 7** (`browser/2-recording.scenario.ts`). Each of its three refused entries was closed
+  with "Cancel", which closed the panel. Each is a touched form, and "Cancel" on a touched form now
+  raises the warning (rule P4). The check now expects the warning after "Cancel", answers "Discard
+  changes", and then, as before, expects the panel gone. What it asks of the refusals is unchanged.
+- **The panel is no longer inside `[data-labour-care]`.** No existing check looked for the panel or
+  its fields inside `[data-labour-care]`: `panel()` already found it anywhere on the page, and
+  scenario 19 already looked in both. So no check changed for it.
+
+### Planted faults of amendment 2
+
+Planted in the browser, through the site's settings file or what is sent to the backend, as faults
+14 and 26 to 28 are (`LCG_PLANT=<n>` with the browser scenarios):
+
+- **39** (the entry shown for every patient): the site's file is served with `hideChartEntryFor`
+  empty. Scenario 44 must go red.
+- **41** (shown only for a patient recorded as female): served as `["male", "other", "unknown"]`.
+  Scenario 45 must go red.
+- **44** (the setting is ignored): `withSettings` serves the site's file unchanged. Scenario 47 must
+  go red.
+- **56** (the time keeps following the clock after a value is typed, so the time saved is the time
+  of saving): planted as fault 14 is. Scenario 57's first test must go red, at the backend.
+
+None can be shown red before the amendment is built: today's module already shows the entry for
+everyone and keeps the time at the minute the form opened, so scenarios 44 and 57 are red already
+and 45 and 47 green whatever the setting. The planter of the builder's session shows them red.
+
+Faults 40, 42, 43, 45 and 46 are in the menu entry's code, and 47 to 55 and 57 to 60 in the entry
+form's: they need the code, for the builder's session.
+
+### What these checks do not do
+
+- **Scenario 55 looks at every frame the browser draws**, from the moment she sets off for the
+  second woman's chart until that chart has settled after "Discard changes". At each frame whose
+  address names the second woman it fails if any of these is on screen (drawn, not hidden): the
+  entry form, a field holding the 140 she typed, the first woman's name, or the first woman's record
+  (its header's time of diagnosis). The message says what was seen, when, whether the warning was up
+  and whether the second woman's name was on screen too. **Found while writing it:** with O3's own
+  "Record vitals" side panel on the same site, half typed, going to another patient's chart through
+  O3's search changes the address to the other patient's first; the warning then shows over the
+  first patient's chart, her name, her banner and her half-typed form, all still on screen.
+  Scenario 55's own watch, run once on that panel with 140 typed, reported "a field holding 140,
+  her name … under /openmrs/spa/patient/<the second patient>/chart/, the warning up", and not the
+  second patient's name: so the watch sees what it is meant to see. So
+  scenario 55 is likely to be red on the built module unless the module keeps the address from
+  changing before the warning, which the amendment does not say it can. That is for the project
+  owner to settle (the amendment's "What I do not know"); the check is not made weaker for it.
+- Scenario 54 does not ask what is on screen while the warning is up: in the same trial the address
+  was already the home page's.
+- Not checked: tablet width; a reload or closing the tab with a form open (the amendment accepts
+  that it is lost); two tabs, a session timing out, logging out; whether reading the patient for the
+  menu costs a second call to the backend.
+- Scenario 44 watches for a link reading "Labour care" anywhere on the page, not only in the left
+  menu; so does every "no entry" check.

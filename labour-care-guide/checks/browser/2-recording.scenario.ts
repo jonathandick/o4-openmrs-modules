@@ -1,5 +1,5 @@
 // Scenarios 5 to 9: recording.
-import { backend, col, labourEncounters, lc, logIn, madeUpPatient, open, panel, record, enter, settings, siteUrl, startRecord, test, expect, values, valueAt, field, type Woman } from './support.ts';
+import { backend, col, discardChanges, discardWarning, labourEncounters, lc, logIn, madeUpPatient, open, panel, record, enter, settings, siteUrl, startRecord, test, expect, values, valueAt, field, type Woman } from './support.ts';
 import type { Page } from '@playwright/test';
 
 let w: Woman;
@@ -71,6 +71,9 @@ test('7. Impossible values are refused, alarming ones are not', async ({ page })
     await expect(p.locator('[data-labour-care-save-refused]')).toBeVisible();
     await expect(p).toBeVisible();
     await p.locator('[data-labour-care-cancel]').click();
+    // Amendment 2, rule P4: "Cancel" on a touched form raises O3's warning; discarding closes it.
+    await expect(discardWarning(page)).toBeVisible();
+    await discardChanges(page).click();
     await expect(p).toBeHidden();
   }
   expect(await labourEncounters(api, w)).toHaveLength(1);
