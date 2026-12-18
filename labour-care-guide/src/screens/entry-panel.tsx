@@ -8,10 +8,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useConfig, Workspace2 } from '@openmrs/esm-framework';
 import { useTranslation } from 'react-i18next';
 import { ALERT_TABLE, GUIDE_INSTRUCTION } from '../clinical/alert-table.ts';
+import { outsideDictionary, type DictionaryLimits } from '../clinical/answers.ts';
 import { isAlert, lineFor } from '../clinical/alerts.ts';
 import { readNumber, refuseTime } from '../clinical/entry.ts';
 import {
   activeVisit,
+  readLimits,
   readState,
   saveObservations,
   type ActiveVisit,
@@ -39,6 +41,8 @@ interface WorkspaceProps {
 interface Context {
   visit: ActiveVisit;
   record: LabourRecord;
+  /** What the site's dictionary accepts for each number row, read when the form opened (D3). */
+  limits: Record<string, DictionaryLimits>;
 }
 
 const hasEnded = (record: LabourRecord | undefined) =>
@@ -84,8 +88,13 @@ export function EntryWorkspace({ workspaceProps, closeWorkspace }: WorkspaceProp
         const visit = await activeVisit(patientUuid);
         const state = visit === undefined ? undefined : await readState(patientUuid, visit.uuid, settings);
         if (!current) return;
-        if (visit === undefined || state?.record === undefined) setContext('ended');
-        else setContext({ visit, record: state.record });
+        if (visit === undefined || state?.record === undefined) {
+          setContext('ended');
+          return;
+        }
+        // Read each time the form opens, so a limit a site changed is followed without a new build.
+        const limits = await readLimits(settings);
+        if (current) setContext({ visit, record: state.record, limits });
       } catch {
         if (current) setContext('failed');
       }
@@ -114,6 +123,7 @@ export function EntryWorkspace({ workspaceProps, closeWorkspace }: WorkspaceProp
           patientUuid={patientUuid}
           visit={context.visit}
           record={context.record}
+          limits={context.limits}
           settings={settings}
           onTouched={setTouched}
           close={closeWorkspace}
@@ -127,6 +137,7 @@ function EntryForm({
   patientUuid,
   visit,
   record,
+  limits,
   settings,
   onTouched,
   close,
@@ -134,6 +145,7 @@ function EntryForm({
   patientUuid: string;
   visit: ActiveVisit;
   record: LabourRecord;
+  limits: Record<string, DictionaryLimits>;
   settings: Settings;
   onTouched: (touched: boolean) => void;
   close: WorkspaceProps['closeWorkspace'];
@@ -203,11 +215,39 @@ function EntryForm({
         ? t('notWholeNumber', 'This is not a whole number.')
         : t('notANumber', 'This is not a number.');
   };
+  /** D3: a number inside the module's own limits that the site's dictionary would refuse. */
+  const dictionaryProblem = (key: string): (DictionaryLimits & { typed: number }) | undefined => {
+    if (problem(key) !== undefined) return undefined;
+    const result = read(key);
+    const bounds = limits[key];
+    if (!('value' in result) || typeof result.value !== 'number' || bounds === undefined) return undefined;
+    return outsideDictionary(result.value, bounds) ? { ...bounds, typed: result.value } : undefined;
+  };
+  const dictionaryWords = (found: DictionaryLimits & { typed: number }) =>
+    found.low !== undefined && found.high !== undefined
+      ? t(
+          'dictionaryRange',
+          "This site's dictionary accepts {{low}} to {{high}} for this row. {{typed}} cannot be saved here.",
+          { ...found },
+        )
+      : found.high !== undefined
+        ? t(
+            'dictionaryUpTo',
+            "This site's dictionary accepts up to {{high}} for this row. {{typed}} cannot be saved here.",
+            { ...found },
+          )
+        : t(
+            'dictionaryFrom',
+            "This site's dictionary accepts {{low}} or more for this row. {{typed}} cannot be saved here.",
+            { ...found },
+          );
   const alerting = lines.filter((line) => {
     const result = read(line.key);
     return 'value' in result && isAlert(line.key, result.value);
   });
-  const anyRefused = timeProblem !== undefined || lines.some((line) => problem(line.key) !== undefined);
+  const anyRefused =
+    timeProblem !== undefined ||
+    lines.some((line) => problem(line.key) !== undefined || dictionaryProblem(line.key) !== undefined);
 
   async function save() {
     if (anyRefused || at === undefined) {
@@ -272,6 +312,7 @@ function EntryForm({
         const [nameId, nameEnglish] = ROW_NAMES[line.key] ?? [line.key, line.key];
         const isAlerting = alerting.includes(line);
         const wrong = problem(line.key);
+        const outside = dictionaryProblem(line.key);
         const unit = UNITS[line.key];
         const options =
           line.rule.kind === 'coded' || line.rule.kind === 'never' ? line.rule.values : undefined;
@@ -315,7 +356,10 @@ function EntryForm({
                   <option value="">—</option>
                   {options.map((code) => (
                     <option key={code} value={code}>
-                      {code}
+                      {(line.key === 'urineProtein' || line.key === 'urineAcetone') &&
+                      (code === '+++' || code === '++++')
+                        ? `${code} (${t('plusPlusPlusAndOver', "the Guide's “+++ and over”")})`
+                        : code}
                     </option>
                   ))}
                 </select>
@@ -331,6 +375,17 @@ function EntryForm({
               {wrong !== undefined && (
                 <div className="lcg-red" data-labour-care-field-error={line.key}>
                   {wrong}
+                </div>
+              )}
+              {outside !== undefined && (
+                <div
+                  className="lcg-red"
+                  data-labour-care-field-error={line.key}
+                  data-reason="dictionary"
+                  {...(outside.low === undefined ? {} : { 'data-low': String(outside.low) })}
+                  {...(outside.high === undefined ? {} : { 'data-high': String(outside.high) })}
+                >
+                  {dictionaryWords(outside)}
                 </div>
               )}
             </div>

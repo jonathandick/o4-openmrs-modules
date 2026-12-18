@@ -1,64 +1,275 @@
 {
-  "about": "Test data only. The dictionary entries and the encounter type the Labour care module needs on a test backend whose dictionary lacks them. A real site points the module's settings at its own dictionary instead. Each entry has a fixed id, so the set-up can be run twice and the test site's settings file can name them.",
+  "about": "Test data only. The dictionary the Labour care module needs on a test backend. 27 concepts of CIEL (the community dictionary), each under its CIEL id with a SAME-AS mapping to its CIEL number; 21 concepts of the module's own, each with an id of its own, 16 of them mapped to a standard code; and the 15 CIEL concepts the test backend already has, which are only named here (`existing`). Answers come before the questions that list them. A real site points the module's settings at its own dictionary instead. Each concept has a fixed id, so the set-up can be run twice and the test site's settings file can name them. See specs/labour-care-guide-amendment-3.md, \"The test set-up\".",
   "encounterType": {
     "setting": "encounterTypeUuid",
     "uuid": "e7124724-ccd2-4aab-b029-5c58463c65c8",
     "name": "Labour care",
     "description": "One save of the Labour care record (WHO Labour Care Guide). Test data."
   },
+  "otherEncounterTypes": [
+    {
+      "setting": "correctionsEncounterTypeUuid",
+      "uuid": "b5f965a7-ee49-5cae-a2ec-383d820e17c7",
+      "name": "Labour care corrections",
+      "description": "Lists the observations of the Labour care record marked entered in error, so that they can be found again. Test data."
+    }
+  ],
+  "existing": [
+    {
+      "key": "CIEL 1065",
+      "uuid": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 1066",
+      "uuid": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 1067",
+      "uuid": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 167156",
+      "uuid": "167156AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 1107",
+      "uuid": "1107AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 1362",
+      "uuid": "1362AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 1363",
+      "uuid": "1363AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 1364",
+      "uuid": "1364AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 1365",
+      "uuid": "1365AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 664",
+      "uuid": "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 1874",
+      "uuid": "1874AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 1115",
+      "uuid": "1115AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 155311",
+      "uuid": "155311AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 1875",
+      "uuid": "1875AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "key": "CIEL 161442",
+      "uuid": "161442AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  ],
   "concepts": [
     {
+      "key": "CIEL 1170",
+      "uuid": "1170AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Spontaneous vaginal delivery",
+      "datatype": "Coded",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "1170"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 1171",
+      "uuid": "1171AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Cesarean section",
+      "datatype": "N/A",
+      "class": "Procedure",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "1171"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 118159",
+      "uuid": "118159AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Forceps or Vacuum Extractor Delivery",
+      "datatype": "N/A",
+      "class": "Procedure",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "118159"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 127244",
+      "uuid": "127244AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Ruptured membranes",
+      "datatype": "N/A",
+      "class": "Diagnosis",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "127244"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 159492",
+      "uuid": "159492AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Transferred out",
+      "datatype": "N/A",
+      "class": "Misc",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "159492"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 164148",
+      "uuid": "164148AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Occiput anterior position",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "164148"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 164899",
+      "uuid": "164899AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Intact fetal membranes",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "164899"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 167151",
+      "uuid": "167151AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Late fetal heart rate deceleration",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "167151"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 168727",
+      "uuid": "4d97b5e9-c5d5-47f3-9a0c-a80d349c2e4a",
+      "name": "Meconium stained liquor, grade I",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "168727"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 168728",
+      "uuid": "373cd129-d4e0-41d9-9a96-c46999a4d200",
+      "name": "Meconium stained liquor, grade II",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "168728"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 168729",
+      "uuid": "dde32d78-e897-4838-90df-15e8d3b9872c",
+      "name": "Meconium stained liquor, grade III",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "168729"
+        }
+      ]
+    },
+    {
+      "key": "labourOnsetSpontaneous",
       "setting": "labourOnsetSpontaneous",
-      "uuid": "1c4a6203-1312-4737-9337-ce53bf3abc64",
-      "name": "Labour onset: spontaneous",
+      "uuid": "13077655-892d-5346-a1bb-1dbd4b53c464",
+      "name": "Spontaneous onset of labor",
       "datatype": "N/A",
-      "class": "Misc"
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "SNOMED CT",
+          "code": "84457005"
+        }
+      ]
     },
     {
+      "key": "labourOnsetInduced",
       "setting": "labourOnsetInduced",
-      "uuid": "32d7aa5b-bd7c-4e7f-90ba-e7c9afb4b303",
-      "name": "Labour onset: induced",
+      "uuid": "79c5a3f8-e99f-578b-a975-ecb372a199e0",
+      "name": "Onset of labor induced",
       "datatype": "N/A",
-      "class": "Misc"
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "SNOMED CT",
+          "code": "112070001"
+        },
+        {
+          "type": "Associated with",
+          "source": "CIEL",
+          "code": "151750"
+        }
+      ]
     },
     {
-      "setting": "membranesNotRuptured",
-      "uuid": "e91421fc-d1c6-49b6-a9d6-7f0b0637f4eb",
-      "name": "Membranes: not ruptured",
-      "datatype": "N/A",
-      "class": "Misc"
-    },
-    {
-      "setting": "membranesRuptured",
-      "uuid": "1a7d8ec8-6276-410b-817b-12132a70ed71",
-      "name": "Membranes: ruptured",
-      "datatype": "N/A",
-      "class": "Misc"
-    },
-    {
-      "setting": "membranesUnknown",
-      "uuid": "3420f3ef-3153-4edc-b12c-1abb75a7b26e",
-      "name": "Membranes: not known whether ruptured",
-      "datatype": "N/A",
-      "class": "Misc"
-    },
-    {
-      "setting": "activeLabourDiagnosed",
-      "uuid": "235db6dc-322d-4a85-845f-774ed1021b88",
-      "name": "Active labour diagnosed, date and time",
-      "datatype": "Datetime",
-      "class": "Question"
-    },
-    {
-      "setting": "parity",
-      "uuid": "9901e4d1-cd8b-4f0d-a923-ccfc97f2b89d",
-      "name": "Parity at start of labour care record",
-      "datatype": "Numeric",
-      "class": "Question"
-    },
-    {
+      "key": "labourOnset",
       "setting": "labourOnset",
-      "uuid": "4e8c3d1c-20d7-4c19-82e5-e448a6ffb170",
+      "uuid": "1d2bd3a6-8c46-5ebd-aee6-e86201835f5c",
       "name": "Labour onset",
       "datatype": "Coded",
       "class": "Question",
@@ -68,243 +279,554 @@
       ]
     },
     {
-      "setting": "rupturedMembranes",
-      "uuid": "05acdaf0-1c38-4bad-99d2-f766d942810f",
-      "name": "Ruptured membranes at start of labour care record",
-      "datatype": "Coded",
-      "class": "Question",
-      "answers": [
-        "membranesNotRuptured",
-        "membranesRuptured",
-        "membranesUnknown"
+      "key": "postureSupine",
+      "setting": "postureSupine",
+      "uuid": "46e2be2c-6fd6-5110-a922-63536b95eb1c",
+      "name": "Supine body position",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "SNOMED CT",
+          "code": "40199007"
+        }
       ]
     },
     {
-      "setting": "rupturedMembranesAt",
-      "uuid": "e6bf877c-d3d4-4558-85db-3b9215def9a3",
-      "name": "Membranes ruptured, date and time",
-      "datatype": "Datetime",
-      "class": "Question"
+      "key": "postureMobile",
+      "setting": "postureMobile",
+      "uuid": "93729fa8-66b5-512f-a200-6e6b8f9a70ce",
+      "name": "Fully mobile",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "SNOMED CT",
+          "code": "160680006"
+        }
+      ]
     },
     {
+      "key": "posture",
+      "setting": "posture",
+      "uuid": "8c52cac0-6f10-5d46-a025-d4436475d745",
+      "name": "Labour care guide: Posture",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "postureSupine",
+        "postureMobile"
+      ]
+    },
+    {
+      "key": "decelerationEarly",
+      "setting": "decelerationEarly",
+      "uuid": "acc7139e-fa6e-5131-a64e-e5c24bb08608",
+      "name": "Early fetal heart deceleration",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "SNOMED CT",
+          "code": "251674005"
+        }
+      ]
+    },
+    {
+      "key": "decelerationVariable",
+      "setting": "decelerationVariable",
+      "uuid": "f06c19ce-6efb-5314-a108-691dfa61fef4",
+      "name": "Variable fetal heart decelerations",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "SNOMED CT",
+          "code": "789258006"
+        }
+      ]
+    },
+    {
+      "key": "fhrDeceleration",
+      "setting": "fhrDeceleration",
+      "uuid": "ae536f79-f458-5a70-afbe-47c7f62a2231",
+      "name": "Characteristic of fetal heart deceleration",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "CIEL 1107",
+        "decelerationEarly",
+        "CIEL 167151",
+        "decelerationVariable"
+      ],
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "SNOMED CT",
+          "code": "364364001"
+        }
+      ]
+    },
+    {
+      "key": "fetalPositionPosterior",
+      "setting": "fetalPositionPosterior",
+      "uuid": "f7ddb04b-37ec-5d98-a0aa-e9e5f05146af",
+      "name": "Occipitoposterior position",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "SNOMED CT",
+          "code": "37235006"
+        }
+      ]
+    },
+    {
+      "key": "fetalPositionTransverse",
+      "setting": "fetalPositionTransverse",
+      "uuid": "07bd2ad9-c5c9-5ee5-a634-1fc5aaf86631",
+      "name": "Occiput transverse position",
+      "datatype": "N/A",
+      "class": "Finding"
+    },
+    {
+      "key": "fetalPosition",
+      "setting": "fetalPosition",
+      "uuid": "3472514b-17aa-5955-a05f-cb0717966202",
+      "name": "Fetal position palpation",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "CIEL 164148",
+        "fetalPositionPosterior",
+        "fetalPositionTransverse"
+      ],
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "LOINC",
+          "code": "11874-5"
+        }
+      ]
+    },
+    {
+      "key": "caput",
+      "setting": "caput",
+      "uuid": "973a4b75-e7bb-530d-a001-fbef1dfcbb91",
+      "name": "Caput grade",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "CIEL 1107",
+        "CIEL 1362",
+        "CIEL 1363",
+        "CIEL 1364"
+      ],
+      "mappings": [
+        {
+          "type": "NARROWER-THAN",
+          "source": "SNOMED CT",
+          "code": "82729001"
+        }
+      ]
+    },
+    {
+      "key": "companion",
+      "setting": "companion",
+      "uuid": "062f13fa-1ece-59f5-a2ac-f7c573edd7f0",
+      "name": "Labour companion present",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "CIEL 1065",
+        "CIEL 1066",
+        "CIEL 167156"
+      ]
+    },
+    {
+      "key": "painRelief",
+      "setting": "painRelief",
+      "uuid": "fb5fdfda-4ba9-5543-a380-c9f77f9cbc8d",
+      "name": "Pain relief in labour",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "CIEL 1065",
+        "CIEL 1066",
+        "CIEL 167156"
+      ],
+      "mappings": [
+        {
+          "type": "Associated with",
+          "source": "SNOMED CT",
+          "code": "397955000"
+        }
+      ]
+    },
+    {
+      "key": "oralFluid",
+      "setting": "oralFluid",
+      "uuid": "246a50f8-3771-52df-a50d-55ee06fda18f",
+      "name": "Oral fluid in labour",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "CIEL 1065",
+        "CIEL 1066",
+        "CIEL 167156"
+      ],
+      "mappings": [
+        {
+          "type": "Associated with",
+          "source": "SNOMED CT",
+          "code": "225579004"
+        }
+      ]
+    },
+    {
+      "key": "activeLabourDiagnosed",
+      "setting": "activeLabourDiagnosed",
+      "uuid": "0d7eb2da-7d37-5216-a513-f3d598c7b31e",
+      "name": "Active labour diagnosed, date and time",
+      "datatype": "Datetime",
+      "class": "Question",
+      "mappings": [
+        {
+          "type": "NARROWER-THAN",
+          "source": "CIEL",
+          "code": "163444"
+        }
+      ]
+    },
+    {
+      "key": "riskFactors",
       "setting": "riskFactors",
-      "uuid": "c7a011a2-cdb9-4bb9-ba69-4e696f4e31d6",
+      "uuid": "de88a4b8-a775-595f-a95d-6f0f49db15e1",
       "name": "Risk factors at start of labour care record",
       "datatype": "Text",
-      "class": "Question"
-    },
-    {
-      "setting": "baselineFhr",
-      "uuid": "65483a66-46ae-4ba5-a5d2-0b90a475d3c9",
-      "name": "Baseline fetal heart rate",
-      "datatype": "Numeric",
-      "class": "Finding",
-      "units": "beats/min"
-    },
-    {
-      "setting": "contractionsPer10Min",
-      "uuid": "20fbe41b-9c12-43cd-9509-db10471de9d6",
-      "name": "Uterine contractions per 10 minutes",
-      "datatype": "Numeric",
-      "class": "Finding"
-    },
-    {
-      "setting": "cervicalDilatation",
-      "uuid": "f690b37a-6ad5-4edc-962c-387c018a3598",
-      "name": "Cervical dilatation in labour",
-      "datatype": "Numeric",
-      "class": "Finding",
-      "units": "cm"
-    },
-    {
-      "setting": "companion",
-      "uuid": "2cbc352c-06db-5277-9867-d441e77b4264",
-      "name": "Labour care guide: Companion (code)",
-      "datatype": "Text",
-      "class": "Finding"
-    },
-    {
-      "setting": "painRelief",
-      "uuid": "7147c76a-7001-565f-a029-95580bf721bd",
-      "name": "Labour care guide: Pain relief (code)",
-      "datatype": "Text",
-      "class": "Finding"
-    },
-    {
-      "setting": "oralFluid",
-      "uuid": "e8954eed-cbd8-58ab-a0bb-ab9992d81c2a",
-      "name": "Labour care guide: Oral fluid (code)",
-      "datatype": "Text",
-      "class": "Finding"
-    },
-    {
-      "setting": "posture",
-      "uuid": "fb3b8c93-5ebc-56f7-88b1-105846f0d901",
-      "name": "Labour care guide: Posture (code)",
-      "datatype": "Text",
-      "class": "Finding"
-    },
-    {
-      "setting": "fhrDeceleration",
-      "uuid": "ef867a71-73c0-5cc5-a0b9-7e51cdec290a",
-      "name": "Labour care guide: Fetal heart rate deceleration (code)",
-      "datatype": "Text",
-      "class": "Finding"
-    },
-    {
-      "setting": "amnioticFluid",
-      "uuid": "6d68eaa3-02d5-59da-a78a-d3bb87747fdf",
-      "name": "Labour care guide: Amniotic fluid (code)",
-      "datatype": "Text",
-      "class": "Finding"
-    },
-    {
-      "setting": "fetalPosition",
-      "uuid": "d6407221-97a7-59d6-8c32-243e671906ba",
-      "name": "Labour care guide: Fetal position (code)",
-      "datatype": "Text",
-      "class": "Finding"
-    },
-    {
-      "setting": "caput",
-      "uuid": "748e4593-5ae1-50f6-94d0-31a09c5cd694",
-      "name": "Labour care guide: Caput (code)",
-      "datatype": "Text",
-      "class": "Finding"
-    },
-    {
-      "setting": "moulding",
-      "uuid": "85030a8c-52e8-5e7b-913d-35ebae5ca23e",
-      "name": "Labour care guide: Moulding (code)",
-      "datatype": "Text",
-      "class": "Finding"
-    },
-    {
-      "setting": "urineProtein",
-      "uuid": "83aaa40d-578a-5e5c-8402-bfd3e744a341",
-      "name": "Labour care guide: Urine protein (code)",
-      "datatype": "Text",
-      "class": "Finding"
-    },
-    {
-      "setting": "urineAcetone",
-      "uuid": "dfb08e4f-3be2-5962-99be-be548e42fb7d",
-      "name": "Labour care guide: Urine acetone (code)",
-      "datatype": "Text",
-      "class": "Finding"
-    },
-    {
-      "setting": "descent",
-      "uuid": "4febdb74-3e37-52b5-a115-f44e21572e89",
-      "name": "Labour care guide: Descent of the head, fifths (code)",
-      "datatype": "Text",
-      "class": "Finding"
-    },
-    {
-      "setting": "contractionDuration",
-      "uuid": "f656d59a-f92a-5a30-8273-3b5707162b9e",
-      "name": "Labour care guide: Duration of contractions",
-      "datatype": "Numeric",
-      "class": "Finding",
-      "units": "seconds"
-    },
-    {
-      "setting": "assessment",
-      "uuid": "6ad73321-4224-5d00-a013-3c36cdbcb07a",
-      "name": "Labour care guide: Assessment",
-      "datatype": "Text",
-      "class": "Question"
-    },
-    {
-      "setting": "plan",
-      "uuid": "5aaad43d-965f-5905-a1b5-b474a33bcf91",
-      "name": "Labour care guide: Plan",
-      "datatype": "Text",
-      "class": "Question"
-    },
-    {
-      "setting": "pushingBegan",
-      "uuid": "ef4b8b7b-b93b-5a5a-b923-bb70b318e7e3",
-      "name": "Labour care guide: Pushing began, date and time",
-      "datatype": "Datetime",
-      "class": "Question"
-    },
-    {
-      "setting": "recordEndedSpontaneousVaginalBirth",
-      "uuid": "8e6e7098-3851-5ca4-aa2b-0e41d125a953",
-      "name": "Labour care guide: record ended, spontaneous vaginal birth",
-      "datatype": "N/A",
-      "class": "Misc"
-    },
-    {
-      "setting": "recordEndedAssistedVaginalBirth",
-      "uuid": "e967c98c-076d-55ab-8cb7-ff6741f400fd",
-      "name": "Labour care guide: record ended, assisted vaginal birth",
-      "datatype": "N/A",
-      "class": "Misc"
-    },
-    {
-      "setting": "recordEndedCaesareanBirth",
-      "uuid": "d5e6257b-c156-57d4-9b98-d4c3f870bfdb",
-      "name": "Labour care guide: record ended, caesarean birth",
-      "datatype": "N/A",
-      "class": "Misc"
-    },
-    {
-      "setting": "recordEndedTransferred",
-      "uuid": "6dc225e9-a5a8-547b-a816-e1f17d96c606",
-      "name": "Labour care guide: record ended, transferred",
-      "datatype": "N/A",
-      "class": "Misc"
-    },
-    {
-      "setting": "labourRecordEnded",
-      "uuid": "9f1a632c-1469-55e2-a808-290ffc210eb5",
-      "name": "Labour care guide: How the labour record ended",
-      "datatype": "Coded",
       "class": "Question",
-      "answers": [
-        "recordEndedSpontaneousVaginalBirth",
-        "recordEndedAssistedVaginalBirth",
-        "recordEndedCaesareanBirth",
-        "recordEndedTransferred"
+      "mappings": [
+        {
+          "type": "Associated with",
+          "source": "CIEL",
+          "code": "160079"
+        }
       ]
     },
     {
-      "setting": "birthRecorded",
-      "uuid": "89f0bfe8-da91-59e6-a50c-2861e0fe6802",
-      "name": "Labour care guide: Birth recorded, date and time",
+      "key": "contractionDuration",
+      "setting": "contractionDuration",
+      "uuid": "691a27bc-bd54-5217-a671-29db45b174f7",
+      "name": "Duration of uterine contraction",
+      "datatype": "Numeric",
+      "class": "Finding",
+      "units": "seconds",
+      "lowAbsolute": 0,
+      "hiAbsolute": 300,
+      "allowDecimal": false,
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "SNOMED CT",
+          "code": "364274001"
+        }
+      ]
+    },
+    {
+      "key": "pushingBegan",
+      "setting": "pushingBegan",
+      "uuid": "35b55d14-69fc-5b59-a549-b99a8a23d993",
+      "name": "Onset of pushing (in labor)",
       "datatype": "Datetime",
-      "class": "Question"
+      "class": "Question",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "SNOMED CT",
+          "code": "249163006"
+        }
+      ]
     },
     {
-      "setting": "transferredAt",
-      "uuid": "2dfc75f9-51e6-5c32-a7a2-793174de7724",
-      "name": "Labour care guide: Time she left for another facility",
-      "datatype": "Datetime",
-      "class": "Question"
-    },
-    {
-      "setting": "transferredTo",
-      "uuid": "e3637581-d452-58a0-ae2f-3854dbb497c6",
-      "name": "Labour care guide: Where she was transferred to",
-      "datatype": "Text",
-      "class": "Question"
-    },
-    {
+      "key": "voidedObservation",
       "setting": "voidedObservation",
-      "uuid": "f9bea9cf-06b4-508f-a724-e5900b9ed16c",
+      "uuid": "8ed34ed9-1b84-5ad0-a84b-19f6cf473897",
       "name": "Labour care guide: Observation marked entered in error (its id)",
       "datatype": "Text",
       "class": "Question"
-    }
-  ],
-  "otherEncounterTypes": [
+    },
     {
-      "setting": "correctionsEncounterTypeUuid",
-      "uuid": "b5f965a7-ee49-5cae-a2ec-383d820e17c7",
-      "name": "Labour care corrections",
-      "description": "Lists the observations of the Labour care record marked entered in error, so that they can be found again. Test data."
+      "key": "CIEL 1053",
+      "uuid": "1053AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Parity",
+      "datatype": "Numeric",
+      "class": "Question",
+      "units": "# children",
+      "lowAbsolute": 0,
+      "allowDecimal": false,
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "1053"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 1440",
+      "uuid": "1440AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Fetal heart rate",
+      "datatype": "Numeric",
+      "class": "Finding",
+      "units": "beats/min",
+      "lowAbsolute": 40,
+      "hiAbsolute": 250,
+      "allowDecimal": false,
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "1440"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 5599",
+      "uuid": "5599AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Date of confinement",
+      "datatype": "Datetime",
+      "class": "Question",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "5599"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 159495",
+      "uuid": "159495AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Transferred out to",
+      "datatype": "Text",
+      "class": "Question",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "159495"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 160649",
+      "uuid": "160649AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Date transferred out",
+      "datatype": "Date",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "160649"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 160710",
+      "uuid": "160710AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Antepartum rupture of membranes date/time",
+      "datatype": "Datetime",
+      "class": "Finding",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "160710"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 162261",
+      "uuid": "162261AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Amount of cervical dilation",
+      "datatype": "Numeric",
+      "class": "Finding",
+      "units": "cm",
+      "lowAbsolute": 0,
+      "hiAbsolute": 10,
+      "allowDecimal": false,
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "162261"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 163104",
+      "uuid": "163104AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Treatment plan (text)",
+      "datatype": "Text",
+      "class": "Question",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "163104"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 166528",
+      "uuid": "166528AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Descent of fetal head in relation to ischial spines",
+      "datatype": "Numeric",
+      "class": "Question",
+      "lowAbsolute": 0,
+      "hiAbsolute": 5,
+      "allowDecimal": false,
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "166528"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 166529",
+      "uuid": "166529AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Frequency of uterine contractions within 10 minute period",
+      "datatype": "Numeric",
+      "class": "Question",
+      "lowAbsolute": 0,
+      "hiAbsolute": 10,
+      "allowDecimal": false,
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "166529"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 170029",
+      "uuid": "77a95a19-8eb0-4b93-8be2-a42f5754771d",
+      "name": "Assessment narrative",
+      "datatype": "Text",
+      "class": "Question",
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "170029"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 5630",
+      "uuid": "5630AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Method of delivery",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "CIEL 1170",
+        "CIEL 118159",
+        "CIEL 1171"
+      ],
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "5630"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 159488",
+      "uuid": "159488AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Disposition",
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "CIEL 159492"
+      ],
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "159488"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 163446",
+      "uuid": "163446AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Visual inspection of amniotic fluid",
+      "datatype": "Coded",
+      "class": "Finding",
+      "answers": [
+        "CIEL 164899",
+        "CIEL 1115",
+        "CIEL 168727",
+        "CIEL 168728",
+        "CIEL 168729",
+        "CIEL 155311"
+      ],
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "163446"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 164900",
+      "uuid": "164900AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Status of fetal membranes",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "CIEL 127244",
+        "CIEL 164899",
+        "CIEL 1067"
+      ],
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "164900"
+        }
+      ]
+    },
+    {
+      "key": "CIEL 166527",
+      "uuid": "166527AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Fetal moulding score",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "CIEL 1107",
+        "CIEL 1362",
+        "CIEL 1363",
+        "CIEL 1364"
+      ],
+      "mappings": [
+        {
+          "type": "SAME-AS",
+          "source": "CIEL",
+          "code": "166527"
+        }
+      ]
     }
   ]
 }
