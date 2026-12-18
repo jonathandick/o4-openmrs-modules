@@ -229,11 +229,25 @@ Regimen history, line, switches and reasons; regimen entry (both implementers ha
 
 ## Clinical choices made for the demonstration
 
-None beyond the spec's. Three small reading choices, none clinical:
+All of these are the spec's own (rules V1 to V6 above), collected here. **None of them is verified by the project owner**; the sources were read through WHO's publication pages and summaries, not the full guidelines. Built as specified; no further clinical choice was made by the builder.
+
+| Choice | Source | Status |
+| --- | --- | --- |
+| Over 1000 copies/mL reads "Not suppressed"; 1000 or less "Suppressed"; 0 is never "undetectable" (V1a, V1b) | WHO-2023 policy brief; WHO-2021 (1000 copies/mL for treatment failure) | not verified by the project owner |
+| The site's "not detected" and "beyond detectable limit" read "Undetectable"; any other coded result has no reading and does not count for the due date (V1c, V1d) | WHO-2023; the module's own | not verified by the project owner |
+| A viral load is due 6 months after ART start; then 12 months after ART start if only the "6-month" test (before 9 months on ART) exists; otherwise 12 months after the latest (V2a to V2c) | WHO-2021 routine monitoring; the 9-month cut is the module's reading | not verified by the project owner |
+| A latest result on or after ART start that is not suppressed brings the next one to 3 months after it (V2d) | WHO-2021 enhanced adherence algorithm | not verified by the project owner |
+| Overdue only after the due date; calendar months, clamped to month end; no due date unless enrolled with an ART start date; latest by date and time, numeric first on a tie (V3 to V6) | the module's own | not verified by the project owner |
+
+Reading choices made while building, none clinical:
 
 - The red notice follows the latest result that reads (V1d leaves an unread coded result out), whatever its date; the due date it names is given only when one can be worked out.
 - The "Latest" tag in the history marks the latest result by V5, an unread coded one included.
-- When the backend's reason list is empty the discontinue form has no reason field; a reason is optional when the list is not.
+- When the site's reason list is empty the discontinue form has no reason field; a reason is optional when the list is not.
+
+## What production would need
+
+Nothing is mocked in this version: every value is read from the standard REST API (programme enrolments, observations, drug orders, appointments). What a real Kenyan site would add, as both implementers' panels have it, comes from a backend module of the implementer's own and is not in this version: regimen history, line, switches and reasons; CD4 percentage and history; other programmes; the printable summary; a clinic list of patients overdue for a viral load (it would need the due-date rules run in the backend for every patient). A real site also supplies its own dictionary for the settings, and its own ARV set (the test set-up's set is partial and adds dolutegravir).
 
 ## Checks set aside
 
