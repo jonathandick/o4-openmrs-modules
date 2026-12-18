@@ -1,0 +1,339 @@
+{
+  "about": "Test data only. The dictionary entries and the encounter type the Critical care chart module needs on a test backend whose dictionary lacks them. A real site points the module's settings at its own dictionary instead. Each entry has a fixed id, so the set-up can be run twice and the test site's settings file can name them. Answers are listed before the questions that use them.",
+  "encounterType": {
+    "setting": "encounterTypeUuid",
+    "uuid": "f4616a20-c16a-5bdd-86cb-b742d4bde410",
+    "name": "Critical care chart",
+    "description": "One start or one save of the Critical care chart. Test data."
+  },
+  "existing": {
+    "heartRate": "5087AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "systolicBp": "5085AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "diastolicBp": "5086AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "respiratoryRate": "5242AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "spo2": "5092AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "temperature": "5088AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "weight": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "admissionEncounterTypeUuid": "e22e39fd-7db2-45e7-80f1-60fa0d5a4378",
+    "dischargeEncounterTypeUuid": "181820aa-88c9-479b-9077-af92f5364329"
+  },
+  "concepts": [
+    {
+      "setting": "consciousnessAlert",
+      "uuid": "160282AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Awake",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "160282"
+        ]
+      ]
+    },
+    {
+      "setting": "consciousnessVoice",
+      "uuid": "162645AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Responds to voice",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "162645"
+        ]
+      ]
+    },
+    {
+      "setting": "consciousnessPain",
+      "uuid": "162644AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Responds to pain",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "162644"
+        ]
+      ]
+    },
+    {
+      "setting": "consciousnessUnresponsive",
+      "uuid": "159508AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Staring or unresponsive to stimuli",
+      "datatype": "N/A",
+      "class": "Finding",
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "159508"
+        ]
+      ]
+    },
+    {
+      "setting": "consciousness",
+      "uuid": "162643AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Level of consciousness",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "consciousnessAlert",
+        "consciousnessVoice",
+        "consciousnessPain",
+        "consciousnessUnresponsive"
+      ],
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "162643"
+        ]
+      ]
+    },
+    {
+      "setting": "supportRoomAir",
+      "uuid": "162735AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Room air",
+      "datatype": "N/A",
+      "class": "Misc",
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "162735"
+        ]
+      ]
+    },
+    {
+      "setting": "supportNasalCannula",
+      "uuid": "165893AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Provide supplemental oxygen via nasal cannula",
+      "datatype": "N/A",
+      "class": "Procedure",
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "165893"
+        ]
+      ]
+    },
+    {
+      "setting": "supportSimpleMask",
+      "uuid": "165989AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Provide supplemental oxygen via simple mask",
+      "datatype": "N/A",
+      "class": "Procedure",
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "165989"
+        ]
+      ]
+    },
+    {
+      "setting": "supportNonRebreather",
+      "uuid": "165990AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Provide supplemental oxygen via non-rebreather mask",
+      "datatype": "N/A",
+      "class": "Procedure",
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "165990"
+        ]
+      ]
+    },
+    {
+      "setting": "supportHighFlow",
+      "uuid": "167152AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Provide supplemental oxygen via high flow nasal cannula",
+      "datatype": "N/A",
+      "class": "Procedure",
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "167152"
+        ]
+      ]
+    },
+    {
+      "setting": "supportNonInvasive",
+      "uuid": "165936AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Noninvasive mechanical ventilation",
+      "datatype": "N/A",
+      "class": "Procedure",
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "165936"
+        ]
+      ]
+    },
+    {
+      "setting": "supportInvasive",
+      "uuid": "165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Mechanical ventilation",
+      "datatype": "N/A",
+      "class": "Procedure",
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "165998"
+        ]
+      ]
+    },
+    {
+      "setting": "respiratorySupport",
+      "uuid": "8432820a-5601-5787-a3a7-3f5a2c2300c2",
+      "name": "Respiratory support",
+      "datatype": "Coded",
+      "class": "Question",
+      "answers": [
+        "supportRoomAir",
+        "supportNasalCannula",
+        "supportSimpleMask",
+        "supportNonRebreather",
+        "supportHighFlow",
+        "supportNonInvasive",
+        "supportInvasive"
+      ],
+      "mappings": []
+    },
+    {
+      "setting": "fio2",
+      "uuid": "165927AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Inspired oxygen concentration (percent)",
+      "datatype": "Numeric",
+      "class": "Question",
+      "units": "%",
+      "allowDecimal": false,
+      "lowAbsolute": 0,
+      "hiAbsolute": 100,
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "165927"
+        ]
+      ]
+    },
+    {
+      "setting": "oxygenFlow",
+      "uuid": "165986AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Delivered oxygen flow rate (L/m)",
+      "datatype": "Numeric",
+      "class": "Question",
+      "units": "L/min",
+      "allowDecimal": true,
+      "lowAbsolute": 0,
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "165986"
+        ]
+      ]
+    },
+    {
+      "setting": "peep",
+      "uuid": "8aab1fd9-2f4d-573f-8634-8997d5d18474",
+      "name": "Positive end expiratory pressure (cmH2O)",
+      "datatype": "Numeric",
+      "class": "Question",
+      "units": "cmH2O",
+      "allowDecimal": false,
+      "lowAbsolute": 0,
+      "hiAbsolute": 60,
+      "mappings": [
+        [
+          "SAME-AS",
+          "LOINC",
+          "20077-4"
+        ],
+        [
+          "SAME-AS",
+          "SNOMED CT",
+          "416595007"
+        ]
+      ]
+    },
+    {
+      "setting": "fluidInIntravenous",
+      "uuid": "33c24894-7dc0-4a07-939a-8a246f47e9cb",
+      "name": "Intravenous fluid volume administered (mL)",
+      "datatype": "Numeric",
+      "class": "Question",
+      "units": "mL",
+      "allowDecimal": false,
+      "lowAbsolute": 0,
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "170482"
+        ]
+      ]
+    },
+    {
+      "setting": "fluidInOther",
+      "uuid": "5008851e-c616-5b3f-a98e-ea96bcbc6ae0",
+      "name": "Fluid in, by mouth or tube (mL)",
+      "datatype": "Numeric",
+      "class": "Question",
+      "units": "mL",
+      "allowDecimal": false,
+      "lowAbsolute": 0,
+      "mappings": [
+        [
+          "Associated with",
+          "SNOMED CT",
+          "251851008"
+        ]
+      ]
+    },
+    {
+      "setting": "urineOutput",
+      "uuid": "161929AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "name": "Urine output (cc)",
+      "datatype": "Numeric",
+      "class": "Question",
+      "units": "cc",
+      "allowDecimal": false,
+      "lowAbsolute": 0,
+      "mappings": [
+        [
+          "SAME-AS",
+          "CIEL",
+          "161929"
+        ]
+      ]
+    },
+    {
+      "setting": "fluidOutOther",
+      "uuid": "890afb30-ad32-5b8a-aa86-d52afa8be146",
+      "name": "Other fluid output (mL)",
+      "datatype": "Numeric",
+      "class": "Question",
+      "units": "mL",
+      "allowDecimal": false,
+      "lowAbsolute": 0,
+      "mappings": [
+        [
+          "NARROWER-THAN",
+          "SNOMED CT",
+          "251840008"
+        ]
+      ]
+    }
+  ]
+}

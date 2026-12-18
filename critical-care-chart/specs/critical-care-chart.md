@@ -303,7 +303,33 @@ A real site would need:
 
 ## Checks set aside
 
-None yet. On this demonstration module, a check that is wrong or stuck may be corrected or set aside by the session that meets it; it is listed here with the scenario, what was wrong, and what was done. Results are still reported as they are.
+One, set aside by the builder on 18 Dec 2026. Nothing was edited in `checks/`.
+
+- **Scenario 19, "Another nurse"** (`checks/browser/5-panel-closing-and-another-nurse.scenario.ts`, line 117). The check records a heart rate of 77 at 09:00 and, as a second user, one of 79 at 09:20, then reads `values(page, 1, at('09:20'))` expecting one element with value 79. `values` returns every value in the **column** of that time, and by rule T1 and scenario 6 both are in the 09:00 column, so the locator finds two elements (77 and 79) and Playwright stops on its strict-mode rule. The module shows what the spec says: both values in the 09:00 column, earliest first, 79 with `data-time` of 09:20. Every earlier line of the scenario passes (the second user sees 77, the header's last entry names the first user, the second user's save works and the header names them). The fix is in the check: read the value by its time (`[data-time$="T09:20"]`) rather than by its column. It is red as written and is reported red.
+
+On this demonstration module, a check that is wrong or stuck may be corrected or set aside by the session that meets it; it is listed here with the scenario, what was wrong, and what was done. Results are still reported as they are.
+
+## Built: what the builder states
+
+Built on 18 Dec 2026 from this spec, to the interface names above. Added or settled in building:
+
+- **Shapes the spec left open** (so the checks could fix them): `ROWS_TABLE` lines carry the spec's cells character for character in `label`, `unit` and `source`, and add `symbol` (the unit as the screen writes it, `/min`) and `short` (`Systolic BP`); `printed` is the "Out of range when" column as printed (`≤50, ≥91`; `see row 17` for urine output; `none` for never, rows 18 to 21 included). `fluidLines(observations, dayStart)` takes `{ key, value, time }` and a day start as milliseconds (or `YYYY-MM-DDTHH:MM`) and gives a `Map` from column (`YYYY-MM-DDTHH:00`) to `{ urine, inThisHour, outThisHour, balanceThisHour, runningBalance }`, for columns holding a fluid observation. `columnOf` and `fluidDayOf` give `YYYY-MM-DDTHH:00` / `YYYY-MM-DDTHH:MM` in local time. `urinePerKgPerHour` gives the number rounded down to two decimals; `urinePerKgDetail` gives it with the unrounded value for marking.
+- **Times on the page** (`data-value`, `data-time`, `data-start`) are local `YYYY-MM-DDTHH:MM`.
+- **Worked-out cells** carry `data-value` and also `data-out-of-range` on the cell itself, and on each value inside it.
+- **Settings:** `encounterRoleUuid` is also in the test site's settings file.
+- **The mockups differ in two places:** the printed range of urine output reads `see row 17` (the rows table) where mockup 4 reads "see below", and rows 18 to 21 print `none` (the rows table) where the mockup leaves them blank.
+- **Screens:** `docs/screens/` holds screenshots of each state from the running module, made-up patients only.
+
+### Clinical choices made for the demonstration (the builder's, not verified)
+
+| # | Choice |
+|---|---|
+| B-K1 | The weight typed at the start must be a number of kilograms from 1 to 500 (the module's own sanity limits; the dictionary's limits apply as well). |
+| B-K2 | "Earlier day" goes back as far as the fluid day holding the visit's start; "Later day" stops at the day holding now. |
+| B-K3 | "Last entry" is the latest saved encounter of the chart's type that holds at least one row value (not the start), by the time it was saved; it names the provider, or the user who saved it when there is no provider. |
+| B-K4 | "Admitted" in the header and the lower bound of the start time are the visit's earliest admission; the discharge test (A1) uses the latest. |
+| B-K5 | A visit with a discharge and no chart reads as "not admitted" (nothing to start); a chart whose visit has ended is shown closed with reason `visitEnded`. |
+| B-K6 | A fluid day start that is not on the hour (`07:30`) is accepted, but the 24 columns are still whole clock hours from the start's hour. |
 
 ## What it leaves out
 

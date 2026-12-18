@@ -1,0 +1,38 @@
+{
+  "@o4-modules/critical-care-chart": {
+    "encounterTypeUuid": "f4616a20-c16a-5bdd-86cb-b742d4bde410",
+    "admissionEncounterTypeUuid": "e22e39fd-7db2-45e7-80f1-60fa0d5a4378",
+    "dischargeEncounterTypeUuid": "181820aa-88c9-479b-9077-af92f5364329",
+    "fluidDayStartsAt": "07:00",
+    "encounterRoleUuid": "a0b03050-c99b-11e0-9572-0800200c9a66",
+    "concepts": {
+      "heartRate": "5087AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "systolicBp": "5085AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "diastolicBp": "5086AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "respiratoryRate": "5242AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "spo2": "5092AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "temperature": "5088AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "weight": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "consciousnessAlert": "160282AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "consciousnessVoice": "162645AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "consciousnessPain": "162644AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "consciousnessUnresponsive": "159508AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "consciousness": "162643AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "supportRoomAir": "162735AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "supportNasalCannula": "165893AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "supportSimpleMask": "165989AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "supportNonRebreather": "165990AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "supportHighFlow": "167152AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "supportNonInvasive": "165936AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "supportInvasive": "165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "respiratorySupport": "8432820a-5601-5787-a3a7-3f5a2c2300c2",
+      "fio2": "165927AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "oxygenFlow": "165986AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "peep": "8aab1fd9-2f4d-573f-8634-8997d5d18474",
+      "fluidInIntravenous": "33c24894-7dc0-4a07-939a-8a246f47e9cb",
+      "fluidInOther": "5008851e-c616-5b3f-a98e-ea96bcbc6ae0",
+      "urineOutput": "161929AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "fluidOutOther": "890afb30-ad32-5b8a-aa86-d52afa8be146"
+    }
+  }
+}
