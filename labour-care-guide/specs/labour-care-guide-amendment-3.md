@@ -144,6 +144,8 @@ Not changed by this amendment's author. When the amendment is approved, the test
 - **"Related mapping" on the test backend** is the map type "Associated with": the backend has SAME-AS, NARROWER-THAN and BROADER-THAN, and no "RELATED-TO" (read in this session). An inside matter, decided here.
 - The test site's settings file names all 69 concept settings.
 
+**Datatypes not stated above, read from CIEL on Open Concept Lab on 18 Dec 2026** (the project owner agreed they be added and checked): CIEL 164148, 167151, 168727, 168728 and 168729 are each datatype N/A, class Finding. Each is used here only as an answer, which N/A fits. CIEL 1170 is datatype Coded, class Finding, as CIEL has it. The set-up makes them so, and scenario 72's check looks.
+
 ## Tried against the Docker test backend
 
 On 18 Dec 2026, on `openmrs/openmrs-reference-application-3-backend:3.8.0`, through its REST API, with short scripts. The observations and encounters made were voided afterwards; the concepts made stay on that one backend.
