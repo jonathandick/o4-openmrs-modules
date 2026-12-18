@@ -155,7 +155,7 @@ export function WorklistPage() {
     <td>
       <span className="piw-tag" data-urgency={o.urgency}>
         {urgencyName(t, o.urgency)}
-      </span>
+      </span>{' '}
       {o.urgency === 'ON_SCHEDULED_DATE' && o.scheduledDate !== null && (
         <span className="piw-sub">{t('scheduledFor', 'for {{date}}', { date: longDate(t, o.scheduledDate) })}</span>
       )}
@@ -290,7 +290,7 @@ export function WorklistPage() {
   };
 
   return (
-    <main data-piw="" data-state={orders === undefined ? 'loading' : 'ready'} className="omrs-main-content">
+    <main data-piw="" data-state={orders === undefined ? 'loading' : 'ready'} className="omrs-main-content" data-panel-open={panel !== undefined}>
       <style>{styles}</style>
       <h1>{t('pageTitle', 'Procedures and imaging')}</h1>
       <div className="piw-mocked" data-piw-mocked="">

@@ -84,7 +84,9 @@ export function RecordPanel({
   const save = () => {
     const result: Result = imaging
       ? { findings: findings.trim(), ...(isBlank(impression) ? {} : { impression: impression.trim() }) }
-      : { procedureNote: note.trim(), complications: complications === 'yes' ? complicationsText.trim() : null };
+      : complications === 'yes'
+        ? { procedureNote: note.trim(), complications: 'yes', complicationsText: complicationsText.trim() }
+        : { procedureNote: note.trim(), complications: 'none' };
     onSave(doneAt, result);
   };
 
@@ -169,14 +171,14 @@ export function RecordPanel({
             />
             {required(note) && <Error name="procedureNote" reason="required" text={t('errProcedureNote', 'What was done and found is required.')} />}
           </div>
-          <fieldset className="piw-field">
+          <fieldset className="piw-field" data-piw-field="complications">
             <legend>{t('complicationsQuestion', 'Complications?')}</legend>
             {(['none', 'yes'] as const).map((value) => (
-              <label key={value} className="piw-radio">
+              <label key={value} htmlFor={`piw-complications-${value}`} className="piw-radio">
                 <input
+                  id={`piw-complications-${value}`}
                   type="radio"
                   name="piw-complications"
-                  data-piw-field="complications"
                   value={value}
                   checked={complications === value}
                   onChange={() => {
@@ -247,14 +249,14 @@ export function NotDonePanel({
         <label>{t('patient', 'Patient')}</label>
         {order.patient.name} · {patientLine(t, order.patient)}
       </div>
-      <fieldset className="piw-field">
+      <fieldset className="piw-field" data-piw-field="reason">
         <legend>{t('reasonLabel', 'Reason')}</legend>
-        {reasons.map((r) => (
-          <label key={r.id} className="piw-radio">
+        {reasons.map((r, i) => (
+          <label key={r.id} htmlFor={`piw-reason-${String(i)}`} className="piw-radio">
             <input
+              id={`piw-reason-${String(i)}`}
               type="radio"
               name="piw-reason"
-              data-piw-field="reason"
               value={r.id}
               checked={reason === r.id}
               onChange={() => {
@@ -368,7 +370,7 @@ export function ViewPanel({ order, onClose }: { order: Order; onClose: () => voi
       {result !== null && order.kind === 'procedure' && (
         <div className="piw-ro" data-piw-view-field="complications">
           {t('complicationsLine', 'Complications: {{value}}', {
-            value: result.complications === null || result.complications === undefined ? t('complicationsNoneLower', 'none') : result.complications,
+            value: result.complications === 'yes' ? (result.complicationsText ?? '') : t('complicationsNoneLower', 'none'),
           })}
         </div>
       )}

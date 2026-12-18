@@ -13,8 +13,9 @@ export interface Result {
   impression?: string;
   /** Procedure. */
   procedureNote?: string;
-  /** Procedure: `null` is none, text is what the complications were. */
-  complications?: string | null;
+  /** Procedure: `none`, or `yes` with `complicationsText` saying what they were. */
+  complications?: 'none' | 'yes';
+  complicationsText?: string;
 }
 
 export interface Order {
@@ -171,7 +172,7 @@ export function seedOrders(load: string): Order[] {
       startedBy: 'Clinician Mock A',
       doneAt: ago(18 * H + 50),
       doneBy: 'Clinician Mock A',
-      result: { procedureNote: 'Abscess right axilla drained, about 10 ml pus; cavity packed.', complications: null },
+      result: { procedureNote: 'Abscess right axilla drained, about 10 ml pus; cavity packed.', complications: 'none' },
     },
     {
       ...base,

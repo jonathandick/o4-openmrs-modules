@@ -316,6 +316,8 @@ Everything the mock stands in for. Each call below was tried on the test backend
 
 ## Checks set aside
 
+None. All 105 pure tests and all 25 browser tests of `checks/` pass against the built module (see "Built: what the builder states").
+
 ## What it leaves out
 
 - **Placing orders.** The worklist only works on orders; ordering is the patient chart's order basket.
@@ -350,10 +352,11 @@ Built on 18 Dec 2026. The names of "The interface a checks session needs" are ke
 - `TRANSITIONS` has eleven lines: T1 to T4, T6, and T5 once for each of the six moves from Done or Not done (T5 is one rule; each line names it). `nextStatus` returns `null` for a refusal and for a move no line names (starting an order already in progress).
 - `sortForTab(tab, orders, now)` takes `tab` as a status (`'ordered' | 'inProgress' | 'done' | 'notDone'`) and sorts what it is given; it does not filter by status.
 - `waiting.ts` also exports `splitMinutes` and `thresholdParts` (the words of W1 and W2).
-- `recordResult`'s `result` is `{ findings, impression? }` for imaging and `{ procedureNote, complications }` for a procedure, `complications` being `null` for none and the text after Yes. `markNotDone`'s `reason` is the reason's text (the label); the screen sends the label of the chosen setting entry. A refusal is an `Error` named `TransitionRefused`.
+- `recordResult`'s `result` is `{ findings, impression? }` for imaging and `{ procedureNote, complications: 'none' | 'yes', complicationsText? }` for a procedure (the panel's field names, as the checks give it). `markNotDone`'s `reason` is the reason's text (the label); the screen sends the label of the chosen setting entry. A refusal is an `Error` named `TransitionRefused`.
 - `resetMock(load?)` dates the starting list from `load` (default: now), as a reload does.
-- The reason and "Complications?" are radio buttons (as drawn), each carrying `data-piw-field` and its value.
 - Required-field messages show as soon as the panel opens (Save is off until they are met).
 - The module keeps no clinical choice beyond those of C1 to C9; the default reason ids are CIEL's padded with "A"s as named under "The concepts it names".
 
-Run: `npm test` in the module (24 pure tests of `src/clinical/` and `src/data/`); the page was exercised by hand against the built full site (scenarios 1, 2, 3, 4, 9 to 11, 14, 17, 18 seen).
+- The reason and "Complications?" are a `fieldset` carrying `data-piw-field`, holding radio buttons with the values, so the checks' helpers find them. The side panel leaves the page's table clear (the page gains padding on its right while a panel is open).
+
+Run: `npm test` in the module (24 pure tests of `src/clinical/` and `src/data/`); the checks' 105 pure tests and 25 browser tests (full site built with `try-it.sh`'s command, Docker test backend for the login).

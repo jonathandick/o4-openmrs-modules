@@ -2,6 +2,7 @@
 export const styles = `
 [data-piw] { padding: 1rem 2rem 3rem; color: #161616; }
 [data-piw] h1 { font-size: 2rem; font-weight: 400; margin: 0 0 1rem; }
+[data-piw][data-panel-open="true"] { padding-right: 27rem; }
 .piw-mocked { background: #fcf4d6; border: 1px dashed #b28600; padding: 0.75rem 1rem; margin-bottom: 1.5rem; }
 .piw-mocked b { color: #684e00; }
 .piw-tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid #e0e0e0; margin-bottom: 1rem; }
