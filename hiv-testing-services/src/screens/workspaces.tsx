@@ -19,7 +19,7 @@ interface WorkspaceProps<P> {
 
 type Reason = DateRefusal | 'required';
 
-/** A short group of radio buttons; every button carries the field's `data-hts-field` name. */
+/** A short group of radio buttons; the group carries the field's `data-hts-field` name. */
 function Radios({
   name,
   value,
@@ -32,13 +32,13 @@ function Radios({
   onChange: (value: string) => void;
 }) {
   return (
-    <div className="hts-radios" role="radiogroup">
+    <div className="hts-radios" role="radiogroup" data-hts-field={name}>
       {options.map((o) => (
-        <label key={o.value}>
+        <label key={o.value} htmlFor={`hts-${name}-${o.value}`}>
           <input
             type="radio"
+            id={`hts-${name}-${o.value}`}
             name={`hts-${name}`}
-            data-hts-field={name}
             value={o.value}
             checked={value === o.value}
             onChange={() => {
@@ -314,7 +314,10 @@ export function RecordTestWorkspace({ workspaceProps, closeWorkspace }: Workspac
               <span className="hts-label">{t('finalResult', 'Final result (worked out)')}</span>
               <div className="hts-final" data-hts-final-result="" data-value={final ?? ''} data-next={worked.next ?? ''}>
                 {final === null ? (
-                  <span className="hts-empty">{t('noResult', 'No result')}</span>
+                  <>
+                    <span className="hts-empty">{t('noResult', 'No result')}</span>
+                    {worked.next !== null && screening !== '' && <div className="hts-error">{nextText[worked.next]}</div>}
+                  </>
                 ) : (
                   <>
                     <span className="hts-pill" data-value={final}>{finalText[final]}</span>
@@ -322,7 +325,6 @@ export function RecordTestWorkspace({ workspaceProps, closeWorkspace }: Workspac
                   </>
                 )}
               </div>
-              {worked.next !== null && screening !== '' && <div className="hts-error">{nextText[worked.next]}</div>}
               {retestFrom !== undefined && (
                 <p data-hts-retest-hint="" data-from={retestFrom} style={{ marginTop: '0.5rem' }}>
                   {final === 'inconclusive'

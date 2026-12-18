@@ -338,3 +338,4 @@ Built on 18 Dec 2026 on the foundation's Docker test backend. No name in "The in
 - **Extra test hooks:** `[data-hts-cancel]` in the linkage form too; `[data-hts-read-failed]` on the page when the read failed (`data-state="failed"`); `[data-hts-save-off]` the one-line reason Save is off.
 - **Tests of the pure functions** are in `src/clinical/hiv-testing.test.ts` (Vitest).
 - The page's "Enrolled in <programme> since" line uses the enrolment's own programme name.
+- **`[data-hts-field]` on a radio group** is the group's wrapper (the radio inputs inside it carry their `value` and an `id` their label points to); on a select, a date input and the consent checkbox it is the control itself. The text that says which test to repeat is inside `[data-hts-final-result]`.
