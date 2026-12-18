@@ -136,6 +136,7 @@ Sources:
 | C6 | **On a positive item 9, the panel tells the clinician to ask directly and follow the site's protocol, and asks "Evidence of suicide risk" (None / thoughts / behaviour) at every session; the page keeps a red notice from the latest answers.** It does not alert anyone, refer, rate the risk or block saving. | mhGAP-IG's SUI module: ask about self-harm directly, assess, and follow the site's protocol; the PHQ-9's own instructions say a positive item 9 needs further assessment. LIME asks "Does the patient have a current suicidal risk?" Yes/No at every session. Not blocking, alerting or rating is the module's own: the clinician decides, and the site's protocol, not this page, says what follows. |
 | C7 | **An episode runs from a baseline to a closure;** a new baseline starts a new one, and the change since the baseline is within one episode. | LIME's three forms (baseline, follow-up, closure). Working it out from the encounters, not from a programme enrolment, is the module's own (see "What production would need"). |
 | C8 | **A next session in the past with no session since is "overdue",** the day after it; no grace period, no count of missed sessions. | The module's own. LIME records a missed session in the follow-up form; this module leaves that out. |
+| C10 | **The page's CGI figure is the latest recorded value of each rating,** from whichever session recorded it, not only the latest session's. Rating ties and tie-breaks: sessions at the same minute keep the backend's order; a closure at the same minute is later (E1). `cgiWords` accepts the kind as `severity`/`improvement` or `cgiS`/`cgiI` (any case). | The builder's, where the spec left room. Not verified by the project owner. |
 | C9 | **The reasons for closing** offered on the test backend: Completed, Transferred out, Lost to followup, Refusal of treatment by patient, Died, Other (a site's list). | A short version of LIME's types of closure (end of care, referred, moved, lost to follow-up, cannot access, deceased), in CIEL's words. |
 
 ## What is read and what is saved
@@ -321,6 +322,14 @@ A real site would need:
 ## Checks set aside
 
 None so far.
+
+## Built: what the builder states
+
+- No name of the interface was changed.
+- `Episode.earlier` is newest first; `cgiWords(kind, value)` takes `'severity'` or `'improvement'` (and `cgiS`, `cgiI`).
+- The backend answers at most 100 encounters at a time ("absolute limit"); the data folder reads page after page.
+- Screens: `docs/screens/` holds one picture of each state (mockups 1 to 8), taken at device scale 2 on the built site against the Docker backend with made-up patients, the clock fixed at 18 Dec 2026.
+- Run by the builder: the module's own tests (`npx vitest run`, 14), `lint:module`, the build, and the screenshots. The checks' results are in the pull request.
 
 ## What it leaves out
 

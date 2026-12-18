@@ -1,0 +1,41 @@
+{
+  "extensions": [
+    {
+      "name": "mental-health-followup-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "mentalHealthChartEntry",
+      "order": 24,
+      "meta": {
+        "slot": "patient-chart-mental-health-followup-dashboard-slot",
+        "path": "mental-health"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "mental-health-followup-page",
+      "slot": "patient-chart-mental-health-followup-dashboard-slot",
+      "component": "mentalHealthPage",
+      "online": true,
+      "offline": false
+    }
+  ],
+  "workspaces2": [
+    {
+      "name": "mental-health-followup-session",
+      "component": "mentalHealthSessionWorkspace",
+      "window": "mental-health-followup"
+    },
+    {
+      "name": "mental-health-followup-close",
+      "component": "mentalHealthCloseWorkspace",
+      "window": "mental-health-followup"
+    }
+  ],
+  "workspaceWindows2": [
+    {
+      "name": "mental-health-followup",
+      "group": "patient-chart"
+    }
+  ]
+}
