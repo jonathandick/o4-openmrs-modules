@@ -45,11 +45,13 @@ export const styles = `
 .lcg-field fieldset { border: 0; padding: 0; margin: 0; }
 .lcg-field .lcg-choice { display: inline-flex; align-items: center; gap: 0.375rem; margin-right: 1.25rem; font-size: 0.875rem; color: #161616; }
 .lcg-red { color: #da1e28; font-size: 0.875rem; margin-top: 0.375rem; }
-.lcg-panel { position: fixed; top: 3rem; right: 0; bottom: 0; width: 28rem; max-width: 100vw; background: #fff; border-left: 1px solid #c6c6c6; box-shadow: -4px 0 12px rgba(0,0,0,0.15); z-index: 7000; display: flex; flex-direction: column; }
+.lcg-panel { position: fixed; top: 3rem; right: var(--lcg-side-panel-width, 0px); bottom: 0; width: 28rem; max-width: 100vw; background: #fff; border-left: 1px solid #c6c6c6; box-shadow: -4px 0 12px rgba(0,0,0,0.15); z-index: 7000; display: flex; flex-direction: column; }
 .lcg-panel-title { background: #e0e0e0; padding: 0.75rem 1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
 .lcg-panel-title button { border: 0; background: none; font-size: 1.25rem; cursor: pointer; }
 .lcg-panel-body { padding: 1rem; overflow-y: auto; flex: 1; }
 .lcg-panel-body h4 { font-size: 1rem; font-weight: 600; margin: 1rem 0 0.75rem; border-top: 1px solid #e0e0e0; padding-top: 1rem; }
+.lcg-workspace-buttons { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; background: #fff; margin: 1rem -1rem -1rem; }
+.lcg-workspace-buttons button { max-width: none; width: 100%; }
 .lcg-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .lcg-panel-buttons { display: grid; grid-template-columns: 1fr 1fr; }
 .lcg-panel-buttons button { max-width: none; width: 100%; }

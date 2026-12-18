@@ -61,6 +61,8 @@ export interface Settings {
   correctionsEncounterTypeUuid: string;
   encounterRoleUuid: string;
   concepts: Record<ConceptSetting, string>;
+  /** Recorded sexes for which the chart's "Labour care" entry is left out (amendment 2, G4). */
+  hideChartEntryFor: string[];
 }
 
 const notSet = (description: string) => ({
@@ -79,6 +81,13 @@ export const configSchema = {
     _default: 'a0b03050-c99b-11e0-9572-0800200c9a66',
     _description:
       'The role the person recording has in the encounter. The default is the role "Unknown" that every OpenMRS ships with.',
+  },
+  hideChartEntryFor: {
+    _type: Type.Array,
+    _elements: { _type: Type.String },
+    _default: ['male'],
+    _description:
+      'The recorded sexes for which "Labour care" is left out of the patient chart\'s menu: any of "male", "other", "unknown". An empty list shows it for everyone. It is never left out for a patient recorded as female.',
   },
   concepts: Object.fromEntries(
     CONCEPT_SETTINGS.map((name) => [name, notSet(`The concept for "${name}".`)]),

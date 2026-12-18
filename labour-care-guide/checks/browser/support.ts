@@ -316,13 +316,17 @@ export async function pushingBegan(page: Page, time: string): Promise<void> {
   await expect(form).toBeHidden({ timeout: 30_000 });
 }
 
-/** The five reasons of the ending panel, as the checks name them (../README.md). */
+/**
+ * The five reasons of the ending panel, as the checks name them (../README.md), and the setting of
+ * the question each is saved under (amendment 3: a birth under `labourRecordEnded`, a transfer under
+ * `disposition`).
+ */
 export const endReasons = {
-  spontaneousVaginalBirth: { label: 'Spontaneous vaginal birth', words: 'spontaneous vaginal birth', answer: 'recordEndedSpontaneousVaginalBirth' },
-  assistedVaginalBirth: { label: 'Assisted vaginal birth (vacuum or forceps)', words: 'assisted vaginal birth', answer: 'recordEndedAssistedVaginalBirth' },
-  caesareanBirth: { label: 'Caesarean birth', words: 'caesarean birth', answer: 'recordEndedCaesareanBirth' },
-  transferred: { label: 'Transferred to another facility', words: 'transferred', answer: 'recordEndedTransferred' },
-  startedInError: { label: 'Started in error', words: 'started in error', answer: '' },
+  spontaneousVaginalBirth: { label: 'Spontaneous vaginal birth', words: 'spontaneous vaginal birth', answer: 'recordEndedSpontaneousVaginalBirth', question: 'labourRecordEnded' },
+  assistedVaginalBirth: { label: 'Assisted vaginal birth (vacuum or forceps)', words: 'assisted vaginal birth', answer: 'recordEndedAssistedVaginalBirth', question: 'labourRecordEnded' },
+  caesareanBirth: { label: 'Caesarean birth', words: 'caesarean birth', answer: 'recordEndedCaesareanBirth', question: 'labourRecordEnded' },
+  transferred: { label: 'Transferred to another facility', words: 'transferred', answer: 'recordEndedTransferred', question: 'disposition' },
+  startedInError: { label: 'Started in error', words: 'started in error', answer: '', question: '' },
 } as const;
 export type EndReason = keyof typeof endReasons;
 
@@ -410,8 +414,8 @@ export const test = base.extend<{ plant: void }>({
           const id = (c: unknown) => (typeof c === 'string' ? c : (c as { uuid?: string } | undefined)?.uuid);
           const ofConcept = (o: { concept?: unknown }, name: string) => id(o.concept) === s.concepts[name];
           if (plant === '26') {
-            // 26. Ending saves the time and no reason.
-            body.obs = (body.obs ?? []).filter((o) => !ofConcept(o, 'labourRecordEnded'));
+            // 26. Ending saves the time and no reason (amendment 3: nor a transfer's disposition).
+            body.obs = (body.obs ?? []).filter((o) => !ofConcept(o, 'labourRecordEnded') && !ofConcept(o, 'disposition'));
           }
           for (const o of body.obs ?? []) {
             // 27. A caesarean birth is saved as a vaginal birth.

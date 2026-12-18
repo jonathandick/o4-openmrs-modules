@@ -11,6 +11,7 @@ import {
   cellAt,
   clockTo,
   col,
+  day,
   endForm,
   endReasons,
   endRecord,
@@ -114,6 +115,7 @@ test.describe('as the admin', () => {
     await expect(save).toBeEnabled();
 
     expect(await liveObs(await backend(), w, 'labourRecordEnded'), 'nothing was saved').toHaveLength(0);
+    expect(await liveObs(await backend(), w, 'disposition'), 'nothing was saved (amendment 3)').toHaveLength(0);
   });
 
   for (const reason of ['caesareanBirth', 'spontaneousVaginalBirth', 'assistedVaginalBirth'] as const) {
@@ -177,12 +179,16 @@ test.describe('as the admin', () => {
 
     const api = await backend();
     const s = await settings(api);
-    const how = await liveObs(api, w, 'labourRecordEnded');
+    // Amendment 3: the coded answer is under `disposition`, its time of observation the time she
+    // left; no method of delivery; `transferredAt` holds the date.
+    const how = await liveObs(api, w, 'disposition');
     expect(how).toHaveLength(1);
     expect((how[0]!.value as { uuid: string }).uuid).toBe(s.concepts['recordEndedTransferred']);
+    expect(sameTime(how[0]!.obsDatetime, '11:10'), 'the time she left is 11:10').toBe(true);
+    expect(await liveObs(api, w, 'labourRecordEnded'), 'a transfer saves no method of delivery').toHaveLength(0);
     const left = await liveObs(api, w, 'transferredAt');
     expect(left).toHaveLength(1);
-    expect(sameTime(left[0]!.value, '11:10'), 'the time she left is 11:10').toBe(true);
+    expect(String(left[0]!.value).slice(0, 10), 'the date she left').toBe(day);
     expect((await liveObs(api, w, 'transferredTo')).map((o) => o.value)).toEqual(['District hospital (made up)']);
     expect(await liveObs(api, w, 'birthRecorded'), 'a transfer saves no time of birth').toHaveLength(0);
   });
@@ -202,6 +208,7 @@ test.describe('as the admin', () => {
     await expect(ended(page)).toHaveCount(0);
     await expect(offered.record(page), '"Record observations" is still offered').toHaveCount(1);
     expect(await liveObs(await backend(), w, 'labourRecordEnded')).toHaveLength(0);
+    expect(await liveObs(await backend(), w, 'disposition')).toHaveLength(0);
   });
 
   test('40. A wrong ending is corrected', async ({ page }) => {

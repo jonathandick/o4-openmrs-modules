@@ -6,7 +6,7 @@
 // active visit, and reads the record again when that changes, so a visit started from the chart
 // while this page is open is noticed without a reload.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useConfig } from '@openmrs/esm-framework';
+import { launchWorkspace2, useConfig } from '@openmrs/esm-framework';
 import { useTranslation } from 'react-i18next';
 import {
   activeVisit,
@@ -15,7 +15,7 @@ import {
   type VisitState,
 } from '../data/labour-record.ts';
 import { missingSettings, type Settings } from '../settings.ts';
-import { EntryPanel } from './entry-panel.tsx';
+import { ENTRY_WORKSPACE, SAVED_EVENT } from './entry-panel.tsx';
 import { describeRecord } from './model.ts';
 import { EndForm, ErrorForm, PlanForm, PushingForm } from './panels.tsx';
 import { RecordView, type Correction } from './record.tsx';
@@ -36,7 +36,6 @@ type Shown =
   | { state: 'ready'; visit: ActiveVisit; data: VisitState };
 
 type Open =
-  | { kind: 'entry' }
   | { kind: 'plan' }
   | { kind: 'pushing' }
   | { kind: 'end' }
@@ -91,6 +90,19 @@ export function LabourCare({ patientUuid, patient }: Props) {
   useEffect(() => {
     if (settingsReady && female) void read();
   }, [settingsReady, female, read]);
+
+  // A save made in the side panel, on whichever page of the chart: read the record again.
+  useEffect(() => {
+    if (!settingsReady || !female) return undefined;
+    const onSaved = (event: Event) => {
+      const who = (event as CustomEvent<{ patientUuid?: string }>).detail?.patientUuid;
+      if (who === patientUuid) void read();
+    };
+    window.addEventListener(SAVED_EVENT, onSaved);
+    return () => {
+      window.removeEventListener(SAVED_EVENT, onSaved);
+    };
+  }, [settingsReady, female, patientUuid, read]);
 
   // Rule V1: notice a visit started (or ended) while the page is open.
   useEffect(() => {
@@ -261,7 +273,8 @@ export function LabourCare({ patientUuid, patient }: Props) {
             record={record}
             now={now}
             onRecord={() => {
-              setOpen({ kind: 'entry' });
+              // O3's side panel. Pressed again with the form open, it changes nothing.
+              void launchWorkspace2(ENTRY_WORKSPACE, { patientUuid });
             }}
             onPlan={() => {
               setOpen({ kind: 'plan' });
@@ -276,17 +289,6 @@ export function LabourCare({ patientUuid, patient }: Props) {
               setOpen({ kind: 'error', correction });
             }}
           />
-          {open?.kind === 'entry' && (
-            <EntryPanel
-              patientUuid={patientUuid}
-              visit={shown.visit}
-              settings={settings}
-              activeLabourDiagnosedAt={record.start.activeLabourDiagnosedAt}
-              secondStage={record.pushingBeganAt !== undefined && Date.now() >= record.pushingBeganAt}
-              onClose={close}
-              onSaved={saved}
-            />
-          )}
           {open?.kind === 'plan' && (
             <PlanForm
               patientUuid={patientUuid}
