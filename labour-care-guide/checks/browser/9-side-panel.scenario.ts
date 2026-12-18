@@ -410,7 +410,7 @@ test('58. A failed save on another page loses nothing', async ({ page }) => {
   await expect(panel(page).locator('[data-labour-care-save-failed]')).toBeVisible();
   await expect(panel(page)).toBeVisible();
   await expect(fhr(panel(page))).toHaveValue('140');
-  await expect(page).toHaveURL(/\/chart\/Vitals/);
+  await expect(page).toHaveURL(/\/chart\/vitals-and-biometrics(?:[/?#]|$)/);
   expect(await entries(w), 'nothing in the backend').toEqual([]);
 });
 
