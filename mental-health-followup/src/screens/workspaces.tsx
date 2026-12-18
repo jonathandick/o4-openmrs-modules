@@ -251,6 +251,7 @@ export function SessionWorkspace({
                 touch(setItems)(items.map((old, k) => (k === i ? v : old)));
               }}
             />
+            <FieldError name={`item${String(i + 1)}`} reason={problems[`item${String(i + 1)}`]} quiet />
           </div>
         ))}
         {item9Positive && (

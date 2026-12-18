@@ -329,7 +329,7 @@ None so far.
 - `Episode.earlier` is newest first; `cgiWords(kind, value)` takes `'severity'` or `'improvement'` (and `cgiS`, `cgiI`).
 - The backend answers at most 100 encounters at a time ("absolute limit"); the data folder reads page after page.
 - Screens: `docs/screens/` holds one picture of each state (mockups 1 to 8), taken at device scale 2 on the built site against the Docker backend with made-up patients, the clock fixed at 18 Dec 2026.
-- Run by the builder: the module's own tests (`npx vitest run`, 14), `lint:module`, the build, and the screenshots. The checks' results are in the pull request.
+- Run by the builder: the module's own tests (`npx vitest run src`, 14), `lint:module`, the build, the screenshots, and the checks: 122 of 122 pure tests and 28 of 28 browser tests pass against the Docker backend. The first browser run had 27 of 28: scenario 4 expects each unanswered PHQ-9 item named by `[data-mhf-field-error="itemN"]`, which the panel lacked; it was fixed in the module, not in the check.
 
 ## What it leaves out
 
