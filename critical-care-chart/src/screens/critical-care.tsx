@@ -9,7 +9,7 @@ import { launchWorkspace2, useConfig } from '@openmrs/esm-framework';
 import { useTranslation } from 'react-i18next';
 import { closedReason } from '../clinical/admission.ts';
 import type { DictionaryLimits } from '../clinical/entry.ts';
-import { columnOf, fluidDayOf, shiftDay } from '../clinical/time.ts';
+import { columnOf, fluidDayOf, localMinute, shiftDay } from '../clinical/time.ts';
 import {
   activeVisit,
   dictionaryLimits,
@@ -172,7 +172,8 @@ export function CriticalCare({ patientUuid }: Props) {
     wasChart.current = true;
     const box = scroller.current?.querySelector<HTMLElement>('[data-critical-care-scroll]');
     const column = scroller.current?.querySelector<HTMLElement>(`[data-critical-care-column="${columnOf(Date.now())}"]`);
-    if (box && column) box.scrollLeft = Math.max(0, column.offsetLeft - box.clientWidth / 2);
+    // Only as far as the current hour needs to come into view, so the earlier hours stay in sight.
+    if (box && column) box.scrollLeft = Math.max(0, column.offsetLeft + column.offsetWidth + 24 - box.clientWidth);
   }, [state]);
 
   return (
@@ -214,7 +215,7 @@ export function CriticalCare({ patientUuid }: Props) {
         <p>
           {t(
             'notAdmitted',
-            'The critical care chart is kept for a patient admitted in this visit. This visit has no admission. Admit the patient from the ward to begin.',
+            'The critical care chart is for an admitted patient. This visit has no admission. Admit the patient from the ward to begin.',
           )}
         </p>
       )}
@@ -271,13 +272,13 @@ export function CriticalCare({ patientUuid }: Props) {
             </div>
           )}
           <dl className="cc-box cc-header">
-            <div data-critical-care-header-item="startAt" data-value={new Date(chart.startAt).toISOString()}>
+            <div data-critical-care-header-item="startAt" data-value={localMinute(chart.startAt)}>
               <dt>{t('chartStarted', 'Chart started')}</dt>
               <dd>{dayAndClock(chart.startAt)}</dd>
             </div>
             <div
               data-critical-care-header-item="admittedAt"
-              data-value={chart.admission.admittedAt === undefined ? '' : new Date(chart.admission.admittedAt).toISOString()}
+              data-value={chart.admission.admittedAt === undefined ? '' : localMinute(chart.admission.admittedAt)}
             >
               <dt>{t('admitted', 'Admitted')}</dt>
               <dd>{chart.admission.admittedAt === undefined ? '' : dayAndClock(chart.admission.admittedAt)}</dd>
@@ -292,7 +293,7 @@ export function CriticalCare({ patientUuid }: Props) {
             </div>
             <div
               data-critical-care-header-item="lastEntry"
-              data-value={chart.lastEntry === undefined ? '' : new Date(chart.lastEntry.savedAt).toISOString()}
+              data-value={chart.lastEntry === undefined ? '' : localMinute(chart.lastEntry.savedAt)}
               data-recorder={chart.lastEntry?.recorder ?? ''}
             >
               <dt>{t('lastEntry', 'Last entry')}</dt>
@@ -302,7 +303,7 @@ export function CriticalCare({ patientUuid }: Props) {
                   : `${clock(chart.lastEntry.savedAt)}, ${chart.lastEntry.recorder}`}
               </dd>
             </div>
-            <div data-critical-care-header-item="now" data-value={new Date(now).toISOString()}>
+            <div data-critical-care-header-item="now" data-value={localMinute(now)}>
               <dt>{t('now', 'Now')}</dt>
               <dd>{clock(now)}</dd>
             </div>

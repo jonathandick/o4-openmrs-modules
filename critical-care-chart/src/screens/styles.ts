@@ -13,14 +13,15 @@ export const styles = `
 .cc-bar .cc-spacer { flex: 1; }
 .cc-day { font-weight: 600; }
 .cc-scroll { overflow-x: auto; max-width: 100%; }
-.cc-grid { border-collapse: collapse; background: #fff; font-size: 0.875rem; }
-.cc-grid th, .cc-grid td { border: 1px solid #e0e0e0; padding: 0.25rem 0.5rem; text-align: center; min-width: 4rem; height: 2.25rem; white-space: nowrap; vertical-align: middle; }
+.cc-grid { border-collapse: separate; border-spacing: 0; background: #fff; font-size: 0.875rem; border-top: 1px solid #e0e0e0; border-left: 1px solid #e0e0e0; }
+.cc-grid th, .cc-grid td { border: 0; border-right: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; padding: 0.25rem 0.5rem; text-align: center; min-width: 4rem; height: 2.25rem; white-space: nowrap; vertical-align: middle; }
 .cc-grid th, .cc-grid td { box-sizing: border-box; }
 .cc-grid th[scope="row"], .cc-grid .cc-corner { text-align: left; font-weight: 400; width: 14rem; min-width: 14rem; max-width: 14rem; position: sticky; left: 0; background: #fff; z-index: 2; }
 .cc-grid .cc-range, .cc-grid .cc-range-head { position: sticky; left: 14rem; width: 7rem; min-width: 7rem; max-width: 7rem; background: #fff; z-index: 2; }
 .cc-grid thead .cc-corner, .cc-grid thead .cc-range-head { background: #f4f4f4; }
 .cc-grid thead th { background: #f4f4f4; font-weight: 600; }
-.cc-grid .cc-section th { background: #e0e0e0; text-align: left; font-weight: 600; position: sticky; left: 0; z-index: 2; }
+.cc-grid .cc-section th { background: #e0e0e0; text-align: left; font-weight: 600; }
+.cc-section-name { position: sticky; left: 0.5rem; display: inline-block; }
 .cc-grid .cc-range { color: #525252; font-size: 0.8125rem; }
 .cc-grid tr[data-worked-out="true"] th { font-style: italic; }
 .cc-grid td[data-current="true"], .cc-grid th[data-current="true"] { background-color: #edf5ff; }

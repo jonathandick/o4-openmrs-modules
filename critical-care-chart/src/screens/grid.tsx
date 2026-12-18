@@ -4,12 +4,12 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { SUPPORT_NAMES, lineOf, outOfRange } from '../clinical/rows-table.ts';
-import { columnOf, dayColumns } from '../clinical/time.ts';
+import { columnOf, dayColumns, localMinute } from '../clinical/time.ts';
 import {
   fluidLines,
   meanArterialPressure,
   signed,
-  urinePerKgPerHour,
+  urinePerKgDetail,
 } from '../clinical/worked-out.ts';
 import type { ChartObs } from '../data/critical-care.ts';
 import { GROUPS, rowLabel } from './rows.ts';
@@ -52,7 +52,7 @@ export function Grid({ observations, dayStart, weightKg, startAt, now, fluidDayS
     const line = lineOf(key);
     if (line === undefined) return '';
     if (line.printed === 'none') return t('printedNone', 'none');
-    if (line.printed === 'see below') return t('printedSeeBelow', 'see below');
+    if (line.printed === 'see row 17') return t('printedSeeRow17', 'see row 17');
     return line.printed;
   };
 
@@ -77,7 +77,7 @@ export function Grid({ observations, dayStart, weightKg, startAt, now, fluidDayS
         className="cc-value"
         data-critical-care-value={String(o.value)}
         data-out-of-range={out ? 'true' : 'false'}
-        data-time={new Date(o.time).toISOString()}
+        data-time={localMinute(o.time)}
         {...(o.notARowValue ? { 'data-not-a-row-value': 'true' } : {})}
         title={o.key === 'respiratorySupport' && SUPPORT_NAMES[String(o.value)] ? SUPPORT_NAMES[String(o.value)] : undefined}
       >
@@ -95,14 +95,14 @@ export function Grid({ observations, dayStart, weightKg, startAt, now, fluidDayS
       const maps = mapsIn(column);
       const any = maps.some((m) => outOfRange('map', m.value));
       return (
-        <td key={column} {...base} {...current} data-value={maps.map((m) => String(m.value)).join(' ')} {...(any ? { 'data-has-out': 'true' } : {})}>
+        <td key={column} {...base} {...current} data-value={maps.map((m) => String(m.value)).join(' ')} {...(any ? { 'data-has-out': 'true' } : {})} data-out-of-range={any ? 'true' : 'false'}>
           {maps.map((m) => (
             <span
               key={m.time}
               className="cc-value"
               data-critical-care-value={String(m.value)}
               data-out-of-range={outOfRange('map', m.value) ? 'true' : 'false'}
-              data-time={new Date(m.time).toISOString()}
+              data-time={localMinute(m.time)}
             >
               {m.value}
             </span>
@@ -115,7 +115,7 @@ export function Grid({ observations, dayStart, weightKg, startAt, now, fluidDayS
       if (f === undefined) return <td key={column} {...base} {...current} />;
       if (key === 'urinePerKg') {
         if (f.urine === undefined) return <td key={column} {...base} {...current} />;
-        const u = urinePerKgPerHour(f.urine, weightKg);
+        const u = urinePerKgDetail(f.urine, weightKg);
         if (u === undefined) {
           return (
             <td key={column} {...base} {...current}>
@@ -127,7 +127,7 @@ export function Grid({ observations, dayStart, weightKg, startAt, now, fluidDayS
         }
         const out = outOfRange('urinePerKg', u.exact);
         return (
-          <td key={column} {...base} {...current} data-value={u.text} {...(out ? { 'data-has-out': 'true' } : {})}>
+          <td key={column} {...base} {...current} data-value={u.text} {...(out ? { 'data-has-out': 'true' } : {})} data-out-of-range={out ? 'true' : 'false'}>
             <span className="cc-value" data-critical-care-value={u.text} data-out-of-range={out ? 'true' : 'false'}>
               {u.text}
             </span>
@@ -174,7 +174,9 @@ export function Grid({ observations, dayStart, weightKg, startAt, now, fluidDayS
           {GROUPS.map((group) => (
             <React.Fragment key={group.group}>
               <tr className="cc-section">
-                <th colSpan={columns.length + 2}>{t(group.heading[0], group.heading[1])}</th>
+                <th colSpan={columns.length + 2}>
+                  <span className="cc-section-name">{t(group.heading[0], group.heading[1])}</span>
+                </th>
               </tr>
               {group.rows.map((row) => {
                 const line = lineOf(

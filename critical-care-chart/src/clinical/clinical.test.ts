@@ -5,7 +5,7 @@ import { codeOfAnswer, CODED_ROWS } from './answers.ts';
 import { readNumber, refuseStart, refuseTime } from './entry.ts';
 import { outOfRange, ROWS_TABLE } from './rows-table.ts';
 import { columnOf, dayColumns, fluidDayOf, shiftDay } from './time.ts';
-import { fluidLines, meanArterialPressure, signed, urinePerKgPerHour } from './worked-out.ts';
+import { fluidLines, meanArterialPressure, signed, urinePerKgDetail } from './worked-out.ts';
 
 const at = (text: string) => new Date(text).getTime();
 
@@ -51,16 +51,16 @@ describe('MAP and urine per kg', () => {
     assert.equal(meanArterialPressure(104, 60), 75);
   });
   it('works out urine per kg, rounded down for display and compared before rounding', () => {
-    assert.equal(urinePerKgPerHour(30, 80)?.text, '0.37');
-    assert.equal(outOfRange('urinePerKg', urinePerKgPerHour(30, 80)?.exact ?? 9), true);
-    assert.equal(urinePerKgPerHour(40, 80)?.text, '0.50');
-    assert.equal(outOfRange('urinePerKg', urinePerKgPerHour(40, 80)?.exact ?? 0), false);
+    assert.equal(urinePerKgDetail(30, 80)?.text, '0.37');
+    assert.equal(outOfRange('urinePerKg', urinePerKgDetail(30, 80)?.exact ?? 9), true);
+    assert.equal(urinePerKgDetail(40, 80)?.text, '0.50');
+    assert.equal(outOfRange('urinePerKg', urinePerKgDetail(40, 80)?.exact ?? 0), false);
     // 39.9 mL is 0.49875: shown 0.49, and it is under 0.5.
-    assert.equal(urinePerKgPerHour(39.9, 80)?.text, '0.49');
+    assert.equal(urinePerKgDetail(39.9, 80)?.text, '0.49');
   });
   it('is not worked out with no weight', () => {
-    assert.equal(urinePerKgPerHour(30, undefined), undefined);
-    assert.equal(urinePerKgPerHour(30, 0), undefined);
+    assert.equal(urinePerKgDetail(30, undefined), undefined);
+    assert.equal(urinePerKgDetail(30, 0), undefined);
   });
 });
 
@@ -128,7 +128,7 @@ describe('the fluid lines (scenario 11)', () => {
     );
     const urine = lines.get('2026-12-18T11:00')?.urine;
     assert.equal(urine, 40);
-    assert.equal(urinePerKgPerHour(urine ?? 0, 80)?.text, '0.50');
+    assert.equal(urinePerKgDetail(urine ?? 0, 80)?.text, '0.50');
   });
   it('writes signs', () => {
     assert.equal(signed(100), '+100');

@@ -1,5 +1,5 @@
 // The worked-out values (rows 4 and 17 to 21). None is ever saved.
-import { columnOf, dayColumns, fluidDayOf } from './time.ts';
+import { columnOf, dayColumns, fluidDayOf, localMinute } from './time.ts';
 
 /**
  * MAP (row 4): (systolic + 2 × diastolic) ÷ 3, rounded to the nearest whole number, halves up.
@@ -22,12 +22,17 @@ export interface UrinePerKg {
  * Row 17: the clock hour's urine ÷ the chart's weight, shown rounded down to two decimals.
  * Undefined when there is no weight to work it out with.
  */
-export function urinePerKgPerHour(urineMl: number, weightKg: number | undefined): UrinePerKg | undefined {
+export function urinePerKgDetail(urineMl: number, weightKg: number | undefined): UrinePerKg | undefined {
   if (weightKg === undefined || !(weightKg > 0)) return undefined;
   const exact = urineMl / weightKg;
   // The small amount added keeps an exact 0.50 from falling to 0.49 in floating point.
   const shown = Math.floor(exact * 100 + 1e-9) / 100;
   return { exact, shown, text: shown.toFixed(2) };
+}
+
+/** Row 17 as a number: rounded down to two decimals; undefined with no weight. */
+export function urinePerKgPerHour(urineMl: number, weightKg?: number | null): number | undefined {
+  return urinePerKgDetail(urineMl, weightKg ?? undefined)?.shown;
 }
 
 /** What `fluidLines` reads: a volume, by the row's key, with its time of observation. */
@@ -57,8 +62,9 @@ const OUT_KEYS = ['urineOutput', 'fluidOutOther'];
  */
 export function fluidLines(
   observations: readonly FluidObservation[],
-  dayStart: string,
+  dayStartAt: string | number,
 ): Map<string, FluidColumn> {
+  const dayStart = typeof dayStartAt === 'number' ? localMinute(dayStartAt) : dayStartAt;
   const columns = dayColumns(dayStart);
   const inDay = (time: number) => fluidDayOf(time, dayStart.slice(11)) === dayStart;
   const sum = (column: string, keys: string[]) =>

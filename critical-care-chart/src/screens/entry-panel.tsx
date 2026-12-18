@@ -5,7 +5,7 @@
 // row's range is marked as it is typed, never refused (spec: Out of range); a value the site's
 // dictionary or the module's limits refuse is refused as it is typed, with the reason (D3). A
 // failed save leaves the form as it was (P8); a chart closed meanwhile saves nothing (P9).
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useConfig, Workspace2 } from '@openmrs/esm-framework';
 import { useTranslation } from 'react-i18next';
 import { closedReason } from '../clinical/admission.ts';
@@ -58,8 +58,13 @@ export function EntryWorkspace({ workspaceProps, closeWorkspace }: WorkspaceProp
   const patientUuid = workspaceProps?.patientUuid ?? '';
   const [context, setContext] = useState<Context | 'loading' | 'closed' | 'failed'>('loading');
   const [touched, setTouched] = useState(false);
+  // The chart is read once, when the form opens. A later change (a discharge, say) must not take the
+  // form away from under what was typed (P9): it is found out on "Save".
+  const settingsNow = useRef(settings);
+  settingsNow.current = settings;
 
   useEffect(() => {
+    const settings = settingsNow.current;
     let current = true;
     void (async () => {
       try {
@@ -80,7 +85,7 @@ export function EntryWorkspace({ workspaceProps, closeWorkspace }: WorkspaceProp
     return () => {
       current = false;
     };
-  }, [patientUuid, settings]);
+  }, [patientUuid]);
 
   return (
     <Workspace2 title={t('recordObservations', 'Record observations')} hasUnsavedChanges={touched}>

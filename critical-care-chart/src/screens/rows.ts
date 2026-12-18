@@ -14,12 +14,13 @@ export const GROUPS: readonly { group: Group; heading: [string, string]; rows: n
 /** The row's label in the grid, with its unit, [id, English]. */
 export const rowName = (key: string): [string, string] => {
   const line = ROWS_TABLE.find((l) => l.key === key);
-  return [`row_${key}`, line?.label ?? key];
+  return [`row_${key}`, line?.short ?? line?.label ?? key];
 };
 
 /** The grid's label for a row, English as the spec writes it, e.g. "Heart rate (/min)". */
 export const rowLabel = (key: string): string => {
   const line = ROWS_TABLE.find((l) => l.key === key);
   if (line === undefined) return key;
-  return line.unit === '' ? line.label : `${line.label} (${line.unit})`;
+  const name = line.short ?? line.label;
+  return line.symbol === '' ? name : `${name} (${line.symbol})`;
 };

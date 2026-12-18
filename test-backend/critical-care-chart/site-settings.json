@@ -4,6 +4,7 @@
     "admissionEncounterTypeUuid": "e22e39fd-7db2-45e7-80f1-60fa0d5a4378",
     "dischargeEncounterTypeUuid": "181820aa-88c9-479b-9077-af92f5364329",
     "fluidDayStartsAt": "07:00",
+    "encounterRoleUuid": "a0b03050-c99b-11e0-9572-0800200c9a66",
     "concepts": {
       "heartRate": "5087AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
       "systolicBp": "5085AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
