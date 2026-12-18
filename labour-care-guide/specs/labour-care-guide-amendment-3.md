@@ -280,6 +280,14 @@ Each change stands only when this amendment is approved. The checks session chan
 
 ## Three questions for the project owner
 
+**All three answered by the project owner on 18 Dec 2026, each as recommended:**
+
+1. Fetal heart rate stays under CIEL 1440, with its limits of 40 to 250.
+2. "Clear" amniotic fluid is CIEL 1115 "Normal".
+3. Risk factors stay free text, under a concept of the module's own with a related mapping to CIEL 160079.
+
+The scenarios are not yet approved. The questions as they were put are kept below.
+
 ### 1. A fetal heart rate under 40 cannot be saved under the community dictionary's concept. Keep that concept?
 
 CIEL 1440 "Fetal heart rate" accepts 40 to 250, and the backend refuses anything else. The approved spec lets the form take 0 to 300 and says the module never refuses a value because it is alarming.
