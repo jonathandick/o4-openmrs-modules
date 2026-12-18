@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mental health follow-up mockups</title>
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--ink:#161616;--soft:#525252;--line:#c6c6c6;--head:#e8e8e8;--red:#da1e28;--tint:#fff1f1;--blue:#0f62fe;--note:#edf5ff;--green:#198038;--gtint:#defbe6;--amber:#8e6a00;--atint:#fcf4d6;--grey:#6f6f6f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}}
+:root[data-theme="dark"]{--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 4px}
+p.lead,p.what{color:var(--soft);margin:4px 0 14px;max-width:72ch}
+.shot{background:var(--card);border:1px solid var(--line);display:flex;min-height:200px;overflow-x:auto}
+.nav{width:170px;flex:none;border-right:1px solid var(--line);padding:10px 0;font-size:14px;background:var(--bg)}
+.nav div{padding:6px 14px;color:var(--soft)}.nav .on{background:var(--card);color:var(--ink);font-weight:600;border-left:3px solid var(--blue)}
+.area{flex:1;padding:16px 18px;min-width:560px}
+.banner{font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.top h3{margin:0;font-size:20px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:12px;font-weight:600}
+.tag.g{background:var(--gtint);color:var(--green)}.tag.r{background:var(--tint);color:var(--red)}.tag.a{background:var(--atint);color:var(--amber)}.tag.n{background:var(--head);color:var(--soft)}
+.btn{display:inline-block;padding:8px 14px;background:var(--head);font-size:14px}.btn.pri{background:var(--blue);color:#fff}.btn.ghost{background:none;border:1px solid var(--line)}
+.notice{border-left:4px solid var(--red);background:var(--tint);padding:8px 12px;margin:0 0 12px;font-size:14px}
+.notice.a{border-color:var(--amber);background:var(--atint)}.notice.i{border-color:var(--blue);background:var(--note)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.cell{padding:9px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.cell:nth-child(2n){border-right:0}
+.cell label{display:block;font-size:12px;color:var(--soft)}
+.cell .v{font-weight:600}.cell .d{font-size:13px;color:var(--soft)}
+.none{color:var(--grey);font-style:italic;font-weight:400}
+.red{color:var(--red)}.amber{color:var(--amber)}
+h4{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:var(--head);font-weight:600}
+.panel{width:360px;flex:none;border-left:1px solid var(--line);background:var(--card)}
+.panel header{background:var(--head);padding:10px 14px;font-weight:600;display:flex;justify-content:space-between}
+.panel .body{padding:14px}
+.f{margin:0 0 14px}.f label{display:block;font-size:13px;color:var(--soft);margin-bottom:3px}
+.box{border:1px solid var(--line);border-bottom:2px solid var(--soft);padding:7px 10px;background:var(--bg);display:flex;justify-content:space-between}
+.box.err{border-color:var(--red)}
+.hint{color:var(--soft);font-size:13px;margin-top:3px}.errt{color:var(--red);font-size:13px;margin-top:3px}
+.btns{display:flex;margin-top:16px}.btns .btn{flex:1;padding:11px 14px}.off{opacity:.45}
+.dim{opacity:.5}
+ul.miss{margin:6px 0 0;padding-left:20px;font-family:ui-monospace,monospace;font-size:13px}
+.radio{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}.radio span::before{content:"○ ";color:var(--soft)}.radio span.sel::before{content:"◉ ";color:var(--blue)}.radio span.sel{font-weight:600}
+.check::before{content:"☑ ";color:var(--blue)}.check.no::before{content:"☐ ";color:var(--soft)}
+.sec{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);border-bottom:1px solid var(--line);margin:16px 0 10px;padding-bottom:3px}
+.final{border:1px solid var(--line);padding:9px 12px;background:var(--bg)}
+.panel{width:380px}
+a{color:var(--blue)}
+.mock{display:inline-block;font-size:12px;padding:1px 8px;border:1px dashed var(--amber);color:var(--amber)}
+.chart{border:1px solid var(--line);padding:8px 8px 2px;margin:0 0 6px;background:var(--card)}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font:11px "IBM Plex Sans",system-ui,sans-serif;fill:var(--soft)}
+.chart .val{fill:var(--ink);font-weight:600;font-size:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--line);margin:0 0 12px}
+.row2 .cell{border-bottom:0}.row2 .cell:nth-child(2n){border-right:1px solid var(--line)}.row2 .cell:last-child{border-right:0}
+.items{font-size:13px}.items .q{margin:0 0 8px}.items .q b{font-weight:600}.items .radio{gap:10px;font-size:13px}
+.score{border:1px solid var(--line);padding:9px 12px;background:var(--bg)}
+td.red,span.red{font-weight:600}
+.area.dim{min-width:0}
+</style>
+
+</head>
+<body>
+<main>
+<h1>Mental health follow-up: mockups</h1>
+<p class="lead">Demonstration. Drawn before anything is built. Every person, date, answer and score is made up and belongs to no one. The chart around the page is a rough stand-in for O3's patient chart. "Today" in every picture is 18 Dec 2026.</p>
+<h2>1. No episode</h2>
+<p class="what">No mental health encounter is recorded for this patient. The page says so; the one action is "Start an episode", which opens the baseline assessment.</p>
+<div class="shot" id="shot1" data-file="1-no-episode.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Medications</div><div>Conditions</div><div class="on">Mental health</div><div>Visits</div></div><div class="area"><div class="banner">Demo Patient-MH (made up) · F · 36 y · OpenMRS ID 100MHF</div>
+<div class="top"><h3>Mental health</h3><span class="btn pri">Start an episode</span></div>
+<div class="notice i" data-mhf-status><b>No mental health follow-up recorded.</b></div>
+<h4>Sessions</h4><p class="none">No session has been recorded for this patient.</p></div>
+</div>
+<h2>2. An open episode, improving</h2>
+<p class="what">The episode opened with the baseline assessment on 20 Nov 2026. Three scored sessions: the PHQ-9 total over time, its change since the baseline, the latest clinician ratings, the latest plan and the next session. 7 is at most half of the baseline 16, so "Response".</p>
+<div class="shot" id="shot2" data-file="2-open-episode.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Medications</div><div>Conditions</div><div class="on">Mental health</div><div>Visits</div></div><div class="area"><div class="banner">Demo Patient-MH (made up) · F · 36 y · OpenMRS ID 100MHF</div>
+<div class="top"><h3>Mental health</h3><span><span class="btn ghost">Close the episode</span> <span class="btn pri">Record a session</span></span></div>
+<div class="notice i"><span class="tag n">Episode open</span> &nbsp;since 20 Nov 2026 · 3 sessions · next session <b>8 Jan 2027</b></div>
+<div class="row2"><div class="cell"><label>PHQ-9, latest (18 Dec 2026)</label><div class="v">7 · Mild</div><div class="d">Baseline 16 · Moderately severe</div></div>
+<div class="cell"><label>Change since baseline</label><div class="v">−9 (−56%) <span class="tag g">Response</span></div><div class="d">Response: at most half the baseline</div></div>
+<div class="cell"><label>Clinician's impression, latest</label><div class="v">CGI-S 3 · Mildly ill</div><div class="d">CGI-I 2 · Much improved</div></div></div>
+<h4>PHQ-9 over time</h4>
+<div class="chart" data-mhf-chart><svg viewBox="0 0 620 190" role="img" aria-label="PHQ-9 score by session"><line x1="40" x2="528" y1="166.0" y2="166.0" stroke="var(--line)" stroke-width="1"/><text x="32" y="170.0" text-anchor="end">0</text><line x1="40" x2="528" y1="137.5" y2="137.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="141.5" text-anchor="end">5</text><line x1="40" x2="528" y1="109.0" y2="109.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="113.0" text-anchor="end">10</text><line x1="40" x2="528" y1="80.4" y2="80.4" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="84.4" text-anchor="end">15</text><line x1="40" x2="528" y1="51.9" y2="51.9" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="55.9" text-anchor="end">20</text><line x1="40" x2="528" y1="12.0" y2="12.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="16.0" text-anchor="end">27</text><text x="536" y="155.7">None–minimal</text><text x="536" y="127.2">Mild</text><text x="536" y="98.7">Moderate</text><text x="536" y="70.2">Mod. severe</text><text x="536" y="36.0">Severe</text><path d="M70.0,74.7 L284.0,97.6 L498.0,126.1" fill="none" stroke="var(--blue)" stroke-width="2"/><circle cx="70.0" cy="74.7" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/><text class="val" x="70.0" y="64.7" text-anchor="middle">16</text><text x="70.0" y="182" text-anchor="middle">20 Nov</text><circle cx="284.0" cy="97.6" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/><text class="val" x="284.0" y="87.6" text-anchor="middle">12</text><text x="284.0" y="182" text-anchor="middle">4 Dec</text><circle cx="498.0" cy="126.1" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/><text class="val" x="498.0" y="116.1" text-anchor="middle">7</text><text x="498.0" y="182" text-anchor="middle">18 Dec</text></svg></div><p class="hint">PHQ-9 total at each scored session of this episode (0 to 27). Bands: Kroenke and others, 2001; not verified by the project owner.</p>
+<h4>Plan (18 Dec 2026)</h4><p style="margin:0 0 8px">Continue weekly problem-solving sessions; review the sleep diary next time.</p>
+<h4>Sessions</h4>
+<table data-mhf-sessions><tr><th>Date</th><th>Session</th><th>PHQ-9</th><th>Severity</th><th>Item 9</th><th>Suicide risk</th><th>CGI-S</th><th>CGI-I</th><th>Next session</th></tr>
+<tr><td>18 Dec 2026, 10:20</td><td>Follow-up</td><td><b>7</b></td><td>Mild</td><td>Not at all</td><td>None</td><td>3</td><td>2</td><td>8 Jan 2027</td></tr>
+<tr><td>4 Dec 2026, 11:05</td><td>Follow-up</td><td><b>12</b></td><td>Moderate</td><td>Not at all</td><td>None</td><td>4</td><td>3</td><td>18 Dec 2026</td></tr>
+<tr><td>20 Nov 2026, 09:40</td><td>Baseline</td><td><b>16</b></td><td>Moderately severe</td><td class="red">Several days</td><td class="red">Suicidal thoughts</td><td>4</td><td class="none">—</td><td>4 Dec 2026</td></tr>
+</table></div>
+</div>
+<h2>3. Suicide risk to review; next session overdue</h2>
+<p class="what">At the latest session item 9 was answered "Several days" and suicidal thoughts were recorded, so a red notice stays at the top until a later session records item 9 "Not at all" and no evidence of suicide risk. The next session was planned for 15 Dec 2026 and nothing has been recorded since: amber. The page alerts no one and sets no flag.</p>
+<div class="shot" id="shot3" data-file="3-risk-overdue.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Medications</div><div>Conditions</div><div class="on">Mental health</div><div>Visits</div></div><div class="area"><div class="banner">Demo Patient-MH (made up) · F · 36 y · OpenMRS ID 100MHF</div>
+<div class="top"><h3>Mental health</h3><span><span class="btn ghost">Close the episode</span> <span class="btn pri">Record a session</span></span></div>
+<div class="notice" data-mhf-risk><b>Suicide risk to review.</b> At the latest session (11 Dec 2026): item 9 "Several days"; suicide risk: suicidal thoughts. Ask about it at every contact and follow the site's suicide risk protocol.</div>
+<div class="notice a"><b>Next session overdue.</b> It was planned for 15 Dec 2026; no session has been recorded since.</div>
+<div class="notice i"><span class="tag n">Episode open</span> &nbsp;since 13 Nov 2026 · 3 sessions</div>
+<div class="row2"><div class="cell"><label>PHQ-9, latest (11 Dec 2026)</label><div class="v">17 · Moderately severe</div><div class="d">Baseline 18 · Moderately severe</div></div>
+<div class="cell"><label>Change since baseline</label><div class="v">−1 (−6%)</div><div class="d"></div></div>
+<div class="cell"><label>Clinician's impression, latest</label><div class="v">CGI-S 5 · Markedly ill</div><div class="d">CGI-I 4 · No change</div></div></div>
+<h4>PHQ-9 over time</h4><div class="chart" data-mhf-chart><svg viewBox="0 0 620 190" role="img" aria-label="PHQ-9 score by session"><line x1="40" x2="528" y1="166.0" y2="166.0" stroke="var(--line)" stroke-width="1"/><text x="32" y="170.0" text-anchor="end">0</text><line x1="40" x2="528" y1="137.5" y2="137.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="141.5" text-anchor="end">5</text><line x1="40" x2="528" y1="109.0" y2="109.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="113.0" text-anchor="end">10</text><line x1="40" x2="528" y1="80.4" y2="80.4" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="84.4" text-anchor="end">15</text><line x1="40" x2="528" y1="51.9" y2="51.9" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="55.9" text-anchor="end">20</text><line x1="40" x2="528" y1="12.0" y2="12.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="16.0" text-anchor="end">27</text><text x="536" y="155.7">None–minimal</text><text x="536" y="127.2">Mild</text><text x="536" y="98.7">Moderate</text><text x="536" y="70.2">Mod. severe</text><text x="536" y="36.0">Severe</text><path d="M70.0,63.3 L284.0,80.4 L498.0,69.0" fill="none" stroke="var(--blue)" stroke-width="2"/><circle cx="70.0" cy="63.3" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/><text class="val" x="70.0" y="53.3" text-anchor="middle">18</text><text x="70.0" y="182" text-anchor="middle">13 Nov</text><circle cx="284.0" cy="80.4" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/><text class="val" x="284.0" y="70.4" text-anchor="middle">15</text><text x="284.0" y="182" text-anchor="middle">27 Nov</text><circle cx="498.0" cy="69.0" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/><text class="val" x="498.0" y="59.0" text-anchor="middle">17</text><text x="498.0" y="182" text-anchor="middle">11 Dec</text></svg></div><p class="hint">PHQ-9 total at each scored session of this episode (0 to 27). Bands: Kroenke and others, 2001; not verified by the project owner.</p>
+<h4>Sessions</h4>
+<table data-mhf-sessions><tr><th>Date</th><th>Session</th><th>PHQ-9</th><th>Severity</th><th>Item 9</th><th>Suicide risk</th><th>CGI-S</th><th>CGI-I</th><th>Next session</th></tr>
+<tr><td>11 Dec 2026, 14:30</td><td>Follow-up</td><td><b>17</b></td><td>Moderately severe</td><td class="red">Several days</td><td class="red">Suicidal thoughts</td><td>5</td><td>4</td><td class="amber">15 Dec 2026</td></tr>
+<tr><td>27 Nov 2026, 10:00</td><td>Follow-up</td><td><b>15</b></td><td>Moderately severe</td><td>Not at all</td><td>None</td><td>4</td><td>3</td><td>11 Dec 2026</td></tr>
+<tr><td>13 Nov 2026, 09:15</td><td>Baseline</td><td><b>18</b></td><td>Moderately severe</td><td>Not at all</td><td>None</td><td>5</td><td class="none">—</td><td>27 Nov 2026</td></tr>
+</table></div>
+</div>
+<h2>4. Recording a session: item 9 answered above "Not at all"</h2>
+<p class="what">"Record a session" opens the chart's side panel. The nine PHQ-9 items, the total worked out (never typed) once all nine are answered, with its band; the question on suicide risk, asked at every session; the clinician's ratings; the plan; the next session. As soon as item 9 is answered anything but "Not at all", a red notice appears in the panel. It does not block saving.</p>
+<div class="shot" id="shot4" data-file="4-record-session.png">
+<div class="area dim"><div class="top"><h3>Mental health</h3><span class="btn pri">Record a session</span></div>
+<div class="notice i"><span class="tag n">Episode open</span> &nbsp;since 13 Nov 2026</div></div>
+<div class="panel" style="width:470px"><header><span>Record a session</span><span>✕</span></header><div class="body">
+<div class="f"><label>Date of session</label><div class="box"><span>18 Dec 2026</span><span>📅</span></div></div>
+<div class="sec">PHQ-9: over the last two weeks, how often has the patient been bothered by…</div>
+<div class="items"><div class="q"><b>1.</b> Little interest or pleasure in doing things<div class="radio"><span class="">Not at all (0)</span><span class="">Several days (1)</span><span class="sel">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>2.</b> Feeling down, depressed, or hopeless<div class="radio"><span class="">Not at all (0)</span><span class="">Several days (1)</span><span class="sel">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>3.</b> Trouble falling or staying asleep, or sleeping too much<div class="radio"><span class="">Not at all (0)</span><span class="">Several days (1)</span><span class="sel">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>4.</b> Feeling tired or having little energy<div class="radio"><span class="">Not at all (0)</span><span class="sel">Several days (1)</span><span class="">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>5.</b> Poor appetite or overeating<div class="radio"><span class="">Not at all (0)</span><span class="sel">Several days (1)</span><span class="">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>6.</b> Feeling bad about yourself, or that you are a failure or have let yourself or your family down<div class="radio"><span class="">Not at all (0)</span><span class="">Several days (1)</span><span class="sel">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>7.</b> Trouble concentrating on things<div class="radio"><span class="">Not at all (0)</span><span class="sel">Several days (1)</span><span class="">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>8.</b> Moving or speaking slowly, or being fidgety or restless<div class="radio"><span class="">Not at all (0)</span><span class="sel">Several days (1)</span><span class="">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>9.</b> Thoughts that you would be better off dead, or of hurting yourself in some way<div class="radio"><span class="">Not at all (0)</span><span class="sel">Several days (1)</span><span class="">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div></div>
+<div class="notice" data-mhf-item9-notice><b>Item 9 is above "Not at all".</b> Before the patient leaves, ask directly about thoughts, plans and acts of self-harm, and follow the site's suicide risk protocol. Record what you find below.</div>
+<div class="f"><label>PHQ-9 total (worked out)</label><div class="score"><b>13</b> · <span class="tag a">Moderate</span> <span class="hint">10 to 14</span></div></div>
+<div class="sec">Suicide risk</div>
+<div class="f"><label>Evidence of suicide risk</label><div class="radio"><span>None</span><span class="sel">Suicidal thoughts</span><span>Suicidal behaviour</span></div></div>
+<div class="sec">Clinician's impression</div>
+<div class="f"><label>CGI-S: how ill is the patient now?</label><div class="box"><span>5 · Markedly ill</span><span>▾</span></div></div>
+<div class="f"><label>CGI-I: compared with the start of this episode</label><div class="box"><span>4 · No change</span><span>▾</span></div></div>
+<div class="sec">Plan</div>
+<div class="f"><label>Plan (optional)</label><div class="box" style="height:52px"><span>Safety plan reviewed; session in one week.</span><span></span></div></div>
+<div class="f"><label>Next session (optional)</label><div class="box"><span>23 Dec 2026</span><span>📅</span></div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri">Save</span></div>
+</div></div>
+</div>
+<h2>5. Starting an episode: not finished, a date refused</h2>
+<p class="what">"Start an episode" opens the same panel as the baseline assessment: no CGI-I (there is nothing yet to compare with). No total is shown until all nine items are answered; Save is off and the panel names what is missing. A date of session in the future is refused, as is a next session on or before the session.</p>
+<div class="shot" id="shot5" data-file="5-start-incomplete.png">
+<div class="area dim"><div class="top"><h3>Mental health</h3><span class="btn pri">Start an episode</span></div>
+<div class="notice i"><b>No mental health follow-up recorded.</b></div></div>
+<div class="panel" style="width:470px"><header><span>Start an episode: baseline assessment</span><span>✕</span></header><div class="body">
+<div class="f"><label>Date of session</label><div class="box err"><span>19 Dec 2026</span><span>📅</span></div><div class="errt">The date cannot be in the future.</div></div>
+<div class="sec">PHQ-9: over the last two weeks, how often has the patient been bothered by…</div>
+<div class="items"><div class="q"><b>1.</b> Little interest or pleasure in doing things<div class="radio"><span class="">Not at all (0)</span><span class="sel">Several days (1)</span><span class="">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>2.</b> Feeling down, depressed, or hopeless<div class="radio"><span class="">Not at all (0)</span><span class="">Several days (1)</span><span class="sel">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>3.</b> Trouble falling or staying asleep, or sleeping too much<div class="radio"><span class="">Not at all (0)</span><span class="sel">Several days (1)</span><span class="">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>4.</b> Feeling tired or having little energy<div class="radio"><span class="">Not at all (0)</span><span class="">Several days (1)</span><span class="sel">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>5.</b> Poor appetite or overeating<div class="radio"><span class="">Not at all (0)</span><span class="">Several days (1)</span><span class="">More than half the days (2)</span><span class="">Nearly every day (3)</span></div><div class="errt">Not answered</div></div><div class="q"><b>6.</b> Feeling bad about yourself, or that you are a failure or have let yourself or your family down<div class="radio"><span class="">Not at all (0)</span><span class="sel">Several days (1)</span><span class="">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>7.</b> Trouble concentrating on things<div class="radio"><span class="sel">Not at all (0)</span><span class="">Several days (1)</span><span class="">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>8.</b> Moving or speaking slowly, or being fidgety or restless<div class="radio"><span class="sel">Not at all (0)</span><span class="">Several days (1)</span><span class="">More than half the days (2)</span><span class="">Nearly every day (3)</span></div></div><div class="q"><b>9.</b> Thoughts that you would be better off dead, or of hurting yourself in some way<div class="radio"><span class="">Not at all (0)</span><span class="">Several days (1)</span><span class="">More than half the days (2)</span><span class="">Nearly every day (3)</span></div><div class="errt">Not answered</div></div></div>
+<div class="f"><label>PHQ-9 total (worked out)</label><div class="score"><span class="none">Shown when all nine items are answered (7 of 9).</span></div></div>
+<div class="sec">Suicide risk</div>
+<div class="f"><label>Evidence of suicide risk</label><div class="radio"><span>None</span><span>Suicidal thoughts</span><span>Suicidal behaviour</span></div><div class="errt">Required</div></div>
+<div class="sec">Clinician's impression</div>
+<div class="f"><label>CGI-S: how ill is the patient now?</label><div class="box"><span>Not assessed</span><span>▾</span></div></div>
+<div class="sec">Plan</div>
+<div class="f"><label>Plan (optional)</label><div class="box" style="height:40px"><span></span><span></span></div></div>
+<div class="f"><label>Next session (optional)</label><div class="box err"><span>19 Dec 2026</span><span>📅</span></div><div class="errt">The next session must be after the date of this session.</div></div>
+<p class="errt">Not saved yet: date of session; items 5 and 9; evidence of suicide risk; next session.</p>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri off">Save</span></div>
+</div></div>
+</div>
+<h2>6. Closing the episode</h2>
+<p class="what">"Close the episode" opens a short panel: the date, the reason from the site's list and an optional note. It shows the latest scores for reference; it does not ask for them again.</p>
+<div class="shot" id="shot6" data-file="6-close-episode.png">
+<div class="area dim"><div class="top"><h3>Mental health</h3><span><span class="btn ghost">Close the episode</span> <span class="btn pri">Record a session</span></span></div>
+<div class="notice i"><span class="tag n">Episode open</span> &nbsp;since 20 Nov 2026 · 3 sessions</div></div>
+<div class="panel"><header><span>Close the episode</span><span>✕</span></header><div class="body">
+<div class="final" style="margin-bottom:14px;font-size:14px">Episode since 20 Nov 2026 · 3 sessions<br>PHQ-9: baseline 16, latest 7 (18 Dec 2026)<br>CGI-S 3, CGI-I 2 (18 Dec 2026)</div>
+<div class="f"><label>Date of closure</label><div class="box"><span>18 Dec 2026</span><span>📅</span></div></div>
+<div class="f"><label>Reason for closing</label><div class="radio" style="flex-direction:column;gap:4px"><span class="sel">Completed</span><span>Transferred out</span><span>Lost to followup</span><span>Refusal of treatment by patient</span><span>Died</span><span>Other</span></div></div>
+<div class="f"><label>Note (optional)</label><div class="box" style="height:52px"><span>Goals reached; may return if needed.</span><span></span></div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri">Close the episode</span></div>
+</div></div>
+</div>
+<h2>7. A closed episode, and an earlier one</h2>
+<p class="what">The latest episode is closed: its dates, the reason and the summary of its course. "Start an episode" is offered again. Earlier episodes are listed one line each.</p>
+<div class="shot" id="shot7" data-file="7-closed.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Medications</div><div>Conditions</div><div class="on">Mental health</div><div>Visits</div></div><div class="area"><div class="banner">Demo Patient-MH (made up) · F · 36 y · OpenMRS ID 100MHF</div>
+<div class="top"><h3>Mental health</h3><span class="btn pri">Start an episode</span></div>
+<div class="notice i"><span class="tag n">Episode closed</span> &nbsp;20 Nov 2026 to 18 Dec 2026 · Completed · 3 sessions</div>
+<div class="row2"><div class="cell"><label>PHQ-9, last (18 Dec 2026)</label><div class="v">4 · None–minimal</div><div class="d">Baseline 16 · Moderately severe</div></div>
+<div class="cell"><label>Change since baseline</label><div class="v">−12 (−75%) <span class="tag g">Remission</span></div><div class="d">Remission: below 5</div></div>
+<div class="cell"><label>Clinician's impression, last</label><div class="v">CGI-S 2 · Borderline mentally ill</div><div class="d">CGI-I 1 · Very much improved</div></div></div>
+<h4>PHQ-9 over time</h4>
+<div class="chart" data-mhf-chart><svg viewBox="0 0 620 190" role="img" aria-label="PHQ-9 score by session"><line x1="40" x2="528" y1="166.0" y2="166.0" stroke="var(--line)" stroke-width="1"/><text x="32" y="170.0" text-anchor="end">0</text><line x1="40" x2="528" y1="137.5" y2="137.5" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="141.5" text-anchor="end">5</text><line x1="40" x2="528" y1="109.0" y2="109.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="113.0" text-anchor="end">10</text><line x1="40" x2="528" y1="80.4" y2="80.4" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="84.4" text-anchor="end">15</text><line x1="40" x2="528" y1="51.9" y2="51.9" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="55.9" text-anchor="end">20</text><line x1="40" x2="528" y1="12.0" y2="12.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="16.0" text-anchor="end">27</text><text x="536" y="155.7">None–minimal</text><text x="536" y="127.2">Mild</text><text x="536" y="98.7">Moderate</text><text x="536" y="70.2">Mod. severe</text><text x="536" y="36.0">Severe</text><path d="M70.0,74.7 L284.0,114.7 L498.0,143.2" fill="none" stroke="var(--blue)" stroke-width="2"/><circle cx="70.0" cy="74.7" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/><text class="val" x="70.0" y="64.7" text-anchor="middle">16</text><text x="70.0" y="182" text-anchor="middle">20 Nov</text><circle cx="284.0" cy="114.7" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/><text class="val" x="284.0" y="104.7" text-anchor="middle">9</text><text x="284.0" y="182" text-anchor="middle">4 Dec</text><circle cx="498.0" cy="143.2" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/><text class="val" x="498.0" y="133.2" text-anchor="middle">4</text><text x="498.0" y="182" text-anchor="middle">18 Dec</text></svg></div><p class="hint">PHQ-9 total at each scored session of this episode (0 to 27). Bands: Kroenke and others, 2001; not verified by the project owner.</p>
+<h4>Sessions</h4>
+<table data-mhf-sessions><tr><th>Date</th><th>Session</th><th>PHQ-9</th><th>Severity</th><th>Item 9</th><th>Suicide risk</th><th>CGI-S</th><th>CGI-I</th><th>Next session</th></tr>
+<tr><td>18 Dec 2026, 10:20</td><td>Follow-up</td><td><b>4</b></td><td>None–minimal</td><td>Not at all</td><td>None</td><td>2</td><td>1</td><td class="none">—</td></tr>
+<tr><td>4 Dec 2026, 11:05</td><td>Follow-up</td><td><b>9</b></td><td>Mild</td><td>Not at all</td><td>None</td><td>3</td><td>2</td><td>18 Dec 2026</td></tr>
+<tr><td>20 Nov 2026, 09:40</td><td>Baseline</td><td><b>16</b></td><td>Moderately severe</td><td>Not at all</td><td>None</td><td>4</td><td class="none">—</td><td>4 Dec 2026</td></tr>
+</table>
+<h4>Earlier episodes</h4>
+<table data-mhf-earlier><tr><th>From</th><th>To</th><th>Sessions</th><th>PHQ-9 first → last</th><th>Reason closed</th></tr>
+<tr><td>3 Feb 2025</td><td>14 Apr 2025</td><td>5</td><td>14 → 6</td><td>Completed</td></tr></table></div>
+</div>
+<h2>8. A setting is missing</h2>
+<p class="what">The Labour Care Guide's missing-settings page, reused. Each missing setting by name; nothing read, nothing offered.</p>
+<div class="shot" id="shot8" data-file="8-settings-missing.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Medications</div><div>Conditions</div><div class="on">Mental health</div><div>Visits</div></div><div class="area"><div class="banner">Demo Patient-MH (made up) · F · 36 y · OpenMRS ID 100MHF</div>
+<div class="top"><h3>Mental health</h3></div>
+<div class="notice a"><b>This site has not finished setting up mental health follow-up.</b> These settings have no value:
+<ul class="miss"><li>concepts.cgiSeverity</li><li>closureReasons</li></ul>
+Ask the site's administrator. Nothing is shown or offered until they are set.</div></div>
+</div>
+
+</main>
+</body>
+</html>
