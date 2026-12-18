@@ -1,0 +1,12 @@
+{
+  "o4Routes": [{ "path": "procedures-imaging", "component": "proceduresImagingPage" }],
+  "extensions": [
+    {
+      "name": "procedures-imaging-worklist-app-menu-link",
+      "slot": "app-menu-slot",
+      "component": "proceduresImagingAppMenuLink",
+      "online": true,
+      "offline": false
+    }
+  ]
+}
