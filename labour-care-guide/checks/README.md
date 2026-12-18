@@ -4,14 +4,17 @@ Written from `../specs/labour-care-guide.md` (its 24 scenarios, its clinical rul
 check plan), from its amendment 1 (`../specs/labour-care-guide-amendment-1.md`: scenarios 25 to 43,
 planted faults 17 to 38, approved 18 Dec 2026), from its amendment 2
 (`../specs/labour-care-guide-amendment-2.md`: scenarios 44 to 60, planted faults 39 to 61, approved
-18 Dec 2026; scenario 55 reworded and fault 61 added, approved the same day) and from the spec's section "The slice's interface" as amendment 2 changes it,
+18 Dec 2026; scenario 55 reworded and fault 61 added, approved the same day), from its amendment 3
+(`../specs/labour-care-guide-amendment-3.md`: scenarios 61 to 72, planted faults 62 to 81, approved
+18 Dec 2026) and from the spec's section "The slice's interface" as amendments 2 and 3 change it,
 without reading the module's code. The module must pass them unchanged; a check is never changed to
 make the module pass.
 
 | Folder      | What                                                                                                                       | Scenarios                              |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| `clinical/` | Tests of the pure functions of `src/clinical/` (Node's own test runner). No browser, no backend.                          | 3, 5, 7, 10, 11, 13, 15 and 16 (limits), 16 (the rule), 17; the table itself; 26 to 32 (`grid.test.mts`), 38 (`second-stage.test.mts`) |
-| `browser/`  | Playwright scenarios on a site built with the module, against the O4 foundation's Docker test backend. Never dev3.        | 1 to 24; 25 (file 5); 26, 28, 29, 31 (file 6); 33 to 37, 39 to 43 (file 7); 44 to 49 (file 8); 50 to 60 (file 9) |
+| `clinical/` | Tests of the pure functions of `src/clinical/` (Node's own test runner). No browser, no backend.                          | 3, 5, 7, 10, 11, 13, 15 and 16 (limits), 16 (the rule), 17; the table itself; 26 to 32 (`grid.test.mts`), 38 (`second-stage.test.mts`); amendment 3's pure tests (`answers.test.mts`) |
+| `browser/`  | Playwright scenarios on a site built with the module, against the O4 foundation's Docker test backend. Never dev3.        | 1 to 24; 25 (file 5); 26, 28, 29, 31 (file 6); 33 to 37, 39 to 43 (file 7); 44 to 49 (file 8); 50 to 60 (file 9); 61 to 65, 70, 71 (file 10); 66 to 69 (file 11) |
+| `set-up/`   | A check of the test set-up (`../../test-backend/labour-care-guide/`) against a fresh Docker test backend. No browser.        | 72 |
 | `faults/`   | Plants one of the spec's planted faults in a copy of the module.                                                           | faults 1 to 6, 8 to 10, 14, 16; 18, 19, 21 to 28, 32, 35; 39, 41, 44, 56 (in the browser) |
 
 The test files end in `.test.mts` and `.scenario.ts`, which the foundation's rule on backend calls
@@ -143,9 +146,11 @@ The amendment names no screen element and no function. These follow the interfac
   naming the earlier record (its start time, "started in error", who and why) and
   `[data-labour-care-earlier-show]`, which shows it in `[data-labour-care-earlier-record]`: its grid,
   read only.
-- **Settings** for the backend reads, under `concepts.`: `labourRecordEnded` (coded) with the answers
-  `recordEndedSpontaneousVaginalBirth`, `recordEndedAssistedVaginalBirth`, `recordEndedCaesareanBirth`,
-  `recordEndedTransferred`; `birthRecorded` and `transferredAt` (date and time); `transferredTo` (text).
+- **Settings** for the backend reads, under `concepts.` (as amendment 3 splits the ending):
+  `labourRecordEnded` (coded, births only) with the answers `recordEndedSpontaneousVaginalBirth`,
+  `recordEndedAssistedVaginalBirth`, `recordEndedCaesareanBirth`; `disposition` (coded) with the answer
+  `recordEndedTransferred`, for a transfer; `birthRecorded` (date and time); `transferredAt` (a date:
+  the time she left is the time of observation of the transfer's observations); `transferredTo` (text).
   The test site's settings file and the test backend's dictionary gain them.
 
 ## Checks changed to follow amendment 1
@@ -363,3 +368,129 @@ details shown only as a picture would not be seen. The pointer is tried at "Save
 not after scrolling; a "Save" not drawn in view is said to be out of the pointer's reach. Keys other
 than Tab and Enter (an access key, Escape) are not tried: Escape answers the warning.
 
+
+## Amendment 3: saving under existing concepts
+
+Written from `../specs/labour-care-guide-amendment-3.md` and its "Interface names", without reading
+the module's code. What these checks expect of the amendment's tables is written once, in
+`clinical/answers.mts` (each coded row's codes and their answer settings, the codes that alert, the
+26 new settings, the CIEL concept each setting is where the amendment says one), and shared by the
+pure tests, the browser scenarios and the set-up's check.
+
+| Check plan line | Where |
+| --- | --- |
+| D1's table, the round trip, the urine rows of the alert table, descent to a number and back | `clinical/answers.test.mts` (`ANSWER_SETTINGS`, `descentNumber`, `descentCode`, `outsideDictionary` of `src/clinical/answers.ts`; `ALERT_TABLE`, `isAlert`) |
+| 61 (a settings file with one setting left out, served as scenarios 23, 47 and 48 are) | `browser/10-existing-concepts.scenario.ts` |
+| 62 to 65 (63 as three tests: rows 1 to 4, 6 to 10, 15 and 16) | `browser/10-existing-concepts.scenario.ts` |
+| 66 to 69 (67 with a second user, 68 with the clock set) | `browser/11-ending-split.scenario.ts` |
+| 70 (two tests: limits read from the backend; one limit changed through the backend between two openings of the form, and put back) | `browser/10-existing-concepts.scenario.ts` |
+| 71 (one observation added through the backend) | `browser/10-existing-concepts.scenario.ts` |
+| 72 | `set-up/72-set-up.test.mts` |
+
+```sh
+node --test labour-care-guide/checks/clinical/*.test.mts       # with the pure tests above
+# Scenario 72 runs the set-up itself, twice: give it a FRESH backend (the foundation's
+# harness/reset.sh), before try-it.sh or anything else runs the set-up.
+node --test labour-care-guide/checks/set-up/*.test.mts
+```
+
+### What the checks lean on
+
+- **Reading the backend by the settings' names**, through the site's settings file, as before. A
+  coded observation's answer is its value's `uuid`; descent's value must be a number.
+- **A date**: `transferredAt` is compared by the first ten characters of the value the backend
+  returns (`YYYY-MM-DD`), with the day of the clinic's clock (the browser's, Africa/Nairobi).
+- **Scenario 68's "19 Dec"** is the day after the checks' day (two days before today), the clock at
+  00:40 on it. The header is asked for `data-time` and the time, and for the date as an en-GB page
+  writes it ("17 Dec").
+- **Scenario 70** reads `lowAbsolute` and `hiAbsolute` of the FHR and pulse concepts from the
+  backend and asks first that they are 40 to 250 and up to 230, as the scenario says. Its second
+  test changes the FHR concept's `hiAbsolute` to 200 through `POST concept/<id>` and puts it back
+  in a `finally`; it closes the form between openings without reloading the page.
+- **Scenario 71's "Positive"** is the answer named "Positive" among the urine protein concept's
+  own answers on the backend (CIEL 1875's seventh). The observation is added with `POST obs` to her
+  first "Labour care" encounter, at 11:00. The answer shown by rule D2 is
+  `span[data-labour-care-value][data-unknown="true"]` in the 11:00 cell, with `data-value` the
+  dictionary's name (the interface's words: `data-value`, not `data-labour-care-value`).
+- **Scenario 61** serves the site's settings file without the one setting, for a woman with no
+  record and for one whose record was started on the full site, and asks that only that setting is
+  named. It then asks that the site's own file sets it (the scenario's site has every other).
+- **Scenario 72** first asks that the backend is fresh (none of the 39 made-up ids and none of the
+  27 CIEL concepts there), runs the set-up, reads every concept by id, its datatype, its mappings
+  (by map type, source and code) and `?source=CIEL&code=<n>`, reads the test site's settings file,
+  and runs the set-up again. The 39 made-up ids are written into the check (they leave the set-up
+  with the amendment). "Related mapping" is the map type "Associated with" (the amendment). It also
+  asks, from "The test set-up", that the coded CIEL questions it adds hold the module's answer
+  lists, and that each setting the amendment points at a CIEL concept names that CIEL id. It also
+  asks that CIEL 164148, 167151, 168727, 168728 and 168729 are each made with datatype N/A and
+  class Finding, as the amendment states them (read from CIEL on Open Concept Lab).
+
+### Changed to follow amendment 3
+
+Each is on the amendment's list "Existing checks that change, and only these". None is loosened.
+
+- **`clinical/alerts.test.mts`**, rows 15 and 16: `'+++ and over'` goes; `'+++'` and `'++++'` are
+  alerts; `'trace'` is a plain value for row 16 too.
+- **`clinical/table.test.mts`**: not edited; the approved spec's table it reads now has rows 15 and
+  16 as the amendment says ("Recorded as" only: "negative, trace, +, ++, +++, ++++").
+- **`browser/7-ending-a-record.scenario.ts`**, scenario 37's read of the backend: the coded answer
+  is looked for under `disposition` (and its time of observation is 11:10, the time she left, which
+  the old check asked of `transferredAt`'s value); `labourRecordEnded` is expected empty;
+  `transferredAt` is compared as a date. Scenarios 33 and 39 also expect `disposition` empty.
+- **`browser/support.ts`**: the table of endings names `disposition` as the question for a transfer
+  (`labourRecordEnded` for a birth); planted fault 26 also strips `disposition`.
+- **This README**, the line on the ending's settings.
+- **`faults/plant.mjs`**: not edited.
+
+### Planted faults of amendment 3
+
+Described here; planting them is for a later session. Each is caught by the scenario named.
+
+- **62** (a coded row saved as the Guide's letter in a text observation): scenario 62 (no text
+  observation; each answer is its setting's concept). In the browser, on the way to the backend
+  (`LCG_PLANT=62`), or in the data folder.
+- **63** (D saved as "No"): scenario 62. On the way to the backend: the answer of `answerDeclined`
+  replaced by that of `answerNo`.
+- **64** (M++ saved with M+++'s answer): scenario 63, the baby's rows. On the way to the backend.
+- **65** (a code saved right but read back as its neighbour, E shown as L): scenario 63. On the way
+  back from the backend (the answer of `decelerationEarly` read as that of `decelerationLate`), or in
+  `ANSWER_SETTINGS`, where `answers.test.mts` catches it too.
+- **66** (four plus is not an alert) and **67** (trace is an alert): `alerts.test.mts` and
+  `answers.test.mts` (with `plant.mjs`, in `ALERT_TABLE` or `isAlert`), and scenario 64.
+- **68** (urine acetone does not offer trace): scenario 64. On the screen (the option taken out of
+  the field as it is drawn), or in the code.
+- **69** (descent saved as text) and **70** (descent saved upside down, 3/5 as 2): scenario 65, on
+  the way to the backend; 70 also in `descentNumber`, which `answers.test.mts` catches.
+- **71** (a transfer saved under method of delivery): scenarios 67 and 37. On the way to the backend.
+- **72** (a birth also saves a disposition): scenario 66. On the way to the backend.
+- **73** (the time of a transfer read from the date, so 00:00): scenario 67 (the header's 11:10, read
+  back). On the way back from the backend, or in the data folder.
+- **74** (the date of a transfer sent on the backend's clock): scenario 68. On the way to the backend
+  (`transferredAt` given the UTC date of the time she left).
+- **75** (correcting a transfer leaves its disposition live): scenario 69. As fault 35's backend half:
+  the void of the `disposition` observation answered as done and never sent.
+- **76** (the form's limits written into the module): scenario 70. In the browser, the concept reads
+  answered without `lowAbsolute` and `hiAbsolute`, or in the code.
+- **77** (FHR 40 refused): scenario 70. In the browser, the FHR concept read answered with a lowest of
+  41, or in `outsideDictionary`, which `answers.test.mts` catches.
+- **78** (an answer not one of the row's values left out of the grid) and **79** (shown as the
+  nearest code, or as an alert): scenario 71. In the screens' code, for the builder's session.
+- **80** (a missing answer setting not named, the record offered): scenario 61. In the code.
+- **81** (a CIEL concept made under an id of its own, or with no mapping): scenario 72. In a copy of
+  the set-up's folder (`LCG_SETUP_DIR=<the copy>`), on a fresh backend.
+
+### Not done by these checks, or not checked
+
+- **The test set-up is not changed here.** It is in `test-backend/labour-care-guide/`, outside
+  `checks/`, and is the builder's. Until it is changed as the amendment's "The test set-up" says, the
+  test site's settings file has none of the 26 new settings, so every browser scenario of 61 to 71
+  that reads one fails on that as well, and scenario 72 is red.
+- **The CIEL datatype of 164148, 167151, 168727, 168728 and 168729** is no longer left out: the
+  amendment now states it (N/A, class Finding), and scenario 72 checks both in a test of its own.
+  Their entries in the check's list of 27 still read "not stated"; that list is left as it was. It
+  checks CIEL 1170 as "Coded", as `docs/concepts.md` reads it.
+- Scenario 70: limits changed while a form is open (the amendment accepts they are not seen); a
+  decimal to a whole-number concept.
+- Scenario 71: the page's words that the value "was not checked against the Guide's alert"
+  (mockup 20) are not asked for by name: the interface names none.
+- O3's results pages with the module's urine observations (the amendment did not try them).
