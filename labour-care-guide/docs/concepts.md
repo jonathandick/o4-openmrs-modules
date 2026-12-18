@@ -180,6 +180,27 @@ CIEL's own "World Health Organization partograph" set (CIEL 166532) has members 
 
 **Not concepts, but seen:** the test backend has no encounter type for labour or delivery (it has "Transfer" and "Intra-Hospital Transfer", among others), so the two made-up encounter types "Labour care" and "Labour care corrections" have nothing to replace them. Encounter types are not in CIEL.
 
+## Decided by the project owner, 18 Dec 2026
+
+The twelve near fits above were put to the project owner, a physician, with a recommendation for each. All twelve recommendations were accepted. None is built yet: the swaps by a change of setting go into the test set-up, and the rows the module must save differently go into an amendment to the spec.
+
+1. **Descent** (row 31): CIEL 166528, saving the number of fifths palpable (0 to 5). Its name says "ischial spines"; it is in CIEL's WHO partograph set, whose descent is fifths. Sites are told of the name.
+2. **Meconium** (Table 2): the Guide's M+, M++, M+++ are saved as CIEL's grades I, II and III (CIEL 168727, 168728, 168729).
+3. **Active labour diagnosed** (row 1): not CIEL 163444 "Labor start date and time". A concept of the module's own, mapped NARROWER-THAN to it: labour's start and the diagnosis of active labour are different moments, and the Guide's alert clocks run from the second.
+4. **Ruptured membranes** (rows 6 to 10): CIEL 164900 "Status of fetal membranes", with CIEL 127244 (ruptured), CIEL 164899 (intact) and CIEL 1067 (unknown) as a third answer. The time: CIEL 160710 "Antepartum rupture of membranes date/time".
+5. **How the record ended** (rows 35 to 39): split. A birth is saved under CIEL 5630 "Method of delivery" with CIEL 1170, 118159 or 1171; a transfer is saved apart, as CIEL 159492 "Transferred out". The screen may still show one form.
+6. **Posture** (row 18): a concept of the module's own, with SNOMED CT 40199007 "Supine body position" and SNOMED CT 160680006 "Fully mobile" as its answers. Not CIEL 159633 "Body position".
+7. **Urine protein and acetone** (rows 28, 29): CIEL 1875 and CIEL 161442, and the midwife records what the dipstick shows, trace and four plus included. The Guide's alert is unchanged (two plus or more); three plus and four plus both show under the Guide's "+++ and over".
+8. **Pain relief and oral fluid** (rows 16, 17): a question of the module's own for each, with CIEL 1065 (yes), CIEL 1066 (no) and CIEL 167156 (refused, also named declined); each question mapped as related to SNOMED CT 397955000 and 225579004.
+9. **Companion** (row 15): a new concept, "Labour companion present", with the same three answers. Nothing exists for it in any dictionary searched.
+10. **Caput** (row 22): a concept of the module's own, "Caput grade", mapped NARROWER-THAN to SNOMED CT 82729001, with CIEL 1107 (none) and CIEL 1362, 1363, 1364 (one, two, three plus) as answers.
+11. **Fetal position** (row 21): LOINC 11874-5 for the question; CIEL 164148 (occiput anterior), SNOMED CT 37235006 (occipitoposterior) and one new answer for occiput transverse, found nowhere.
+12. **How labour began** (rows 3 to 5): a new question, with SNOMED CT 84457005 "Spontaneous onset of labor" and SNOMED CT 112070001 "Onset of labor induced" as its answers. This departs from "CIEL first" for the induced answer, knowingly: CIEL 151750 "Induction of labor" is a procedure, and is kept as a related mapping.
+
+The vital signs' limits (point 12 of the list above) need no decision: the concepts stay, and a value the backend refuses is shown to the user as a failed save.
+
+Not put to the project owner, and for the amendment to settle: risk factors (row 11), free text today, where CIEL 160079 is coded with no answers listed; fetal heart deceleration (row 19), where SNOMED CT has the question and all three answers; moulding (row 23), where CIEL 166527 matches the Guide's four values exactly; contraction duration (row 30) and pushing began (row 34), exact in SNOMED CT.
+
 ## Search words used, by row
 
 The same words went to the test backend and to CIEL; CIEL also had the extra words named under "How the search was done". For the 11 settings CIEL lacks, LOINC, the SNOMED CT Global Patient Set, ICD-11 and ICD-10 had these words and more (for example: spontaneous onset of labour, labor companion, support person present, analgesia in labor, taking oral fluids, characteristic of fetal heart deceleration, occipitoanterior, occipitotransverse, caput succedaneum, degree of caput, uterine contraction duration, onset of pushing, entered in error).
