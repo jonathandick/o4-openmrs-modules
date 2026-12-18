@@ -2,7 +2,7 @@
 
 Demonstration. Its scenarios have not been approved by the project owner. Its checks are not proven by planted faults.
 
-Written on 18 Dec 2026 for contract 1. Nothing is built. A builder builds from it without waiting for approval; the project owner judges the running app afterwards.
+Written on 18 Dec 2026 for contract 1. Built (see the end of this file). A builder builds from it without waiting for approval; the project owner judges the running app afterwards.
 
 ## Purpose
 
@@ -326,3 +326,15 @@ A real site would need:
 - The backend accepts an encounter dated before the patient's birth, and a coded answer not on the question's list. The module guards the first; the second it reads past.
 - A Boolean observation reads back as a "True" or "False" concept with no mapping, while the backend's own settings name them by numeric id. A module cannot compare it to anything portable; this one never reads it back.
 - "Due for retest" and "linked" are worked out in the browser for one client; a clinic list would have to repeat this for every client. This is logic the backend could own, as AMPATH's app expected (its data calls point at a backend module of its own).
+
+## Built: what the builder states
+
+Built on 18 Dec 2026 on the foundation's Docker test backend. No name in "The interface a checks session needs" was changed. Where the spec left room:
+
+- **`ALGORITHM_TABLE` cells.** The spec's example gives `confirmatory: null` for A1 and says `'any'` where it is not asked. The table uses `null` for A1 (as the example), `'any'` for A0 and A5 (whatever it holds is ignored), `null` for A2 (not chosen yet).
+- **Required-field messages** are always in the panel (`data-hts-field-error` with `data-reason="required"`), grey until the form is touched, red after.
+- **Linkage date** starts as today. **Date of test** starts as today.
+- **Same-moment linkage answers.** The saved linkage answer is paired with its date or reason by equal observation time; "Record linkage" saves its observations with one shared time, date or reason first and the answer last.
+- **Extra test hooks:** `[data-hts-cancel]` in the linkage form too; `[data-hts-read-failed]` on the page when the read failed (`data-state="failed"`); `[data-hts-save-off]` the one-line reason Save is off.
+- **Tests of the pure functions** are in `src/clinical/hiv-testing.test.ts` (Vitest).
+- The page's "Enrolled in <programme> since" line uses the enrolment's own programme name.
