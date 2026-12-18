@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labour care mockups: amendment 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<!--STYLE-->
+<style>
+.mk{--bg:#f4f4f4;--card:#fff;--ink:#161616;--ink2:#525252;--line:#e0e0e0;--blue:#0f62fe;--red:#da1e28;--redbg:#fff1f1;--teal:#005d5d;--bar:#161616;--note:#fcf4d6;color:var(--ink);font:14px/1.35 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif}
+.mk *{box-sizing:border-box}
+.scroll{overflow-x:auto;padding:0 0 8px}
+.screen{width:1280px;margin:0 auto;background:var(--bg);border:1px solid #c6c6c6;position:relative;overflow:hidden}
+.top{background:var(--bar);color:#fff;height:48px;display:flex;align-items:center;padding:0 16px;gap:16px}
+.top b{font-weight:600}.top span{margin-left:auto;color:#c6c6c6;font-size:12px}
+.synth{background:var(--note);border-bottom:1px solid #f1c21b;padding:4px 16px;font-size:12px}
+.banner{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:16px;align-items:center}
+.av{width:48px;height:48px;background:#d0e2ff;display:grid;place-items:center;font-weight:600;color:#0043ce}
+.banner .n{font-size:18px;font-weight:600}.banner .d{color:var(--ink2);font-size:12px}
+.banner .vis{margin-left:auto;font-size:12px}.tag{display:inline-block;padding:2px 8px;border-radius:12px;background:#d0e2ff;color:#0043ce;font-size:12px}
+.tag.g{background:#e0e0e0;color:#393939}
+.body{display:flex;min-height:520px}
+.nav{width:200px;background:var(--card);border-right:1px solid var(--line);padding:8px 0;flex:none}
+.nav div{padding:9px 16px;color:var(--ink2)}
+.nav .on{color:var(--ink);font-weight:600;border-left:4px solid var(--teal);background:#e8e8e8;padding-left:12px}
+.main{flex:1;padding:16px;min-width:0}
+.main h3{font-size:20px;font-weight:400;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);padding:16px;margin-bottom:12px}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:11px 48px 11px 16px;border:0;font:inherit}
+.btn.sec{background:#393939}.btn.ter{background:var(--card);color:var(--blue);outline:1px solid var(--blue);outline-offset:-1px}
+.btn.off{background:#c6c6c6;color:#8d8d8d}
+.kv{display:flex;flex-wrap:wrap;gap:8px 32px}.kv div span{display:block;color:var(--ink2);font-size:12px}
+.ended{border-left:4px solid var(--ink);background:#e8e8e8;padding:10px 16px;margin-bottom:12px}
+.ended b{font-weight:600}
+.alerts{border:1px solid var(--red);border-left:4px solid var(--red);background:var(--redbg);padding:12px 16px;margin-bottom:12px}
+.alerts b{display:block;margin-bottom:4px}.alerts li{margin:2px 0}.alerts ul{margin:4px 0 6px;padding-left:18px}
+.alerts small{color:var(--ink2)}
+.warn{border-left:4px solid #f1c21b;background:var(--note);padding:10px 12px;margin:10px 0;font-size:13px}
+table.g{border-collapse:collapse;width:100%;background:var(--card);font-size:12px;table-layout:fixed}
+.g th,.g td{border:1px solid var(--line);height:26px;text-align:center;padding:2px;font-weight:400;vertical-align:top}
+.g th{vertical-align:middle}
+.g th.r{text-align:left;padding-left:8px;width:150px}.g td.a{width:86px;color:var(--ink2);font-size:11px;vertical-align:middle}
+.g tr.sec th{background:#e0e0e0;text-align:left;padding-left:8px;font-weight:600;letter-spacing:.3px}
+.g tr.t th{background:#f4f4f4;font-weight:600}
+.g tr.st th{background:#fff;font-size:10px;letter-spacing:.5px;color:var(--ink2);height:20px}
+.g tr.st th.s2,.g tr.t th.s2{background:#e8daff;color:#491d8b}
+.g td.s2{background:#f6f2ff}
+.g td span{display:block;line-height:20px;height:21px;margin:1px 0}
+.g td span.al{color:var(--red);font-weight:600}
+.g td span.al i{font-style:normal;border:1.5px solid var(--red);border-radius:10px;padding:0 6px;background:var(--redbg)}
+.g td span.vd{color:#8d8d8d;text-decoration:line-through}
+.g td.due{background:#edf5ff;color:#0043ce;font-size:10px}
+.g.allvoid td span{color:#8d8d8d;text-decoration:line-through}
+.legend{font-size:12px;color:var(--ink2);margin-top:8px}
+.panel{position:absolute;top:48px;right:0;bottom:0;width:420px;background:var(--card);border-left:1px solid #8d8d8d;box-shadow:-4px 0 12px rgba(0,0,0,.15);display:flex;flex-direction:column}
+.panel .h{background:#e0e0e0;padding:12px 16px;font-weight:600;display:flex;justify-content:space-between}
+.panel .c{padding:12px 16px;flex:1;overflow:hidden}
+.panel .f{display:flex}.panel .f .btn{flex:1;padding:14px 16px}
+.mk label{display:block;font-size:12px;color:var(--ink2);margin:10px 0 4px}
+.in{background:#f4f4f4;border-bottom:1px solid #8d8d8d;padding:9px 12px;min-height:38px}
+.row{display:flex;gap:12px}.row>div{flex:1}
+.opt{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.opt u{text-decoration:none;width:16px;height:16px;border:1.5px solid var(--ink);border-radius:50%;flex:none;display:grid;place-items:center}
+.opt.on u::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.opt.on{font-weight:600}
+.dim{opacity:.45}
+.zoom{padding:28px 32px 24px;display:flex;gap:32px;align-items:flex-start;background:var(--card)}
+.zoom table.g{width:560px;font-size:20px;flex:none}
+.zoom .g th.r{width:170px;font-size:16px}.zoom .g th,.zoom .g td{height:44px;padding:4px}
+.zoom .g td span{line-height:32px;height:34px;margin:3px 0}
+.zoom .g td span.al i{padding:1px 12px;border-width:2px;border-radius:17px}
+.tip{position:relative}
+.tip b{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:8px;background:#161616;color:#fff;font-size:13px;font-weight:400;padding:7px 10px;white-space:nowrap;z-index:2;text-align:left;line-height:1.35}
+.tip b::before{content:"";position:absolute;left:50%;top:-6px;margin-left:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#161616}
+.zoom ol{margin:0;padding-left:20px;max-width:520px;font-size:14px}.zoom li{margin:0 0 10px}
+.pair{display:flex;gap:0}.pair>div{flex:1;min-width:0}.pair>div+div{border-left:3px solid #8d8d8d}
+.pair .lab{background:#393939;color:#fff;padding:6px 16px;font-size:13px;font-weight:600}
+.pair .body{min-height:300px}.pair .nav{width:150px}
+</style>
+<!--/STYLE-->
+<style>
+body{margin:0;background:#e8e8e8}
+.intro{max-width:1280px;margin:0 auto;padding:24px 16px 8px;font:14px/1.4 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;color:#161616}
+.intro h1{font-size:28px;font-weight:400;margin:0 0 8px}.intro p{margin:4px 0;color:#525252;max-width:75ch}
+h2.cap{max-width:1280px;margin:32px auto 8px;padding:0 16px;font:600 16px "IBM Plex Sans","Helvetica Neue",Arial,sans-serif}
+#out .scroll{padding:0 16px 8px}
+</style>
+</head>
+<body>
+<div class="intro">
+<h1>Labour care: mockups for amendment 1</h1>
+<p><b>Draft, waiting for the project owner's approval.</b> Drawn before anything is built, to judge the layout and the wording. The woman, her record, the staff and every value are made up. The chart around the record is a rough stand-in for the O3 patient chart. Alert values are the "Alert" column of the WHO Labour Care Guide (user's manual, 2020). How a record ends is the module's own; the Guide has no place for it.</p>
+</div>
+<div id="out" class="mk"></div>
+<!--SCRIPT-->
+<script>
+(function(){
+const P={n:'Mary Example',d:'Female · 27 yrs · 14 Mar 1999 · ID 100GEJ (made up)'};
+const times=['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:15','12:30','12:45'];
+const S2=8; // second stage from this column: pushing began 12:00
+// a cell is a value or a list of values, earliest first. "!" = alert, "~" = entered in error, "?" = due
+const rows=[
+ ['SUPPORTIVE CARE'],
+ ['Companion','N',{0:'Y',2:'Y',4:'Y',6:'Y',8:'Y'}],
+ ['Pain relief','N',{0:'D',2:'D',4:'Y',6:'Y'}],
+ ['Oral fluid','N',{0:'Y',2:'Y',4:'Y',6:'Y'}],
+ ['Posture','SP',{0:'MO',2:'MO',4:'MO',6:'MO'}],
+ ['BABY'],
+ ['Baseline FHR','<110, ≥160',{0:'140',1:'138',2:'142',3:'136',4:'140',5:['!104','140','138'],6:'136',7:['130','!170'],8:['140','!96','138'],9:['136','134','140'],10:'?due'}],
+ ['FHR deceleration','L',{0:'N',1:'N',2:'N',3:'N',4:'N',5:['!L','N','N'],6:'N',7:['N','N'],8:['N','E','N'],9:['N','N','N']}],
+ ['Amniotic fluid','M+++, B',{0:'I',4:'C',7:'C'}],
+ ['Fetal position','P, T',{0:'A',4:'A',7:'A'}],
+ ['Caput','+++',{0:'0',4:'+',7:'+'}],
+ ['Moulding','+++',{0:'0',4:'0',7:'+'}],
+ ['WOMAN'],
+ ['Pulse','<60, ≥120',{0:'88',4:'92',7:'96'}],
+ ['Systolic BP','<80, ≥140',{0:'120',4:'124',7:'128'}],
+ ['Diastolic BP','≥90',{0:'80',4:'82',7:'84'}],
+ ['Temperature °C','<35.0, ≥37.5',{0:'36.5',4:'36.8',7:'36.9'}],
+ ['Urine','P++, A++',{0:'P– A–',4:'P– A+'}],
+ ['LABOUR PROGRESS'],
+ ['Contractions per 10 min','≤2, >5',{0:'3',1:'3',2:'4',3:'4',4:'4',5:'4',6:'4',7:['5','5'],8:'5',9:'5'}],
+ ['Duration of contractions (s)','<20, >60',{0:'40',1:'40',2:'45',3:'45',4:'50',5:'50',6:'50',7:['50','55'],8:'55',9:'55'}],
+ ['Cervix (cm)','5 ≥6h · 6 ≥5h · 7 ≥3h · 8 ≥2.5h · 9 ≥2h',{0:'5',4:'8',7:'10'}],
+ ['Descent (fifths)','none',{0:'4/5',4:'2/5',7:'1/5'}],
+ ['SHARED DECISIONS'],
+ ['Assessment and plan','',{0:'✎',5:'✎',7:'—',8:'✎'}],
+ ['Initials','',{0:'LA',1:'LA',2:'LA',3:'LA',4:'GP',5:'GP',6:'GP',7:'GP',8:'GP',9:'GP'}]];
+function val(v){
+ if(v[0]=='!')return '<span class="al"><i>'+v.slice(1)+'</i></span>';
+ if(v[0]=='~')return '<span class="vd">'+v.slice(1)+'</span>';
+ return '<span>'+v+'</span>'}
+function grid(o){o=o||{};const n=o.cols||times.length;
+ let h='<table class="g'+(o.allvoid?' allvoid':'')+'"><tr class="st"><th class="r"></th><td class="a"></td>';
+ h+='<th colspan="'+Math.min(n,S2)+'">ACTIVE FIRST STAGE · columns of 30 minutes</th>'+(n>S2?'<th class="s2" colspan="'+(n-S2)+'">SECOND STAGE · P 12:00 · columns of 15 minutes</th>':'')+'</tr>';
+ h+='<tr class="t"><th class="r">Time</th><td class="a">Alert</td>'+times.slice(0,n).map((t,i)=>'<th'+(i>=S2?' class="s2"':'')+'>'+t+'</th>').join('')+'</tr>';
+ for(const r of rows){
+  if(r.length==1){h+='<tr class="sec"><th colspan="'+(n+2)+'">'+r[0]+'</th></tr>';continue}
+  h+='<tr><th class="r">'+r[0]+'</th><td class="a">'+r[1]+'</td>';
+  for(let i=0;i<n;i++){let v=r[2][i]||'';let c=i>=S2?'s2':'';
+   if(o.first&&i>0)v='';
+   if(o.nodue&&v[0]=='?')v='';
+   if(o.allvoid&&typeof v=='string'&&v[0]=='!')v=v.slice(1);
+   if(typeof v=='string'&&v[0]=='?'){h+='<td class="due">'+v.slice(1)+'</td>';continue}
+   const list=(Array.isArray(v)?v:(v?[v]:[])).map(x=>o.allvoid&&x[0]=='!'?x.slice(1):x);
+   h+='<td class="'+c+'">'+list.map(val).join('')+'</td>'}
+  h+='</tr>'}
+ return h+'</table>'+(o.nolegend?'':'<div class="legend"><span style="color:var(--red);font-weight:600">Red, circled</span>: meets the Guide\'s "Alert" column. Each value has its own line, earliest on top; point at it or tap it for its time. <span style="color:#0043ce">due</span>: the Guide\'s interval since the last recording has passed. ✎: an assessment and plan is written.</div>')}
+function shell(inner,extra,o){o=o||{};return '<div class="top"><b>OpenMRS</b><div>Maternity Ward</div><span>Grace Példa (made up) · Midwife</span></div><div class="synth">Mockup. Synthetic data only: this woman and every value are made up.</div><div class="banner"><div class="av">ME</div><div><div class="n">'+P.n+'</div><div class="d">'+P.d+'</div></div><div class="vis">'+(o.novisit?'<span class="tag g">No active visit</span> &nbsp; <span class="btn" style="padding:8px 16px">Start visit</span>':'<span class="tag">Active visit · Maternity Ward</span>')+'</div></div><div class="body"><div class="nav"><div>Patient Summary</div><div>Vitals &amp; Biometrics</div><div>Medications</div><div>Results</div><div>Visits</div><div>Allergies</div><div>Conditions</div><div class="on">Labour care</div><div>Attachments</div></div><div class="main">'+inner+'</div></div>'+(extra||'')}
+const head=(now,diag)=>'<h3>Labour care</h3><div class="card"><div class="kv"><div><span>Parity</span>1</div><div><span>Labour onset</span>Spontaneous</div><div><span>Active labour diagnosed</span>12 Dec 2026, '+(diag||'08:00')+' (5 cm)</div><div><span>Ruptured membranes</span>12 Dec 2026, 09:40</div><div><span>Risk factors</span>None recorded</div><div><span>Time now</span>'+now+'</div></div></div>';
+const btns='<div style="margin:0 0 12px"><span class="btn">Record observations</span> <span class="btn sec">Assessment and plan</span> <span class="btn ter">End the record</span></div>';
+const alertBox=(closed)=>'<div class="alerts"><b>4 observations meet the Guide\'s alert criteria</b><ul><li>Baseline FHR 104 at 10:31 (alert: &lt;110, ≥160) · plan recorded 10:36</li><li>FHR deceleration: Late at 10:31 (alert: L) · plan recorded 10:36</li><li>Baseline FHR 170 at 11:50 (alert: &lt;110, ≥160)</li><li>Baseline FHR 96 at 12:06 (alert: &lt;110, ≥160) · plan recorded 12:08</li></ul>Alert the senior midwife or doctor and record the assessment and action taken.'+(closed?'':' <span style="color:var(--blue)">Record assessment and plan</span>')+'<br><small>No assessment and plan '+(closed?'was':'has been')+' recorded for Baseline FHR 170 at 11:50.</small></div>';
+const opt=(t,on)=>'<div class="opt'+(on?' on':'')+'"><u></u>'+t+'</div>';
+const reasons=(k)=>['Spontaneous vaginal birth','Assisted vaginal birth (vacuum or forceps)','Caesarean birth','Transferred to another facility','Started in error'].map((t,i)=>opt(t,i==k)).join('');
+const endPanel='<div class="panel"><div class="h"><span>End the record</span><span>✕</span></div><div class="c"><p style="margin:0 0 6px;color:var(--ink2)">How did this labour record end? Choose one. The app records what happened. It does not suggest one.</p>'+reasons(2)+'<label>Date and time of birth</label><div class="row"><div class="in">12 Dec 2026</div><div class="in">13:05</div></div><div class="warn">After saving, this record is closed. It can be read, and a wrong entry can still be marked entered in error. Nothing can be added. Its alerts stay on it.</div><p style="font-size:12px;color:var(--ink2);margin:8px 0 0">Why the caesarean was done is written in the assessment and plan, before the record is ended.</p></div><div class="f"><span class="btn sec">Cancel</span><span class="btn">End the record</span></div></div>';
+const errPanel='<div class="panel"><div class="h"><span>End the record</span><span>✕</span></div><div class="c"><p style="margin:0 0 6px;color:var(--ink2)">How did this labour record end? Choose one.</p>'+reasons(4)+'<div class="alerts" style="margin:12px 0 0"><b>This marks the whole record as a mistake</b>Every observation in it will be marked entered in error, with your name, the time and your reason. None will count as an alert. The pulse, blood pressure and temperature recorded here will no longer show in Vitals &amp; Biometrics. Nothing is deleted: the record can still be read, struck through, from this page.</div><label>Reason (required)</label><div class="in" style="min-height:64px">Started on the wrong woman\'s chart. Meant for the woman in bed 4.</div></div><div class="f"><span class="btn sec">Cancel</span><span class="btn" style="background:var(--red)">Mark record as started in error</span></div></div>';
+const ended='<div class="ended"><b>Record ended: caesarean birth, 12 Dec 2026, 13:05.</b> Recorded by GP at 13:20. This record is closed: it can be read, and a wrong entry can still be marked entered in error. <span style="color:var(--blue)">Ended in error?</span></div>';
+const none=(line)=>'<h3>Labour care</h3><div class="card" style="padding:48px 16px;text-align:center"><p style="font-size:16px;margin:0 0 4px">No labour care record for this visit</p><p style="color:var(--ink2);margin:0 0 16px">The WHO Labour Care Guide is started when the woman enters the active first stage of labour (cervix 5 cm or more).</p><span class="btn">Start labour care record</span></div>'+(line||'');
+const noVisit='<h3>Labour care</h3><div class="card" style="padding:48px 16px;text-align:center"><p style="font-size:16px;margin:0 0 4px">A visit is needed</p><p style="color:var(--ink2);margin:0">A labour care record is kept in a visit. Start a visit for this woman first.</p></div>';
+// close-up: three rows, four columns
+function closeUp(){const pick=['Baseline FHR','FHR deceleration','Contractions per 10 min'],cols=[5,7,8];
+ let h='<table class="g"><tr class="t"><th class="r">Time</th>'+cols.map(i=>'<th'+(i>=S2?' class="s2"':'')+'>'+times[i]+'</th>').join('')+'</tr>';
+ for(const r of rows){if(!pick.includes(r[0]))continue;
+  h+='<tr><th class="r">'+r[0]+'</th>'+cols.map(i=>{const v=r[2][i];const list=Array.isArray(v)?v:[v];
+   return '<td'+(i>=S2?' class="s2"':'')+'>'+list.map(x=>(r[0]=='Baseline FHR'&&x=='!170')?'<span class="al tip"><i>170</i><b>Observed 11:50<br>Recorded by GP</b></span>':val(x)).join('')+'</td>'}).join('')+'</tr>'}
+ return '<div class="synth">Mockup. Synthetic data only: every value is made up.</div><div class="zoom">'+h+'</table><ol><li><b>Every value has its own line,</b> earliest on top. Nothing is left out and nothing is replaced by a count.</li><li><b>Red and the circle belong to the value.</b> 104 is an alert; the 140 and 138 recorded after it are plain, and do not cover it.</li><li><b>Equal values are two values.</b> Contractions were counted as 5 twice in the 11:30 half hour.</li><li><b>Pointing at a value, or tapping it, shows its time</b> and who recorded it (shown here for 170).</li><li><b>Second stage (12:00, tinted): the column is 15 minutes</b> and FHR is taken every 5, so three values are usual. The paper Guide asks the midwife to write one, the most clinically significant. The screen shows all three and picks none.</li></ol></div>'}
+const S=[
+ ['8-several-values','8. Several values in one cell, first and second stage, with alerts',shell(head('12:34')+alertBox()+btns+grid())],
+ ['8a-cell-close-up','8a. The same cells close up, with the time of one value showing',closeUp()],
+ ['9-end-record','9. Ending the record (a caesarean birth)',shell(head('13:20')+'<div class="dim">'+btns+grid({nolegend:1})+'</div>',endPanel)],
+ ['10-closed','10. The closed record: read only, alerts kept, no "due"',shell(head('13:24')+ended+alertBox(1)+grid({nodue:1}))],
+ ['11-started-in-error','11. Ending as "started in error": what the panel says before it is done',shell(head('08:40')+'<div class="dim">'+btns+grid({first:1,cols:8,nolegend:1})+'</div>',errPanel)],
+ ['12-after-error','12. After "started in error": a new record can be started, and the mistaken one can still be read',shell(none('<div class="card" style="font-size:13px">A record started at 08:00 was marked <b>started in error</b> by GP at 08:40: "Started on the wrong woman\'s chart. Meant for the woman in bed 4." <span style="color:var(--blue)">Show it</span><div style="margin-top:10px">'+grid({first:1,cols:8,allvoid:1,nolegend:1}).replace(/<tr class="st">.*?<\/tr>/,'')+'</div><div class="legend">Shown after choosing "Show it": every value struck through, nothing red, nothing to add.</div></div>'))],
+ ['13-visit-started','13. A visit started while the page is open: before, and within 5 seconds, with no reload',
+  '<div class="pair"><div><div class="lab">Before: no visit. The user chooses "Start visit" in the chart.</div>'+shell(noVisit,'',{novisit:1})+'</div><div><div class="lab">Within 5 seconds of the visit starting, without reloading</div>'+shell(none())+'</div></div>']];
+document.getElementById('out').innerHTML=S.map(s=>'<h2 class="cap">'+s[1]+'</h2><div class="scroll"><div class="screen" id="s'+s[0]+'"'+(s[0].startsWith('13')?' style="width:1680px"':'')+'>'+s[2]+'</div></div>').join('');
+})();
+</script>
+<!--/SCRIPT-->
+</body>
+</html>
