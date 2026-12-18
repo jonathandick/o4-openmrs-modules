@@ -1,0 +1,23 @@
+{
+  "extensions": [
+    {
+      "name": "labour-care-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "labourCareChartEntry",
+      "order": 20,
+      "meta": {
+        "slot": "patient-chart-labour-care-dashboard-slot",
+        "path": "labour-care"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "labour-care-record",
+      "slot": "patient-chart-labour-care-dashboard-slot",
+      "component": "labourCareRecord",
+      "online": true,
+      "offline": false
+    }
+  ]
+}
