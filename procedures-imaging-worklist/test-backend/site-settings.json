@@ -1,0 +1,14 @@
+{
+  "@o4-modules/procedures-imaging-worklist": {
+    "statWaitMinutes": 60,
+    "routineWaitHours": 24,
+    "notDoneReasons": [
+      { "id": "165179AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "label": "Equipment failure" },
+      { "id": "165386AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "label": "Equipment not available" },
+      { "id": "165400AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "label": "Technician not available" },
+      { "id": "127750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "label": "Refusal of treatment by patient" },
+      { "id": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "label": "Other" }
+    ],
+    "otherReason": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  }
+}
