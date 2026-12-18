@@ -29,7 +29,7 @@ This is a reader's summary. The authority is the foundation's build, which enfor
 **A module may use:**
 
 - React, and react-router's own functions for links, moves and the address.
-- OpenMRS 3's framework through its public entry, `@openmrs/esm-framework`: settings, translations, the logged-in user and location, and the shared parts of the screen.
+- OpenMRS 3's framework through its public entry, `@openmrs/esm-framework`: settings, translations, the logged-in user and location, the patient of the chart, and the shared parts of the screen.
 - Carbon, the design library OpenMRS 3 uses.
 - The foundation's one function for calling the backend, `callBackend` from `@o4/backend`, **from files in `src/data/` only**.
 - Ordinary libraries of its own, pinned.
