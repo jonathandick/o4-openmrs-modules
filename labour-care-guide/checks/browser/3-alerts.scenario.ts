@@ -1,5 +1,5 @@
 // Scenarios 10 to 17: alerts on screen.
-import { alertItems, backend, clockTo, col, enter, field, lc, logIn, madeUpPatient, open, record, startRecord, test, expect, type Woman } from './support.ts';
+import { alertItems, backend, clockTo, col, endRecord, enter, field, lc, logIn, madeUpPatient, open, record, startRecord, test, expect, type Woman } from './support.ts';
 import type { Page } from '@playwright/test';
 
 let w: Woman;
@@ -136,8 +136,8 @@ test('15. Time at one dilatation: a new dilatation, and the clock alone, raise n
   await expect(cervixAlert(page)).toHaveCount(0);
 });
 
-/** Records "pushing began" or "Birth recorded" with its time (names in ../README.md). */
-async function event(page: Page, which: 'pushing' | 'birth', time: string): Promise<void> {
+/** Records "pushing began" with its time (names in ../README.md). A birth is recorded by ending the record (amendment 1). */
+async function event(page: Page, which: 'pushing', time: string): Promise<void> {
   await lc(page).locator(`[data-labour-care-${which}]`).click();
   const form = page.locator('[data-labour-care-event-form]');
   await field(form, 'at').fill(col(time));
@@ -157,10 +157,11 @@ for (const [parity, short, limit] of [['0', '14:59', '15:00'], ['1', '13:59', '1
   });
 }
 
-test('16. Second stage: after "Birth recorded", no alert at any time', async ({ page }) => {
+// Amendment 1 reads "After 'Birth recorded'" as "after the record is ended with a birth".
+test('16. Second stage: after the record is ended with a birth, no alert at any time', async ({ page }) => {
   await started(page, '13:40', '0');
   await event(page, 'pushing', '12:00');
-  await event(page, 'birth', '13:30');
+  await endRecord(page, 'spontaneousVaginalBirth', { at: '13:30' });
   for (const t of ['15:00', '20:00']) {
     await clockTo(page, t);
     await expect(secondStageAlert(page)).toHaveCount(0);

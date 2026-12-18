@@ -1,5 +1,5 @@
 // Scenarios 18 to 22 and 24: correcting, the second stage and the end, another shift, "due".
-import { alertItems, backend, clockTo, col, field, get, lc, logIn, madeUpPatient, open, panel, post, record, startRecord, test, expect, type Woman } from './support.ts';
+import { alertItems, backend, cellAt, clockTo, col, endRecord, expectOwnLines, field, get, lc, logIn, madeUpPatient, open, panel, post, record, startRecord, test, expect, type Woman } from './support.ts';
 import type { Page } from '@playwright/test';
 
 let w: Woman;
@@ -11,7 +11,7 @@ async function started(page: Page, now: string): Promise<void> {
 const shown = (page: Page, row: number, value: string, time: string) =>
   lc(page).locator(`td[data-labour-care-cell][data-row="${String(row)}"] [data-labour-care-value="${value}"][data-time="${col(time)}"]`);
 
-async function event(page: Page, which: 'pushing' | 'birth', time: string): Promise<void> {
+async function event(page: Page, which: 'pushing', time: string): Promise<void> {
   await lc(page).locator(`[data-labour-care-${which}]`).click();
   const form = page.locator('[data-labour-care-event-form]');
   await field(form, 'at').fill(col(time));
@@ -48,6 +48,13 @@ test.describe('as the admin', () => {
     await record(page, '08:00', { baselineFhr: '140' });
     await expect(shown(page, 5, '140', '08:00')).toHaveAttribute('data-alert', 'false');
     await expect(wrong).toBeVisible();
+    // Amendment 1 (approved 18 Dec 2026): the new FHR "shows in the same cell, on its own line"
+    // (it read "shows beside it").
+    const cell = cellAt(page, 5, '08:00');
+    await expect(cell.locator('[data-labour-care-value]'), 'the struck-through 104 and the new 140, in one cell').toHaveCount(2);
+    await expect(cell.locator(`[data-labour-care-value="104"][data-time="${col('08:00')}"]`)).toHaveAttribute('data-voided', 'true');
+    await expect(cell.locator(`[data-labour-care-value="140"][data-time="${col('08:00')}"]`)).toHaveAttribute('data-alert', 'false');
+    await expectOwnLines(cell, cell.locator('[data-labour-care-value]'));
   });
 
   test('19. Nothing is edited', async ({ page }) => {
@@ -77,11 +84,12 @@ test.describe('as the admin', () => {
     await expect(field(panel(page), 'cervix')).toHaveCount(0);
   });
 
+  // Amendment 1 reads "After 'Birth recorded'" as "after the record is ended with a birth".
   test('21. Closing', async ({ page }) => {
     await started(page, '13:40');
     await record(page, '13:00', { baselineFhr: '104' });
     await event(page, 'pushing', '12:00');
-    await event(page, 'birth', '13:30');
+    await endRecord(page, 'spontaneousVaginalBirth', { at: '13:30' });
     await expect(lc(page).locator('[data-labour-care-record]')).toHaveCount(0);
     await expect(lc(page).locator('table[data-labour-care-grid]')).toBeVisible();
     await shown(page, 5, '104', '13:00').click();

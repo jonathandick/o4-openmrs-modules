@@ -11,6 +11,14 @@
 // checks do not read; they cannot be planted here (see ../README.md). Fault 14 is planted in
 // the browser instead (browser/support.ts, LCG_PLANT=14): every observation's time is replaced
 // by the time of saving on its way to the backend.
+//
+// Amendment 1: faults 18, 19 and 21 to 25 are planted in `buildGrid` (grid.ts), by changing the
+// values of each cell it gives; fault 32 in `secondStageAlert` (second-stage.ts). Both shapes
+// are the ones ../clinical/amendment-1.mts fixes. Faults 22 and 23 are screen faults in the spec's
+// check plan; planted here they are their pure half (every value of an alerting cell an alert; at
+// most three values a cell), and their screen half waits for the code. Faults 26, 27, 28 and 35
+// are planted in the browser (LCG_PLANT, browser/support.ts); 17, 20, 29 to 31, 33, 34 and 36 to
+// 38 are in the screens or the data folder, whose code these checks do not read.
 import { cpSync, existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 
@@ -39,6 +47,17 @@ const alertFault = (wrong) => (orig) =>
 const tableFault = (name, change) => (orig) =>
   `import { ${name} as right } from '${orig}';\n` +
   `export const ${name} = right.map((line: any) => (${change})(line));\n`;
+
+/** buildGrid passes through, then each cell's values are changed by `change(values, context)`. */
+const gridFault = (change) => (orig) =>
+  `import { buildGrid as right } from '${orig}';\n` +
+  `export function buildGrid(...args: any[]): any {\n` +
+  `  const g: any = (right as any)(...args);\n` +
+  `  const obs: any[] = args[2] ?? [];\n` +
+  `  for (const r of g.rows ?? []) for (const c of r.cells ?? []) {\n` +
+  `    const stage = (g.columns ?? []).find((x: any) => x.start === c.column)?.stage;\n` +
+  `    c.values = (${change})(c.values ?? [], { obs, stage, key: r.key });\n` +
+  `  }\n  return g;\n}\n`;
 
 const faults = {
   // 1. FHR alerts at "under 110 or over 160" (160 itself missed).
@@ -74,6 +93,36 @@ const faults = {
       `export function mayStart(dilatation: number): boolean {\n  return Number(dilatation) >= 4;\n}\n` +
       `export function readNumber(key: string, typed: string): any {\n` +
       `  return /cervi|dilat/i.test(key) && String(typed).trim() === '4' ? { value: 4 } : right(key, typed);\n}\n`,
+  ],
+  // 18. A cell shows only its latest value.
+  18: ['grid.ts', gridFault(`(vs) => (vs.length ? [vs.reduce((a, b) => (b.time >= a.time ? b : a))] : vs)`)],
+  // 19. A cell with an alert shows only the alerting value.
+  19: ['grid.ts', gridFault(`(vs) => (vs.some((v) => v.alert) ? vs.filter((v) => v.alert) : vs)`)],
+  // 21. A cell is ordered by time of saving.
+  21: [
+    'grid.ts',
+    gridFault(`(vs, o) => [...vs].sort((a, b) => o.obs.findIndex((x) => x.uuid === a.uuid) - o.obs.findIndex((x) => x.uuid === b.uuid))`),
+  ],
+  // 22. Every value in a cell that holds an alert is red and circled (its pure half).
+  22: ['grid.ts', gridFault(`(vs) => (vs.some((v) => v.alert) ? vs.map((v) => ({ ...v, alert: true })) : vs)`)],
+  // 23. A cell shows at most three values and "+2 more" (its pure half: the rest are left out).
+  23: ['grid.ts', gridFault(`(vs) => vs.slice(0, 3)`)],
+  // 24. Two equal values in a cell are shown once.
+  24: ['grid.ts', gridFault(`(vs) => vs.filter((v, i) => vs.findIndex((x) => String(x.value) === String(v.value)) === i)`)],
+  // 25. In the second stage a cell shows one value, the one furthest from normal.
+  25: [
+    'grid.ts',
+    gridFault(
+      `(vs, o) => (o.stage === 'second' && vs.length > 1 ? [vs.reduce((a, b) => (Math.abs(Number(b.value) - 135) > Math.abs(Number(a.value) - 135) ? b : a))] : vs)`,
+    ),
+  ],
+  // 32. The second-stage alert goes on being raised after a transfer (the ending is ignored).
+  32: [
+    'second-stage.ts',
+    (orig) =>
+      `import { secondStageAlert as right } from '${orig}';\n` +
+      `export function secondStageAlert(parity: number, pushingBeganAt: number, now: number, endedAt?: number): any {\n` +
+      `  return right(parity, pushingBeganAt, now);\n}\n`,
   ],
 };
 

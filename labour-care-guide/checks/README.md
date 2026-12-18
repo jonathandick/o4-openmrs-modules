@@ -1,14 +1,16 @@
 # Checks for the Labour Care Guide module
 
 Written from `../specs/labour-care-guide.md` (its 24 scenarios, its clinical rules table and its
-check plan) and from that spec's section "The slice's interface", without reading the module's
-code. The module must pass them unchanged; a check is never changed to make the module pass.
+check plan), from its amendment 1 (`../specs/labour-care-guide-amendment-1.md`: scenarios 25 to 43,
+planted faults 17 to 38, approved 18 Dec 2026) and from the spec's section "The slice's interface",
+without reading the module's code. The module must pass them unchanged; a check is never changed to
+make the module pass.
 
 | Folder      | What                                                                                                                       | Scenarios                              |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| `clinical/` | Tests of the pure functions of `src/clinical/` (Node's own test runner). No browser, no backend.                          | 3, 5, 7, 10, 11, 13, 15 and 16 (limits), 17; the table itself |
-| `browser/`  | Playwright scenarios on a site built with the module, against the O4 foundation's Docker test backend. Never dev3.        | 1 to 24                                |
-| `faults/`   | Plants one of the spec's planted faults in a copy of the module.                                                           | faults 1 to 6, 8 to 10, 14, 16         |
+| `clinical/` | Tests of the pure functions of `src/clinical/` (Node's own test runner). No browser, no backend.                          | 3, 5, 7, 10, 11, 13, 15 and 16 (limits), 16 (the rule), 17; the table itself; 26 to 32 (`grid.test.mts`), 38 (`second-stage.test.mts`) |
+| `browser/`  | Playwright scenarios on a site built with the module, against the O4 foundation's Docker test backend. Never dev3.        | 1 to 24; 25 (file 5); 26, 28, 29, 31 (file 6); 33 to 37, 39 to 43 (file 7) |
+| `faults/`   | Plants one of the spec's planted faults in a copy of the module.                                                           | faults 1 to 6, 8 to 10, 14, 16; 18, 19, 21 to 28, 32, 35 |
 
 The test files end in `.test.mts` and `.scenario.ts`, which the foundation's rule on backend calls
 leaves out; the browser scenarios reach the backend through Playwright's request context, only to
@@ -55,6 +57,19 @@ Faults 7, 11, 12, 13 and 15 cannot be planted yet: 7, 11, 12 and 15 are in parts
 13 is in the screens, whose code these checks do not read. They are to be planted by the session
 that has the code, against these checks, once those parts are built.
 
+**Amendment 1.** Faults 18, 19, 21 to 25 are planted in `buildGrid` (each cell's values changed on
+the way out) and fault 32 in `secondStageAlert`, with `plant.mjs` as above. Faults 22 and 23 are
+screen faults in the amendment's check plan; `plant.mjs` plants their pure half (every value of an
+alerting cell an alert; at most three values a cell), which `grid.test.mts` also catches; their
+screen half waits for the code. Faults 26, 27 and 28 are planted in the browser, in what the module
+sends to the backend (`LCG_PLANT=26|27|28`: the coded ending left out; a caesarean's answer replaced
+by a spontaneous birth's; the time she left saved under "Birth recorded"), and 35's backend half
+(`LCG_PLANT=35`: every void the page asks for is answered as done and never reaches the backend).
+Faults 17, 20, 29 to 31, 33, 34 and 36 to 38 are in the screens or the data folder, whose code
+these checks do not read: they are to be planted by a session that has the code. The thinnest
+slice (`05f5d47`) itself has faults 17 and 20 (the page reads the visit once; two values run
+together), so scenarios 25 and 26 are red on it for those reasons.
+
 ## Names the checks fix for what is not built yet
 
 The interface names everything the slice draws. For what it does not draw yet, the checks use the
@@ -75,14 +90,77 @@ is decided before the checks are locked, not by editing a check to pass.
   alerts it answers) with the fields `assessment` and `plan` and `[data-labour-care-plan-save]`;
   then `[data-labour-care-plan-state="recorded"]`, and in the grid's row `tr[data-labour-care-row="plan"]`
   a `[data-labour-care-plan-mark]` in the column of the plan's time, which opens its text.
-- Pushing began and Birth recorded: `[data-labour-care-pushing]` and `[data-labour-care-birth]`, each
-  opening `[data-labour-care-event-form]` with the field `at` and `[data-labour-care-event-save]`.
-  Second-stage columns have `data-stage="second"`.
+- Pushing began: `[data-labour-care-pushing]`, opening `[data-labour-care-event-form]` with the
+  field `at` and `[data-labour-care-event-save]`. Second-stage columns have `data-stage="second"`.
+  (A birth was `[data-labour-care-birth]` with the same form; amendment 1 replaced "Birth recorded"
+  by "End the record", below, and that name is no longer used.)
 - Alerts not tied to one value: the cervix rules C1 to C5 are listed with `data-row="19"`
   (the later examination's value also red), the second-stage rule C6 with `data-key="secondStage"`.
 - Initials: `[data-labour-care-initials][data-column="<time>"]` reading the initials of whoever
   recorded the entries in that column.
 - Due: `[data-labour-care-due]` reading "due" inside the cell of the next column to be filled.
+
+### Added for amendment 1
+
+The amendment names no screen element and no function. These follow the interface's pattern.
+
+- **The grid function.** `buildGrid(rowKeys, activeLabourDiagnosedAt, observations, now, record?)` of
+  `src/clinical/grid.ts`, times in milliseconds. `observations` is in the order they were saved, each
+  `{ uuid, key, value, time, voided? }` (`key` as in `ALERT_TABLE`, `time` the time of observation).
+  `record` is `{ pushingBeganAt? }`. It gives `{ columns, rows, alerts }`: `columns` in order, each
+  `{ start, stage: 'first' | 'second' }`; `rows`, one for each key asked for, each `{ key, cells }`,
+  a cell `{ column, values }` with `column` the column's `start`, its `values` top to bottom, each
+  `{ uuid, value, time, alert, voided }`; `alerts`, the list at the top, each `{ uuid, key, value,
+  time }`. A cell with no value may be left out. Values of equal time keep the order of saving:
+  scenario 32 lists "104 struck through, the new 140, and the 140 of 10:40", and that is the only
+  order of saving that gives it. (`clinical/amendment-1.mts`.)
+- **The second-stage rule.** `secondStageAlert(parity, pushingBeganAt, now, endedAt?)` of
+  `src/clinical/second-stage.ts` gives the time the alert was raised (pushing began plus the limit)
+  or nothing (`null`, `undefined` or `false`). `endedAt` is the time of birth or of leaving.
+- **A value's time and initials** (M5): pointing at or tapping a value shows
+  `[data-labour-care-value-detail]` (one visible at a time, anywhere on the page) with the time of
+  observation (`HH:MM`) and the recorder's initials (given name, family name). Not the `title`
+  attribute: a tablet cannot point.
+- **Ending a record.** `[data-labour-care-end]` ("End the record") on an open record opens
+  `[data-labour-care-end-form]`. The reason is `[data-labour-care-field="endReason"]`, five radio
+  buttons with the values `spontaneousVaginalBirth`, `assistedVaginalBirth`, `caesareanBirth`,
+  `transferred`, `startedInError`, each labelled with the amendment's words, none checked. Then the
+  fields `endedAt` (date and time of birth, or of leaving), `transferredTo` (text) and `errorReason`
+  (text, for started in error). `[data-labour-care-end-save]` is off until the reason and what it
+  asks are filled in. A refused time has `[data-labour-care-field-error="endedAt"]` saying why, and
+  saves nothing. With started in error chosen, `[data-labour-care-end-warning]` says what will
+  happen. A save the backend refuses keeps the panel open with its values and shows
+  `[data-labour-care-end-failed]`.
+- **The ending in the header**: `[data-labour-care-header-item="ended"]` with `data-value` the
+  reason and `data-time` the time of birth or of leaving, reading "Record ended: caesarean birth"
+  (or "spontaneous vaginal birth", "assisted vaginal birth", "transferred to <place>"), the time, and
+  "Recorded by" with the initials. An ending marked entered in error keeps its item, with
+  `data-voided="true"`, struck through. Clicking the ending offers `[data-labour-care-entered-in-error]`
+  and the same error form as a value.
+- **After started in error**: the page is `not-started` again, with `[data-labour-care-earlier]`
+  naming the earlier record (its start time, "started in error", who and why) and
+  `[data-labour-care-earlier-show]`, which shows it in `[data-labour-care-earlier-record]`: its grid,
+  read only.
+- **Settings** for the backend reads, under `concepts.`: `labourRecordEnded` (coded) with the answers
+  `recordEndedSpontaneousVaginalBirth`, `recordEndedAssistedVaginalBirth`, `recordEndedCaesareanBirth`,
+  `recordEndedTransferred`; `birthRecorded` and `transferredAt` (date and time); `transferredTo` (text).
+  The test site's settings file and the test backend's dictionary gain them.
+
+## Checks changed to follow amendment 1
+
+Changing a check to match an approved change of the spec; none is loosened.
+
+- **Scenario 18** (`browser/4-correcting-and-the-end.scenario.ts`). The amendment changes "A new FHR
+  140 at the same time shows beside it" to "shows in the same cell, on its own line". The check
+  asserted only that the new 140 was plain and the struck-through 104 still visible. It still asserts
+  both, and now also: the 08:00 cell holds exactly these two values, the 104 voided and the 140 plain,
+  and each is on a line of its own, wholly inside the cell, the cell not scrolling. It does not fix
+  which of the two is on top: both have the same time, and scenario 18 does not say.
+- **Scenarios 16 and 21** (`browser/3-alerts.scenario.ts`, `browser/4-correcting-and-the-end.scenario.ts`).
+  The amendment reads "After 'Birth recorded'" as "after the record is ended with a birth", meaning
+  unchanged. The step that recorded the birth through `[data-labour-care-birth]` now ends the record
+  with a spontaneous vaginal birth at the same time, through "End the record". What is asserted after
+  it is unchanged.
 
 ## What these checks do not do
 
@@ -92,3 +170,9 @@ is decided before the checks are locked, not by editing a check to pass.
 - Scenario 19 checks for no edit button, no field holding the saved value, and no write to an
   observation other than voiding; it cannot prove no screen anywhere offers an edit.
 - No type check is run on these files: the modules repository has no tooling yet.
+- Amendment 1: the time at which a record was marked started in error, and the time in "Recorded by
+  ... at", are not checked: the browser's clock is set two days back and the backend's is not, so
+  which clock the module shows them by cannot be told apart here. Rule E8 is checked for the header
+  only (scenario 43). Whether a tall row stays readable on a small tablet is not checked. The vitals
+  page is read for "96" (scenario 41) after O3 has drawn it, with a control read while the record
+  stands; it does not check which concept O3 reads.
