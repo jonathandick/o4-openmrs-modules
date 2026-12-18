@@ -92,6 +92,24 @@ Row numbers are this spec's and are carried into `src/clinical/`. Limits: the mo
 - **SSC 2021:** Evans L, Rhodes A, Alhazzani W, et al. *Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021.* Intensive Care Med. 2021;47(11):1181–1247. It recommends an initial target MAP of 65 mmHg for adults with septic shock on vasopressors. **This module's reading:** a MAP under 65 is out of range for every patient, septic or not.
 - **KDIGO 2012:** Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group. *KDIGO Clinical Practice Guideline for Acute Kidney Injury.* Kidney Int Suppl. 2012;2(1):1–138. Its urine criterion for acute kidney injury is under 0.5 mL/kg/h for 6 hours. **This module's reading:** one hour under 0.5 is marked; the mark says nothing about acute kidney injury, which needs six hours.
 
+## Clinical choices made for the demonstration
+
+Made by the spec's author so the builder need not stop for them. **Each is not verified by the project owner.** Changing one is a change to the rows table and its scenarios, nothing else.
+
+| # | Choice | Source |
+|---|---|---|
+| K1 | A value is out of range when NEWS2 gives it any score above 0 (rows 1, 2, 5, 6, 11, 12). | NEWS2 (above); the "above 0" reading is the module's own. |
+| K2 | NEWS2's SpO2 scale 1 for every patient; scale 2 is not offered. | NEWS2 |
+| K3 | Diastolic pressure, FiO2, oxygen flow, PEEP, respiratory support and every volume are never out of range. | None: NEWS2 scores none of them, and no single published threshold was chosen for them. |
+| K4 | A MAP under 65 mmHg is out of range for every adult. | SSC 2021, whose target is for septic shock on vasopressors; the widening to every patient is the module's own. |
+| K5 | One clock hour of urine under 0.5 mL/kg is out of range, using the latest weight on record. | KDIGO 2012, whose criterion is six hours; the single hour is the module's own. |
+| K6 | Level of consciousness is AVPU, four values; the "C" of NEWS2's ACVPU (new confusion) is not offered, and GCS is left out. | NEWS2 uses ACVPU; CIEL 162643's answer list has the four of AVPU. |
+| K7 | Seven kinds of respiratory support, from room air to invasive ventilation, as one coded row. | None. The list is the author's, from CIEL's answers that exist. |
+| K8 | FiO2 is entered as a percentage, 21 to 100. | CIEL 165927 is a whole-number percentage (B11). |
+| K9 | A fluid day starts at 07:00 unless a site sets another time. | None. AMPATH's package uses 08:00; KenyaEMR's fluid chart uses midnight. |
+| K10 | The module's limits of plausibility (the "Module's limits" column). | None. They only catch typing errors; the dictionary's limits apply too. |
+| K11 | MAP is worked out as (systolic + 2 × diastolic) ÷ 3. | The usual bedside estimate, used by both implementers' packages; no clinical source was read for it. |
+
 ## What the module never does
 
 - It does not decide care: no score, no trend, no "worsening", no advice, no call to anyone.
@@ -272,6 +290,20 @@ Drawn before anything is built from [mockups/mockups.html](mockups/mockups.html)
 | 8. Close-up of cells | [mockups/8-cells.png](mockups/8-cells.png) |
 
 O3's own warning before a half-typed form is thrown away looks as the Labour Care Guide's mockup 18.
+
+## What production would need
+
+**Nothing the Docker test backend lacks.** The module needs only the core REST API (visits, encounters, observations, concepts) and the dictionary entries of the test set-up. No data is mocked, and no screen says it is. Checked on 18 Dec 2026: the test backend also runs `emrapi` and `bedmanagement` (`GET /admissionLocation` answers with the "Inpatient Ward"), so a later version that shows the patient's bed, as AMPATH's does, could read it there without mocking.
+
+A real site would need:
+
+- **The dictionary entries:** the 23 CIEL concepts (a site with CIEL has them), the four of the module's own with their mappings, and the encounter type "Critical care chart". On the test backend the set-up makes them one by one through REST; a real site would import them.
+- **Its admission and discharge encounter types** named in the settings, and admissions recorded as encounters (as O3's ward app does through emrapi).
+- **Its own ranges** if K1 to K5 do not suit its units; this version cannot change them by setting.
+
+## Checks set aside
+
+None yet. On this demonstration module, a check that is wrong or stuck may be corrected or set aside by the session that meets it; it is listed here with the scenario, what was wrong, and what was done. Results are still reported as they are.
 
 ## What it leaves out
 
