@@ -12,7 +12,9 @@ export const END_REASONS = [
 export type EndReason = (typeof END_REASONS)[number];
 
 /** Whether the reason closes the record with a birth. */
-export const isBirth = (reason: EndReason) =>
+export const isBirth = (
+  reason: EndReason,
+): reason is 'spontaneousVaginalBirth' | 'assistedVaginalBirth' | 'caesareanBirth' =>
   reason === 'spontaneousVaginalBirth' ||
   reason === 'assistedVaginalBirth' ||
   reason === 'caesareanBirth';

@@ -16,6 +16,11 @@ export interface Observation {
   time: number;
   /** Marked entered in error (voided in the backend). */
   voided?: boolean;
+  /**
+   * Rule D2: the answer is none of the row's values. `value` is then the dictionary's own name for
+   * it. It is shown as it is, never as one of the Guide's codes, and is never an alert.
+   */
+  unknown?: boolean;
 }
 
 /** What the record knows besides its observations. */
@@ -40,6 +45,8 @@ export interface GridValue {
   time: number;
   alert: boolean;
   voided: boolean;
+  /** Rule D2: not one of the row's values; see `Observation.unknown`. */
+  unknown?: boolean;
 }
 
 export interface GridRow {
@@ -156,12 +163,14 @@ export function buildGrid(
       const column = columnFor(columns, o.time);
       if (column === undefined) continue;
       const voided = o.voided === true;
+      const unknown = o.unknown === true;
       const value: GridValue = {
         uuid: o.uuid,
         value: o.value,
         time: o.time,
-        alert: !voided && (isAlert(key, o.value) || timeAlerts.has(o.uuid)),
+        alert: !voided && !unknown && (isAlert(key, o.value) || timeAlerts.has(o.uuid)),
         voided,
+        ...(unknown ? { unknown } : {}),
       };
       const cell = cells.get(column.start);
       if (cell === undefined) cells.set(column.start, [value]);
@@ -171,7 +180,10 @@ export function buildGrid(
   });
 
   const alerts = ordered
-    .filter((o) => o.voided !== true && (isAlert(o.key, o.value) || timeAlerts.has(o.uuid)))
+    .filter(
+      (o) =>
+        o.voided !== true && o.unknown !== true && (isAlert(o.key, o.value) || timeAlerts.has(o.uuid)),
+    )
     .map((o) => ({ uuid: o.uuid, key: o.key, value: o.value, time: o.time }));
 
   return { columns, rows, alerts };

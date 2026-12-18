@@ -244,6 +244,9 @@ export function RecordView({
                               <span
                                 className="lcg-value"
                                 data-labour-care-value={String(value.value)}
+                                {...(value.unknown === true
+                                  ? { 'data-unknown': 'true', 'data-value': String(value.value) }
+                                  : {})}
                                 data-obs={value.uuid}
                                 data-alert={value.alert ? 'true' : 'false'}
                                 data-voided={value.voided ? 'true' : 'false'}
@@ -264,6 +267,14 @@ export function RecordView({
                               >
                                 {String(value.value)}
                               </span>
+                              {value.unknown === true && (
+                                <span className="lcg-quiet lcg-unknown-note" data-labour-care-unknown-note="">
+                                  {t(
+                                    'notOneOfValues',
+                                    'not one of the values of this row; not checked against the Guide’s alert',
+                                  )}
+                                </span>
+                              )}
                             </span>
                           );
                         })}

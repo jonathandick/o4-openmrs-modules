@@ -7,6 +7,15 @@
 // encounter of the corrections type; reading finds those ids and asks the backend for each
 // observation by its id, which it will give even once voided (docs/backend-friction.md).
 import { callBackend } from '@o4/backend';
+import {
+  answerSetting,
+  codeOfSetting,
+  descentCode,
+  descentNumber,
+  isCodedRow,
+  isDescent,
+  type DictionaryLimits,
+} from '../clinical/answers.ts';
 import { isBirth, type EndReason } from '../clinical/ending.ts';
 import type { ConceptSetting, Settings } from '../settings.ts';
 
@@ -35,6 +44,11 @@ export interface RecordedObs {
   recorder: string;
   /** When it was saved, for putting equal times in the order they were saved. */
   savedAt: number;
+  /**
+   * Rule D2: the answer is none of the row's values. `value` is then the dictionary's own name for
+   * it (or the text saved), and the page shows it as not one of the row's values.
+   */
+  unknown?: boolean;
 }
 
 export interface PlanEntry {
@@ -127,9 +141,42 @@ function backendTime(time: number): string {
 
 const timeOf = (text: unknown) => new Date(String(text)).getTime();
 const idOf = (value: unknown) => (value as { uuid?: string } | null)?.uuid;
+const nameOf = (value: unknown) => (value as { display?: string } | null)?.display;
 /** A coded answer is an object with an id; anything else is the value itself. */
 const plain = (value: unknown): number | string =>
   typeof value === 'object' && value !== null ? (idOf(value) ?? '') : (value as number | string);
+
+/**
+ * What an observation of a row holds, as the module names it (amendment 3). A coded row's answer
+ * is turned back into the Guide's code through the answer table (D1); descent's number into its
+ * fifths. Anything else under the row is `unknown` (D2): shown by its name, never guessed.
+ */
+function readValue(
+  key: string,
+  raw: unknown,
+  settings: Settings,
+): { value: number | string; unknown?: true } | undefined {
+  if (isCodedRow(key)) {
+    const id = idOf(raw);
+    if (id === undefined) {
+      const text = String(raw ?? '');
+      return text === '' ? undefined : { value: text, unknown: true };
+    }
+    for (const [name, concept] of Object.entries(settings.concepts)) {
+      if (concept !== id) continue;
+      const code = codeOfSetting(key, name);
+      if (code !== undefined) return { value: code };
+    }
+    return { value: nameOf(raw) ?? id, unknown: true };
+  }
+  if (key === 'descent') {
+    if (typeof raw === 'number' && isDescent(raw)) return { value: descentCode(raw) };
+    const text = String(typeof raw === 'object' ? (nameOf(raw) ?? idOf(raw) ?? '') : (raw ?? ''));
+    return text === '' ? undefined : { value: text, unknown: true };
+  }
+  const value = plain(raw);
+  return value === '' ? undefined : { value };
+}
 
 /** The concept of each of the Guide's rows, by the row's key. */
 const rowConcept = (key: string): ConceptSetting =>
@@ -218,6 +265,7 @@ interface Flat {
 
 const ENDING_SETTINGS: readonly ConceptSetting[] = [
   'labourRecordEnded',
+  'disposition',
   'birthRecorded',
   'transferredAt',
   'transferredTo',
@@ -239,12 +287,13 @@ function assemble(flat: Flat[], settings: Settings, allowVoidedStart: boolean): 
   const observations: RecordedObs[] = [];
   for (const key of ROW_KEYS) {
     for (const f of of(rowConcept(key))) {
-      const value = plain(f.obs.value);
-      if (value === '') continue;
+      const read = readValue(key, f.obs.value, settings);
+      if (read === undefined) continue;
       observations.push({
         uuid: f.obs.uuid,
         key,
-        value,
+        value: read.value,
+        ...(read.unknown === true ? { unknown: true } : {}),
         time: timeOf(f.obs.obsDatetime),
         voided: f.voided,
         encounterUuid: f.encounterUuid,
@@ -277,24 +326,22 @@ function assemble(flat: Flat[], settings: Settings, allowVoidedStart: boolean): 
 
   const pushing = of('pushingBegan').find((f) => !f.voided);
 
-  const answers: [string, EndedHow][] = [
+  // Amendment 3: a birth is a method of delivery (with the time of birth); a transfer is a
+  // disposition whose answer is "transferred out", with the time she left as its own time.
+  const births: [string, EndedHow][] = [
     [c.recordEndedSpontaneousVaginalBirth, 'spontaneousVaginalBirth'],
     [c.recordEndedAssistedVaginalBirth, 'assistedVaginalBirth'],
     [c.recordEndedCaesareanBirth, 'caesareanBirth'],
-    [c.recordEndedTransferred, 'transferred'],
   ];
   const endings: Ending[] = [];
-  for (const f of of('labourRecordEnded')) {
-    const reason = answers.find(([uuid]) => uuid === idOf(f.obs.value))?.[1];
-    if (reason === undefined) continue;
+  const addEnding = (f: Flat, reason: EndedHow) => {
     const same = flat.filter((g) => g.encounterUuid === f.encounterUuid);
     const pick = (setting: ConceptSetting) => same.find((g) => g.setting === setting);
-    const timeObs = pick(isBirth(reason) ? 'birthRecorded' : 'transferredAt');
-    const to = pick('transferredTo');
+    const to = isBirth(reason) ? undefined : pick('transferredTo');
     endings.push({
       encounterUuid: f.encounterUuid,
       reason,
-      time: timeOf(timeObs?.obs.value ?? f.obs.obsDatetime),
+      time: timeOf(isBirth(reason) ? (pick('birthRecorded')?.obs.value ?? f.obs.obsDatetime) : f.obs.obsDatetime),
       ...(to === undefined ? {} : { to: String(plain(to.obs.value)) }),
       obsUuids: same
         .filter((g) => g.setting !== undefined && ENDING_SETTINGS.includes(g.setting))
@@ -303,6 +350,13 @@ function assemble(flat: Flat[], settings: Settings, allowVoidedStart: boolean): 
       recorder: f.recorder,
       savedAt: f.savedAt,
     });
+  };
+  for (const f of of('labourRecordEnded')) {
+    const reason = births.find(([uuid]) => uuid === idOf(f.obs.value))?.[1];
+    if (reason !== undefined) addEnding(f, reason);
+  }
+  for (const f of of('disposition')) {
+    if (idOf(f.obs.value) === c.recordEndedTransferred) addEnding(f, 'transferred');
   }
   endings.sort((a, b) => a.savedAt - b.savedAt);
 
@@ -501,6 +555,21 @@ export async function saveStart(
   await saveLabour(patientUuid, visit, settings, observations);
 }
 
+/**
+ * What the backend is sent for a row's value (amendment 3): a coded row, the concept of the
+ * answer's setting; descent, the number of fifths; every other row, the value itself.
+ */
+function valueToSave(key: string, value: number | string, settings: Settings): number | string {
+  if (isCodedRow(key)) {
+    const setting = answerSetting(key, String(value));
+    const concept = setting === undefined ? undefined : settings.concepts[setting as ConceptSetting];
+    if (concept === undefined || concept === '') throw new Error(`${String(value)} is not a value of ${key}`);
+    return concept;
+  }
+  if (key === 'descent') return descentNumber(String(value));
+  return value;
+}
+
 /** One save of the entry panel. Only the values given are saved; a row left out saves nothing. */
 export async function saveObservations(
   patientUuid: string,
@@ -511,7 +580,7 @@ export async function saveObservations(
 ): Promise<void> {
   const observations: NewObs[] = Object.entries(values).map(([key, value]) => ({
     concept: settings.concepts[rowConcept(key)],
-    value,
+    value: valueToSave(key, value, settings),
     at: observedAt,
   }));
   if (observations.length === 0) return;
@@ -549,9 +618,18 @@ export async function savePushing(
   ]);
 }
 
+/** A date as the clinic's clock reads it, `2026-12-18`: the day she left, not the backend's day. */
+function clinicDate(time: number): string {
+  const d = new Date(time);
+  const two = (n: number) => String(n).padStart(2, '0');
+  return `${String(d.getFullYear())}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+
 /**
- * Ending the record with a birth or a transfer: one encounter holding how it ended and, for a
- * birth, the time of birth; for a transfer, the time she left and where to, if typed.
+ * Ending the record with a birth or a transfer (amendment 3). A birth is one encounter holding the
+ * method of delivery and the time of birth. A transfer is one encounter holding the disposition
+ * "transferred out", the date she left (the existing concept keeps no time, so the time she left
+ * is each observation's own time) and where to, if typed. A transfer saves no method of delivery.
  */
 export async function saveEnding(
   patientUuid: string,
@@ -562,22 +640,62 @@ export async function saveEnding(
   to: string,
 ): Promise<void> {
   const c = settings.concepts;
-  const answer = {
-    spontaneousVaginalBirth: c.recordEndedSpontaneousVaginalBirth,
-    assistedVaginalBirth: c.recordEndedAssistedVaginalBirth,
-    caesareanBirth: c.recordEndedCaesareanBirth,
-    transferred: c.recordEndedTransferred,
-  }[reason];
-  const observations: NewObs[] = [{ concept: c.labourRecordEnded, value: answer, at: endedAt }];
+  const observations: NewObs[] = [];
   if (isBirth(reason)) {
+    const answer = {
+      spontaneousVaginalBirth: c.recordEndedSpontaneousVaginalBirth,
+      assistedVaginalBirth: c.recordEndedAssistedVaginalBirth,
+      caesareanBirth: c.recordEndedCaesareanBirth,
+    }[reason];
+    observations.push({ concept: c.labourRecordEnded, value: answer, at: endedAt });
     observations.push({ concept: c.birthRecorded, value: backendTime(endedAt), at: endedAt });
   } else {
-    observations.push({ concept: c.transferredAt, value: backendTime(endedAt), at: endedAt });
+    observations.push({ concept: c.disposition, value: c.recordEndedTransferred, at: endedAt });
+    observations.push({ concept: c.transferredAt, value: clinicDate(endedAt), at: endedAt });
     if (to.trim() !== '') {
       observations.push({ concept: c.transferredTo, value: to.trim(), at: endedAt });
     }
   }
   await saveLabour(patientUuid, visit, settings, observations);
+}
+
+/** The rows whose number concept the dictionary may limit, by the row's key. */
+const LIMITED_ROWS = [
+  'baselineFhr',
+  'pulse',
+  'systolicBp',
+  'diastolicBp',
+  'temperature',
+  'contractionsPer10Min',
+  'contractionDuration',
+  'cervix',
+] as const;
+
+/**
+ * Rule D3: the lowest and highest value the site's dictionary accepts for each number row, read
+ * when a form opens (one call for each number concept: docs/backend-friction.md). A row whose
+ * limits cannot be read has none, and the backend decides when it is saved.
+ */
+export async function readLimits(settings: Settings): Promise<Record<string, DictionaryLimits>> {
+  const found = await Promise.all(
+    LIMITED_ROWS.map(async (key): Promise<[string, DictionaryLimits]> => {
+      try {
+        const concept = (await callBackend(
+          `/ws/rest/v1/concept/${encodeURIComponent(settings.concepts[rowConcept(key)])}?v=custom:(lowAbsolute,hiAbsolute)`,
+        )) as { lowAbsolute?: number | null; hiAbsolute?: number | null };
+        return [
+          key,
+          {
+            ...(typeof concept.lowAbsolute === 'number' ? { low: concept.lowAbsolute } : {}),
+            ...(typeof concept.hiAbsolute === 'number' ? { high: concept.hiAbsolute } : {}),
+          },
+        ];
+      } catch {
+        return [key, {}];
+      }
+    }),
+  );
+  return Object.fromEntries(found);
 }
 
 /** Lists what is about to be voided, so that it can be found again. */
