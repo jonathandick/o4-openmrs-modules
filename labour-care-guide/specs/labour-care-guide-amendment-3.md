@@ -1,6 +1,6 @@
 # Labour care: amendment 3
 
-**Status: a draft for the project owner. Not approved.** Its scenarios are 61 to 72 and its planted faults 62 to 80. Nothing here is built. No check has been written or edited for it, and the test set-up is unchanged.
+**Status: approved by the project owner on 18 Dec 2026:** scenarios 61 to 72, the proposals marked P, and the three questions at the end, each as recommended. Its planted faults are 62 to 81. Nothing here is built yet. No check has been written or edited for it yet, and the test set-up is unchanged; the approved spec's table (rows 15 and 16) is edited by the checks session, with the checks that read it.
 
 ## Why
 
@@ -286,7 +286,7 @@ Each change stands only when this amendment is approved. The checks session chan
 2. "Clear" amniotic fluid is CIEL 1115 "Normal".
 3. Risk factors stay free text, under a concept of the module's own with a related mapping to CIEL 160079.
 
-The scenarios are not yet approved. The questions as they were put are kept below.
+The scenarios and the proposals marked P were approved the same day. The questions as they were put are kept below.
 
 ### 1. A fetal heart rate under 40 cannot be saved under the community dictionary's concept. Keep that concept?
 
