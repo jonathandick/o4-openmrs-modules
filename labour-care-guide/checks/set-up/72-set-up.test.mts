@@ -59,6 +59,12 @@ const CIEL_ADDED: Record<number, string | undefined> = {
   164899: 'N/A', 164900: 'Coded', 166527: 'Coded', 166528: 'Numeric', 166529: 'Numeric',
   167151: undefined, 168727: undefined, 168728: undefined, 168729: undefined, 170029: 'Text',
 };
+// The answers the set-up adds whose datatype and class the amendment states (read from CIEL on Open
+// Concept Lab, just above "Tried against the Docker test backend"): each datatype N/A, class Finding.
+const CIEL_ANSWER_KIND: Record<number, [datatype: string, conceptClass: string]> = {
+  164148: ['N/A', 'Finding'], 167151: ['N/A', 'Finding'], 168727: ['N/A', 'Finding'],
+  168728: ['N/A', 'Finding'], 168729: ['N/A', 'Finding'],
+};
 // The answer lists the set-up gives the coded questions it adds (the module's lists).
 const ANSWERS_OF: Record<number, number[]> = {
   5630: [1170, 118159, 1171],
@@ -159,6 +165,23 @@ describe('72. The test set-up uses existing concepts', { concurrency: false }, (
       if (!hasMap(c, SAME, /^CIEL$/, n)) problems.push(`CIEL ${n}: no SAME-AS mapping to CIEL ${n}`);
       const found = await get<{ results: { uuid: string }[] }>(`concept?source=CIEL&code=${n}`);
       if (!(found?.results ?? []).some((r) => r.uuid === id)) problems.push(`CIEL ${n}: not found by its mapping (?source=CIEL&code=${n})`);
+    }
+    assert.deepEqual(problems, []);
+  });
+
+  test('CIEL 164148, 167151, 168727, 168728 and 168729 are each made with datatype N/A and class Finding', async () => {
+    const problems: string[] = [];
+    for (const [n, [datatype, conceptClass]] of Object.entries(CIEL_ANSWER_KIND)) {
+      const id = idOfCiel(Number(n));
+      const c = await get<{ datatype: { display: string }; conceptClass: { display: string } }>(
+        `concept/${id}?v=custom:(datatype:(display),conceptClass:(display))`,
+      );
+      if (!c) {
+        problems.push(`CIEL ${n}: no concept under ${id}`);
+        continue;
+      }
+      if (c.datatype.display !== datatype) problems.push(`CIEL ${n}: datatype ${c.datatype.display}, not ${datatype}`);
+      if (c.conceptClass.display !== conceptClass) problems.push(`CIEL ${n}: class ${c.conceptClass.display}, not ${conceptClass}`);
     }
     assert.deepEqual(problems, []);
   });
