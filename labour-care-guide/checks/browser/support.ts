@@ -237,10 +237,196 @@ export const valueAt = (page: Page, row: number | string, value: string, time: s
 
 export const alertItems = (page: Page): Locator => lc(page).locator('[data-labour-care-alerts] [data-labour-care-alert-item]');
 
+// ---- Amendment 1: several values in a cell, and ending a record ----
+
+/** A row's cell for a column ("06:00"), within the record (or within `scope`). */
+export const cellAt = (page: Page, row: number | string, hhmm: string, scope?: Locator): Locator =>
+  (scope ?? lc(page)).locator(`td[data-labour-care-cell][data-row="${String(row)}"][data-column="${col(hhmm)}"]`);
+
+/** Red, as the existing checks read it: a colour whose red is high and green and blue low. */
+export const red = /rgb\((1\d\d|2\d\d), \d{1,2}, \d{1,2}\)/;
+
+/**
+ * Rules M2 and M4 on screen: the values are on lines of their own, each below the one before it in
+ * the page's order, each wholly inside its cell, and the cell does not scroll.
+ */
+export async function expectOwnLines(cell: Locator, values: Locator): Promise<void> {
+  await cell.scrollIntoViewIfNeeded();
+  const c = await cell.boundingBox();
+  expect(c, 'the cell is drawn').toBeTruthy();
+  let bottom = -Infinity;
+  const n = await values.count();
+  for (let i = 0; i < n; i++) {
+    const v = values.nth(i);
+    await expect(v, `value ${String(i + 1)} is visible`).toBeVisible();
+    const b = (await v.boundingBox())!;
+    const text = (await v.textContent()) ?? '';
+    expect(b.y, `value ${String(i + 1)} ("${text}") starts below value ${String(i)}, on a line of its own`).toBeGreaterThanOrEqual(bottom - 1);
+    expect(b.x, `value ${String(i + 1)} is not cut off on the left`).toBeGreaterThanOrEqual(c!.x - 1);
+    expect(b.y, `value ${String(i + 1)} is not cut off at the top`).toBeGreaterThanOrEqual(c!.y - 1);
+    expect(b.x + b.width, `value ${String(i + 1)} is not cut off on the right`).toBeLessThanOrEqual(c!.x + c!.width + 1);
+    expect(b.y + b.height, `value ${String(i + 1)} is not cut off at the bottom`).toBeLessThanOrEqual(c!.y + c!.height + 1);
+    bottom = b.y + b.height;
+  }
+  const scrolls = await cell.evaluate((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1);
+  expect(scrolls, 'the cell does not scroll; its row grows').toBe(false);
+}
+
+/** The initials of a user's person, given name then family name, as the backend has them. */
+export async function initialsOf(username: string, password: string): Promise<string> {
+  const api = await request.newContext({
+    baseURL: `${backendUrl}/ws/rest/v1/`,
+    httpCredentials: { username, password, send: 'always' },
+  });
+  const s = await get<{ user: { person: { display: string } } }>(api, 'session?v=full');
+  const words = s.user.person.display.trim().split(/\s+/);
+  return `${words[0]?.[0] ?? ''}${words[words.length - 1]?.[0] ?? ''}`.toUpperCase();
+}
+
+/** A second, made-up user who is a provider: Grace Owusu, initials GO. */
+export async function madeUpMidwife(api: APIRequestContext): Promise<{ username: string; password: string }> {
+  const person = await post<{ uuid: string }>(api, 'person', {
+    names: [{ givenName: 'Grace', familyName: 'Owusu' }],
+    gender: 'F',
+    birthdate: '1990-02-02',
+  });
+  const role = (await get<{ results: { uuid: string; display: string }[] }>(api, 'role?v=default&limit=100')).results.find(
+    (r) => r.display === 'System Developer',
+  );
+  const username = `lcgmidwife${String(Date.now())}`;
+  const password = 'Midwife2026x';
+  await post(api, 'user', { username, password, person: person.uuid, roles: [role?.uuid] });
+  await post(api, 'provider', { person: person.uuid, identifier: username });
+  return { username, password };
+}
+
+/** Records "pushing began" with its time (names in ../README.md). */
+export async function pushingBegan(page: Page, time: string): Promise<void> {
+  await lc(page).locator('[data-labour-care-pushing]').click();
+  const form = page.locator('[data-labour-care-event-form]');
+  await field(form, 'at').fill(col(time));
+  await form.locator('[data-labour-care-event-save]').click();
+  await expect(form).toBeHidden({ timeout: 30_000 });
+}
+
+/** The five reasons of the ending panel, as the checks name them (../README.md). */
+export const endReasons = {
+  spontaneousVaginalBirth: { label: 'Spontaneous vaginal birth', words: 'spontaneous vaginal birth', answer: 'recordEndedSpontaneousVaginalBirth' },
+  assistedVaginalBirth: { label: 'Assisted vaginal birth (vacuum or forceps)', words: 'assisted vaginal birth', answer: 'recordEndedAssistedVaginalBirth' },
+  caesareanBirth: { label: 'Caesarean birth', words: 'caesarean birth', answer: 'recordEndedCaesareanBirth' },
+  transferred: { label: 'Transferred to another facility', words: 'transferred', answer: 'recordEndedTransferred' },
+  startedInError: { label: 'Started in error', words: 'started in error', answer: '' },
+} as const;
+export type EndReason = keyof typeof endReasons;
+
+export const endForm = (page: Page): Locator => page.locator('[data-labour-care-end-form]');
+
+/** Opens "End the record" and gives its panel. */
+export async function openEnd(page: Page): Promise<Locator> {
+  await lc(page).locator('[data-labour-care-end]').click();
+  await expect(endForm(page)).toBeVisible();
+  return endForm(page);
+}
+
+/** Fills the open ending panel: the reason, then what it asks. Does not save. */
+export async function fillEnd(
+  page: Page,
+  reason: EndReason,
+  o: { at?: string; to?: string; why?: string } = {},
+): Promise<Locator> {
+  const form = endForm(page);
+  await fill(form, 'endReason', reason);
+  if (o.at !== undefined) await field(form, 'endedAt').fill(col(o.at));
+  if (o.to !== undefined) await field(form, 'transferredTo').fill(o.to);
+  if (o.why !== undefined) await field(form, 'errorReason').fill(o.why);
+  return form;
+}
+
+/** Ends the record and waits for the panel to close. */
+export async function endRecord(
+  page: Page,
+  reason: EndReason,
+  o: { at?: string; to?: string; why?: string } = {},
+): Promise<void> {
+  await openEnd(page);
+  const form = await fillEnd(page, reason, o);
+  await form.locator('[data-labour-care-end-save]').click();
+  await expect(form).toBeHidden({ timeout: 30_000 });
+}
+
+/** The header's line saying how the record ended; the one in force, or one marked entered in error. */
+export const ended = (page: Page): Locator =>
+  lc(page).locator('[data-labour-care-header-item="ended"]:not([data-voided="true"])');
+export const endedInError = (page: Page): Locator =>
+  lc(page).locator('[data-labour-care-header-item="ended"][data-voided="true"]');
+
+/** Marks something on the record entered in error, with a reason; checks the reason is required. */
+export async function markEnteredInError(page: Page, target: Locator, reason: string): Promise<void> {
+  await target.click();
+  await page.locator('[data-labour-care-entered-in-error]').click();
+  const form = page.locator('[data-labour-care-error-form]');
+  await expect(form.locator('[data-labour-care-error-save]'), 'not without a reason').toBeDisabled();
+  await field(form, 'errorReason').fill(reason);
+  await form.locator('[data-labour-care-error-save]').click();
+  await expect(form).toBeHidden({ timeout: 30_000 });
+}
+
+/** The labour care observations of the woman's encounters that are not voided, by setting name. */
+export async function liveObs(api: APIRequestContext, w: Woman, name: string): Promise<SavedObs[]> {
+  const s = await settings(api);
+  const uuid = s.concepts[name];
+  expect(uuid, `the site sets concepts.${name}`).toBeTruthy();
+  return (await labourEncounters(api, w)).flatMap((e) => e.obs).filter((o) => o.concept.uuid === uuid && !o.voided);
+}
+
+/** An observation as the backend now has it, with why it was voided. */
+export const obsNow = (api: APIRequestContext, uuid: string) =>
+  get<{ voided: boolean; auditInfo?: { voidReason?: string } }>(api, `obs/${uuid}?v=full`);
+
+/** The same time, read back from the backend (a date-and-time value or obsDatetime). */
+export const sameTime = (saved: unknown, hhmm: string): boolean => Date.parse(String(saved)) === at(hhmm);
+
 /** A planted fault in the browser, for showing the checks go red (../faults/README). */
 export const test = base.extend<{ plant: void }>({
   plant: [
     async ({ page }, use) => {
+      const plant = process.env['LCG_PLANT'] ?? '';
+      if (['26', '27', '28'].includes(plant)) {
+        // Amendment 1's faults 26 to 28, planted in what the module sends to the backend.
+        const s = (await (await page.request.get(`${siteUrl}labour-care.config.json`)).json())[moduleName] as {
+          concepts: Record<string, string>;
+        };
+        await page.route(/\/ws\/rest\/v1\/encounter$/, async (route) => {
+          const req = route.request();
+          if (req.method() !== 'POST') return route.continue();
+          const body = req.postDataJSON() as { obs?: { concept?: string | { uuid: string }; value?: unknown }[] };
+          const id = (c: unknown) => (typeof c === 'string' ? c : (c as { uuid?: string } | undefined)?.uuid);
+          const ofConcept = (o: { concept?: unknown }, name: string) => id(o.concept) === s.concepts[name];
+          if (plant === '26') {
+            // 26. Ending saves the time and no reason.
+            body.obs = (body.obs ?? []).filter((o) => !ofConcept(o, 'labourRecordEnded'));
+          }
+          for (const o of body.obs ?? []) {
+            // 27. A caesarean birth is saved as a vaginal birth.
+            if (plant === '27' && ofConcept(o, 'labourRecordEnded') && id(o.value) === s.concepts['recordEndedCaesareanBirth']) {
+              o.value = s.concepts['recordEndedSpontaneousVaginalBirth'];
+            }
+            // 28. A transfer saves its time as a time of birth.
+            if (plant === '28' && ofConcept(o, 'transferredAt')) o.concept = s.concepts['birthRecorded'];
+          }
+          return route.continue({ postData: JSON.stringify(body) });
+        });
+      }
+      if (plant === '35') {
+        // 35, its backend half: started in error leaves the record's observations unvoided. Every
+        // void the page asks for is answered as done and never reaches the backend.
+        await page.route(/\/ws\/rest\/v1\/(obs|encounter)\/[0-9a-f-]{36}/, async (route) => {
+          const req = route.request();
+          if (req.method() === 'DELETE') return route.fulfill({ status: 204 });
+          if (req.method() === 'POST' && /void/i.test(req.postData() ?? '')) return route.fulfill({ status: 200, json: { voided: true } });
+          return route.continue();
+        });
+      }
       if (process.env['LCG_PLANT'] === '14') {
         // Fault 14: the time of observation is ignored and the time of saving is used.
         await page.route(/\/ws\/rest\/v1\/encounter$/, async (route) => {
