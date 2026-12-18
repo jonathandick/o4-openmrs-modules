@@ -1,6 +1,6 @@
 # Labour care: amendment 2
 
-**Status: draft, not approved.** It changes two things the project owner decided on 18 Dec 2026 after looking at the built module. Nothing here is built. No check has been written or edited for it.
+**Status: approved by the project owner on 18 Dec 2026:** its scenarios 44 to 60, with both questions at its end answered as recommended, and the patient of the chart added to contract 1's allowed list. It changes two things the project owner decided on 18 Dec 2026 after looking at the built module. Nothing here is built. No check has been written or edited for it.
 
 ## Why
 
@@ -19,7 +19,7 @@ Both were tried on 18 Dec 2026 on a scratch copy of the module, built into the f
   - reloading the browser page lost the form with no warning.
 - **O3's own way of showing a piece by rule: it works, but it cannot see the patient here.** A rule written in `routes.json` (`displayExpression`) was obeyed for the module's menu entry: one that was true showed it, one that was false hid it. But the chart hands its left menu only the logged-in user, the menu's base address and the current address. The patient is not among them, so a rule that names the patient's sex fails, and O3 then hides the entry for everyone.
 - **What did work for the menu:** the entry itself reads the patient of the chart it is drawn in and draws nothing for a man. In the trial it read the patient through the framework's public `usePatient`. The entry was absent from a man's menu and present in a woman's.
-- **For the foundation, not settled here:** contract 1's allowed list names what a module may ask the framework for ("settings, translations, the logged-in user and location, and O3's shared parts of the screen"). The patient of the chart is not named. The build does not refuse `usePatient`. Either the list gains it, or the entry reads the patient's sex through the module's data folder, which is inside the contract as written and costs one more call each time a chart is opened.
+- **For the foundation, settled on 18 Dec 2026: the allowed list gains the patient of the chart,** so the entry reads the patient through the framework's public entry. As first written: contract 1's allowed list names what a module may ask the framework for ("settings, translations, the logged-in user and location, and O3's shared parts of the screen"). The patient of the chart is not named. The build does not refuse `usePatient`. Either the list gains it, or the entry reads the patient's sex through the module's data folder, which is inside the contract as written and costs one more call each time a chart is opened.
 
 ## 1. The menu entry follows the patient's recorded sex
 
@@ -181,6 +181,8 @@ Each change below stands only when this amendment is approved. A check already w
 - **How the checks give a site a different setting** (scenarios 47 and 48) under the foundation's one command for checking a module.
 
 ## Two questions for the project owner
+
+**Both answered on 18 Dec 2026 as recommended:** only the entry form moves to the side panel now; the time of observation follows the clock until the first value is typed, then stays (rule P6, scenario 57).
 
 ### 1. Do the module's other forms move to the chart's side panel too?
 
