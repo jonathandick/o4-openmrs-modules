@@ -1,0 +1,36 @@
+{
+  "extensions": [
+    {
+      "name": "critical-care-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "criticalCareChartEntry",
+      "order": 21,
+      "meta": {
+        "slot": "patient-chart-critical-care-chart-dashboard-slot",
+        "path": "critical-care-chart"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "critical-care-chart-record",
+      "slot": "patient-chart-critical-care-chart-dashboard-slot",
+      "component": "criticalCareChartRecord",
+      "online": true,
+      "offline": false
+    }
+  ],
+  "workspaces2": [
+    {
+      "name": "critical-care-chart-entry-workspace",
+      "component": "criticalCareChartEntryWorkspace",
+      "window": "critical-care-chart-entry"
+    }
+  ],
+  "workspaceWindows2": [
+    {
+      "name": "critical-care-chart-entry",
+      "group": "patient-chart"
+    }
+  ]
+}
