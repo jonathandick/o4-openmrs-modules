@@ -445,6 +445,73 @@ export const test = base.extend<{ plant: void }>({
           await route.fulfill({ response, json: all });
         });
       }
+      if (plant === '53') {
+        // Amendment 2's fault 53 (the form, with the first woman's values, is open on the second
+        // woman's chart), planted on the screen: the entry form, as it last stood with its values,
+        // is drawn again at the right once it has gone while the address names another patient than
+        // the one whose chart it was opened on.
+        await page.addInitScript(() => {
+          let kept: HTMLElement | null = null;
+          let openedFor: string | null = null;
+          let drawn = false;
+          const patient = (): string | null => /\/patient\/([0-9a-f-]{36})\//.exec(location.pathname)?.[1] ?? null;
+          const frame = (): void => {
+            const live = Array.from(document.querySelectorAll<HTMLElement>('[data-labour-care-panel]')).find(
+              (e) => !e.hasAttribute('data-lcg-plant') && e.checkVisibility(),
+            );
+            if (live) {
+              if (!kept) openedFor = patient();
+              live.querySelectorAll('input, textarea').forEach((f) => f.setAttribute('value', (f as HTMLInputElement).value));
+              kept = live.cloneNode(true) as HTMLElement;
+            } else if (kept && !drawn && patient() && patient() !== openedFor) {
+              kept.setAttribute('data-lcg-plant', '53');
+              Object.assign(kept.style, { position: 'fixed', top: '48px', right: '0', width: '360px', background: 'white', zIndex: '8000' });
+              document.body.appendChild(kept);
+              drawn = true;
+            } else if (kept && !drawn) {
+              kept = null;
+            }
+            requestAnimationFrame(frame);
+          };
+          requestAnimationFrame(frame);
+        });
+      }
+      if (plant === '61') {
+        // Amendment 2's fault 61 (a save pressed while the warning shows is made for the patient
+        // the address names), planted in two parts. On the screen: the pointer passes through the
+        // layer under O3's warning, so "Save" under it can be pressed (which the scenario allows).
+        // On the way to the backend: a new encounter is made for the patient the address names,
+        // in her active visit, whatever patient the module sent.
+        await page.addInitScript(() => {
+          const frame = (): void => {
+            for (const d of Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"], [role="alertdialog"]'))) {
+              if (!/Discard changes/.test(d.textContent ?? '') || !d.checkVisibility()) continue;
+              d.style.pointerEvents = 'auto';
+              for (let e = d.parentElement; e && e !== document.body; e = e.parentElement) {
+                const r = e.getBoundingClientRect();
+                if (r.width >= innerWidth - 1 && r.height >= innerHeight - 1) e.style.pointerEvents = 'none';
+              }
+            }
+            requestAnimationFrame(frame);
+          };
+          requestAnimationFrame(frame);
+        });
+        await page.route(/\/ws\/rest\/v1\/encounter$/, async (route) => {
+          const req = route.request();
+          if (req.method() !== 'POST') return route.continue();
+          const named = /\/patient\/([0-9a-f-]{36})\//.exec(new URL(page.url()).pathname)?.[1];
+          const body = req.postDataJSON() as { patient?: string | { uuid: string }; visit?: unknown };
+          const sent = typeof body.patient === 'string' ? body.patient : body.patient?.uuid;
+          if (!named || named === sent) return route.continue();
+          body.patient = named;
+          const visits = (await (await page.request.get(`${backendUrl}/ws/rest/v1/visit?patient=${named}&includeInactive=false`)).json()) as {
+            results: { uuid: string }[];
+          };
+          if (visits.results[0]) body.visit = visits.results[0].uuid;
+          else delete body.visit;
+          return route.continue({ postData: JSON.stringify(body) });
+        });
+      }
       if (process.env['LCG_PLANT'] === '14' || plant === '56') {
         // Amendment 2's fault 56 (the time keeps following the clock after a value is typed, so
         // the time saved is the time of saving) is planted the same way as fault 14.
@@ -600,71 +667,113 @@ export const homeLink = (page: Page): Locator =>
  * Does not wait for the chart.
  */
 export async function searchAndOpen(page: Page, other: Woman): Promise<void> {
+  await (await searchResult(page, other)).click();
+}
+/** O3's "Search patient", her name typed, and her result in the list, not yet followed. */
+export async function searchResult(page: Page, other: Woman): Promise<Locator> {
   await page.getByRole('button', { name: 'Search patient' }).click();
   const box = page.getByRole('searchbox', { name: /Search for a patient/ });
   await box.fill(other.name ?? '');
   const result = page.locator(`a[href*="/patient/${other.uuid}/chart"]`).first();
   await expect(result).toBeVisible({ timeout: 30_000 });
-  await result.click();
+  return result;
 }
 
 /**
- * Scenario 55's watch. At every frame the browser draws, while the address names `second`, it
- * notes whether any of the first woman's form or data is on screen: the entry form, a field
- * holding 140, her name, or her record (its header's time of diagnosis, `firstDiagnosed`).
- * Read and stopped with `stopWatch`, which gives one line for each thing seen, with when.
+ * Scenario 55's watch: never anything of two women on screen at once.
+ *
+ * At every frame the browser draws while it is armed, it notes what of each woman is on screen
+ * (drawn, not hidden; under O3's dimmed layer still counts): her name (family name, which is hers
+ * alone), her identifier (as her banner shows it), her record (its header's time of diagnosis) and,
+ * for the first woman, her entry form and a field holding what she typed. A frame holding anything
+ * of both women is a mix, and gives one line: what of each, when, under which address, and whether
+ * the warning was up. The address is not looked at for the verdict: O3 changes it before it asks.
+ *
+ * It is armed by the user's own click on a link to the second woman's chart (the move), and stays
+ * armed until `disarm` (after "Keep editing" has brought her back) or `stopWatch`. Before the click
+ * the second woman's name is in O3's search list beside the first woman's chart: that is her
+ * search, not a move, and is not watched.
  */
-export async function watchUnder(page: Page, second: Woman, first: Woman, firstDiagnosed: string): Promise<void> {
+export interface Marks {
+  /** Family name, unique to each made-up woman (both are "Abena"). */
+  family: string;
+  identifier: string;
+  /** Her record's time of diagnosis, as the header's `data-value` has it. */
+  diagnosed: string;
+}
+export async function identifierOf(api: APIRequestContext, w: Woman): Promise<string> {
+  const p = await get<{ identifiers: { identifier: string }[] }>(api, `patient/${w.uuid}?v=custom:(identifiers:(identifier))`);
+  const id = p.identifiers[0]?.identifier;
+  if (!id) throw new Error(`no identifier for ${w.uuid}`);
+  return id;
+}
+export async function watchMix(page: Page, second: Woman, a: Marks & { typed: string }, b: Marks): Promise<void> {
   await page.evaluate(
-    ({ secondUuid, firstName, secondName, firstDiagnosed }) => {
-      const g = window as unknown as { lcgLeaks: string[]; lcgStop: boolean };
-      g.lcgLeaks = [];
-      g.lcgStop = false;
+    ({ secondUuid, a, b }) => {
+      const g = window as unknown as { lcgMix: { lines: string[]; armed: boolean; stop: boolean; frames: number } };
+      if (g.lcgMix) {
+        g.lcgMix.stop = false;
+        return;
+      }
+      g.lcgMix = { lines: [], armed: false, stop: false, frames: 0 };
       const t0 = performance.now();
+      document.addEventListener(
+        'click',
+        (e) => {
+          if (e.target instanceof Element && e.target.closest(`a[href*="/patient/${secondUuid}/chart"]`)) g.lcgMix.armed = true;
+        },
+        true,
+      );
       const shown = (e: Element): boolean => (e as HTMLElement).checkVisibility({ visibilityProperty: true, opacityProperty: false });
+      const any = (sel: string): boolean => Array.from(document.querySelectorAll(sel)).some(shown);
+      const of = (m: { family: string; identifier: string; diagnosed: string }, text: string): string[] => {
+        const seen: string[] = [];
+        if (text.includes(m.family)) seen.push(`name (${m.family})`);
+        if (text.includes(m.identifier)) seen.push(`identifier (${m.identifier})`);
+        if (any(`[data-labour-care-header-item="diagnosedAt"][data-value="${m.diagnosed}"]`)) seen.push('record');
+        return seen;
+      };
       const frame = (): void => {
-        if (g.lcgStop) return;
-        if (location.pathname.includes(`/patient/${secondUuid}/`)) {
+        if (g.lcgMix.stop) return;
+        if (g.lcgMix.armed) {
+          g.lcgMix.frames += 1;
           const text = document.body.innerText;
-          const seen: string[] = [];
-          if (Array.from(document.querySelectorAll('[data-labour-care-panel]')).some(shown)) seen.push('the entry form');
-          if (
-            Array.from(document.querySelectorAll('input, textarea')).some(
-              (e) => shown(e) && (e as HTMLInputElement).value === '140',
-            )
-          )
-            seen.push('a field holding 140');
-          if (text.includes(firstName)) seen.push(`her name (${firstName})`);
-          if (
-            Array.from(
-              document.querySelectorAll(`[data-labour-care-header-item="diagnosedAt"][data-value="${firstDiagnosed}"]`),
-            ).some(shown)
-          )
-            seen.push('her record');
-          if (seen.length > 0) {
+          const first = of(a, text);
+          if (any('[data-labour-care-panel]')) first.push('an entry form');
+          if (Array.from(document.querySelectorAll('input, textarea')).some((e) => shown(e) && (e as HTMLInputElement).value === a.typed))
+            first.push(`a field holding ${a.typed}`);
+          const second = of(b, text);
+          if (first.length > 0 && second.length > 0) {
             const warning = Array.from(document.querySelectorAll('[role="dialog"], [role="alertdialog"]')).some(
               (d) => shown(d) && /Discard changes/.test(d.textContent ?? ''),
             );
-            const line = `${seen.join(', ')} under ${location.pathname}${warning ? ', the warning up' : ''}${
-              text.includes(secondName) ? ', the second woman\'s name on screen too' : ''
+            const line = `the first woman's ${first.join(', ')} with the second woman's ${second.join(', ')}, under ${location.pathname}${
+              warning ? ', the warning up' : ''
             }`;
-            if (!g.lcgLeaks.some((l) => l.endsWith(line))) g.lcgLeaks.push(`at ${Math.round(performance.now() - t0)} ms: ${line}`);
+            if (!g.lcgMix.lines.some((l) => l.endsWith(line))) g.lcgMix.lines.push(`at ${Math.round(performance.now() - t0)} ms: ${line}`);
           }
         }
         requestAnimationFrame(frame);
       };
       requestAnimationFrame(frame);
     },
-    { secondUuid: second.uuid, firstName: first.name ?? '', secondName: second.name ?? '', firstDiagnosed },
+    { secondUuid: second.uuid, a, b },
   );
-
 }
-export const stopWatch = (page: Page): Promise<string[]> =>
+/** Stops watching until the next click on a link to the second woman's chart. */
+export const disarm = (page: Page): Promise<void> =>
   page.evaluate(() => {
-    const g = window as unknown as { lcgLeaks: string[]; lcgStop: boolean };
-    g.lcgStop = true;
-    return g.lcgLeaks;
+    (window as unknown as { lcgMix: { armed: boolean } }).lcgMix.armed = false;
   });
+/** Stops the watch; gives the mixes seen and how many frames were looked at. */
+export const stopWatch = (page: Page): Promise<{ lines: string[]; frames: number }> =>
+  page.evaluate(() => {
+    const g = window as unknown as { lcgMix: { lines: string[]; stop: boolean; frames: number } };
+    g.lcgMix.stop = true;
+    return { lines: g.lcgMix.lines, frames: g.lcgMix.frames };
+  });
+/** The page's visible text (under O3's dimmed layer included). */
+export const visibleText = (page: Page): Promise<string> => page.evaluate(() => document.body.innerText);
 
 /** A mark on this very page: a reload, or leaving the site and coming back, wipes it. */
 export async function markPage(page: Page): Promise<void> {

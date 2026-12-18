@@ -17,9 +17,11 @@ import {
   expectSamePage,
   field,
   homeLink,
+  identifierOf,
   keepEditing,
   labourEncounters,
   lc,
+  leftMenu,
   liveObs,
   logIn,
   madeUpMidwife,
@@ -32,7 +34,7 @@ import {
   panelClose,
   record,
   sameTime,
-  searchAndOpen,
+  searchResult,
   settings,
   startRecord,
   test,
@@ -41,7 +43,10 @@ import {
   type,
   values,
   stopWatch,
-  watchUnder,
+  disarm,
+  visibleText,
+  watchMix,
+  type Marks,
   type Woman,
 } from './support.ts';
 import { devices, type Locator, type Page } from '@playwright/test';
@@ -204,36 +209,71 @@ test('54. Leaving her chart asks first', async ({ page }) => {
   expect(await entries(w), 'nothing new in the backend').toEqual([]);
 });
 
-// Scenario 55 looks, at every frame the browser draws from the moment she sets off for the second
-// woman's chart until that chart has settled after "Discard changes", at whether the address names
-// the second woman; and, whenever it does, at whether any of these is on screen:
-//   - the entry form (`[data-labour-care-panel]`, drawn and not hidden);
-//   - a field holding the 140 she typed;
-//   - the first woman's name (given and family), anywhere in the page's visible text;
-//   - the first woman's record: its header's time of diagnosis, 06:00 (the second woman's is 07:00).
-// Any one of them, at any frame, fails the scenario, and the message lists what was seen and when
-// (whether the warning was up, whether the second woman's name was on screen too).
-test('55. Never on another patient\'s chart', async ({ page }) => {
+// Scenario 55, as reworded and approved on 18 Dec 2026: never beside another patient. O3 changes the
+// address to the second woman's before it asks, so the address is not what is judged. What is: from
+// the move (her click on the second woman in O3's search) until she has answered and the chart she
+// is on has settled, no frame the browser draws holds anything of both women at once (`watchMix` in
+// support.ts: name, identifier, record; the first woman's form or a field holding 140). And, at the
+// moments the scenario names: while the warning shows, the first woman's name and form are on
+// screen and nothing of the second; after "Discard changes", the second woman's name, no entry form,
+// nothing of the first.
+async function twoWomen(page: Page): Promise<{ second: Woman; first: Marks & { typed: string }; other: Marks }> {
   const api = await backend();
   const second = await madeUpPatient(api);
   await started(page, '07:20', second, '07:00', '2');
   await started(page, '07:20');
-  const p = await openEntry(page);
-  await type(p, { baselineFhr: '140' });
+  await type(await openEntry(page), { baselineFhr: '140' });
+  const family = (x: Woman): string => (x.name ?? '').split(' ').pop() ?? '';
+  return {
+    second,
+    first: { family: family(w), identifier: await identifierOf(api, w), diagnosed: col('06:00'), typed: '140' },
+    other: { family: family(second), identifier: await identifierOf(api, second), diagnosed: col('07:00') },
+  };
+}
 
-  await watchUnder(page, second, w, col('06:00'));
-
-  await searchAndOpen(page, second);
+/** While the warning shows: the first woman's name and her form holding 140, nothing of the second. */
+async function expectFirstOnly(page: Page, first: Marks, other: Marks): Promise<void> {
   await expect(discardWarning(page)).toBeVisible();
+  const text = await visibleText(page);
+  expect(text.includes(first.family), 'while the warning shows, the first woman\'s name is on screen').toBe(true);
+  await expect(panel(page), 'and her form').toBeVisible();
+  await expect(fhr(panel(page)), 'holding 140').toHaveValue('140');
+  expect(text.includes(other.family), 'not the second woman\'s name').toBe(false);
+  expect(text.includes(other.identifier), 'not her identifier').toBe(false);
+}
+
+test('55. Never beside another patient', async ({ page }) => {
+  const { second, first, other } = await twoWomen(page);
+  await watchMix(page, second, first, other);
+
+  // She goes to the second woman's chart; "Keep editing".
+  await (await searchResult(page, second)).click();
+  await expectFirstOnly(page, first, other);
+  await keepEditing(page).click();
+  await expect(discardWarning(page)).toHaveCount(0);
+  await expect(page, 'she is on the first woman\'s chart').toHaveURL(chartAddress(w));
+  await expect(panel(page)).toBeVisible();
+  await expect(fhr(panel(page)), 'the form holds 140').toHaveValue('140');
+  await page.waitForTimeout(2_000);
+  await disarm(page);
+
+  // She goes again; "Discard changes".
+  await (await searchResult(page, second)).click();
+  await expectFirstOnly(page, first, other);
   await discardChanges(page).click();
   await expect(discardWarning(page)).toHaveCount(0);
   await expect(page, 'she goes where she was going').toHaveURL(chartAddress(second));
   await menuSettled(page, second);
-  const leaks = await stopWatch(page);
-  expect.soft(leaks, 'nothing of the first woman is on screen under the second woman\'s address').toEqual([]);
-  await expect(panel(page), 'the second chart shows no entry form').toHaveCount(0);
+  const watched = await stopWatch(page);
+  expect.soft(watched.lines, `nothing of the two women on screen at once (${String(watched.frames)} frames looked at)`).toEqual([]);
+  expect(watched.frames, 'the watch looked').toBeGreaterThan(0);
+  const text = await visibleText(page);
+  expect(text.includes(other.family), 'the screen holds the second woman\'s name').toBe(true);
+  await expect(panel(page), 'no entry form').toHaveCount(0);
+  expect(text.includes(first.family), 'nothing of the first woman: not her name').toBe(false);
+  expect(text.includes(first.identifier), 'not her identifier').toBe(false);
 
-  // Her own form is untouched.
+  // The second woman's own form is untouched.
   await chartPage(page, 'Labour care');
   await expect(lc(page)).toHaveAttribute('data-state', 'record', { timeout: 30_000 });
   await expect(lc(page).locator('[data-labour-care-header-item="diagnosedAt"]')).toHaveAttribute('data-value', col('07:00'));
@@ -245,6 +285,73 @@ test('55. Never on another patient\'s chart', async ({ page }) => {
 
   expect(await entries(w), 'nothing saved for the first woman').toEqual([]);
   expect(await entries(second), 'nothing saved for the second woman').toEqual([]);
+});
+
+/**
+ * Tries to press the entry form's "Save" while the warning shows, by every means a user has, and
+ * says what each did. The keyboard: Tab, up to 40 times, through whatever it reaches; on the
+ * form's "Save", Enter; in one of the form's fields, Enter (a form's own submit). Nothing in the
+ * warning is pressed. Then the pointer: a click where "Save" is drawn, whatever is on top there.
+ */
+async function trySave(page: Page): Promise<string[]> {
+  const tried: string[] = [];
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press('Tab');
+    const at = await page.evaluate(() => {
+      const a = document.activeElement;
+      if (!a || !a.closest('[data-labour-care-panel]')) return null;
+      return a.matches('[data-labour-care-save]') ? 'save' : a.matches('input, select, textarea') ? 'field' : 'other';
+    });
+    if (at === 'save' || at === 'field') {
+      await page.keyboard.press('Enter');
+      tried.push(at === 'save' ? 'the keyboard reached "Save" and pressed Enter' : 'the keyboard reached a field of the form and pressed Enter');
+      await page.waitForTimeout(1_000);
+      if (at === 'save') break;
+    }
+  }
+  if (tried.length === 0) tried.push('the keyboard did not reach the form');
+  const save = panel(page).locator('[data-labour-care-save]');
+  const box = (await save.count()) > 0 && (await save.isVisible()) ? await save.boundingBox() : null;
+  const view = page.viewportSize();
+  if (box && view && box.x + box.width / 2 < view.width && box.y + box.height / 2 < view.height && box.x >= 0 && box.y >= 0) {
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    const top = await page.evaluate(([x, y]) => {
+      const e = document.elementFromPoint(x!, y!);
+      return e ? (e.closest('[data-labour-care-save]') ? '"Save" itself' : `${e.tagName.toLowerCase()}.${String(e.className).slice(0, 60)}`) : 'nothing';
+    }, [x, y]);
+    await page.mouse.click(x, y);
+    tried.push(`the pointer clicked where "Save" is drawn (on top there: ${top})`);
+    await page.waitForTimeout(1_000);
+  } else {
+    tried.push('"Save" is not drawn in view, so the pointer cannot reach it');
+  }
+  return tried;
+}
+
+test('55. A save pressed while the warning shows is the first woman\'s or none', async ({ page }) => {
+  const { second, first, other } = await twoWomen(page);
+  await watchMix(page, second, first, other);
+  await (await searchResult(page, second)).click();
+  await expectFirstOnly(page, first, other);
+
+  const tried = await trySave(page);
+  test.info().annotations.push({ type: 'save tried', description: tried.join('; ') });
+
+  // Whatever that did, she then answers "Discard changes" if she is still asked, and the chart she
+  // is on settles; the watch runs through it.
+  if ((await discardWarning(page).count()) > 0) {
+    await discardChanges(page).click();
+    await expect(discardWarning(page)).toHaveCount(0);
+  }
+  await page.waitForTimeout(3_000);
+  await expect(leftMenu(page).getByRole('link', { name: 'Vitals & Biometrics', exact: true })).toBeVisible({ timeout: 60_000 });
+  await page.waitForTimeout(3_000);
+  const watched = await stopWatch(page);
+  expect.soft(watched.lines, 'nothing of the two women on screen at once').toEqual([]);
+
+  expect(await entries(second), `never saved for the second woman (${tried.join('; ')})`).toEqual([]);
+  expect([[], [['baselineFhr', 140]]], `saved for the first woman or not at all (${tried.join('; ')})`).toContainEqual(await entries(w));
 });
 
 test('56. The button twice', async ({ page }) => {

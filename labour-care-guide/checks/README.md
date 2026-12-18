@@ -3,8 +3,8 @@
 Written from `../specs/labour-care-guide.md` (its 24 scenarios, its clinical rules table and its
 check plan), from its amendment 1 (`../specs/labour-care-guide-amendment-1.md`: scenarios 25 to 43,
 planted faults 17 to 38, approved 18 Dec 2026), from its amendment 2
-(`../specs/labour-care-guide-amendment-2.md`: scenarios 44 to 60, planted faults 39 to 60, approved
-18 Dec 2026) and from the spec's section "The slice's interface" as amendment 2 changes it,
+(`../specs/labour-care-guide-amendment-2.md`: scenarios 44 to 60, planted faults 39 to 61, approved
+18 Dec 2026; scenario 55 reworded and fault 61 added, approved the same day) and from the spec's section "The slice's interface" as amendment 2 changes it,
 without reading the module's code. The module must pass them unchanged; a check is never changed to
 make the module pass.
 
@@ -273,21 +273,8 @@ form's: they need the code, for the builder's session.
 
 ### What these checks do not do
 
-- **Scenario 55 looks at every frame the browser draws**, from the moment she sets off for the
-  second woman's chart until that chart has settled after "Discard changes". At each frame whose
-  address names the second woman it fails if any of these is on screen (drawn, not hidden): the
-  entry form, a field holding the 140 she typed, the first woman's name, or the first woman's record
-  (its header's time of diagnosis). The message says what was seen, when, whether the warning was up
-  and whether the second woman's name was on screen too. **Found while writing it:** with O3's own
-  "Record vitals" side panel on the same site, half typed, going to another patient's chart through
-  O3's search changes the address to the other patient's first; the warning then shows over the
-  first patient's chart, her name, her banner and her half-typed form, all still on screen.
-  Scenario 55's own watch, run once on that panel with 140 typed, reported "a field holding 140,
-  her name … under /openmrs/spa/patient/<the second patient>/chart/, the warning up", and not the
-  second patient's name: so the watch sees what it is meant to see. So
-  scenario 55 is likely to be red on the built module unless the module keeps the address from
-  changing before the warning, which the amendment does not say it can. That is for the project
-  owner to settle (the amendment's "What I do not know"); the check is not made weaker for it.
+- **Scenario 55** is described under "Scenario 55, reworded", below. It does not judge the
+  address: while the warning shows, the address may already name the second woman.
 - Scenario 54 does not ask what is on screen while the warning is up: in the same trial the address
   was already the home page's.
 - Not checked: tablet width; a reload or closing the tab with a form open (the amendment accepts
@@ -295,3 +282,84 @@ form's: they need the code, for the builder's session.
   menu costs a second call to the backend.
 - Scenario 44 watches for a link reading "Labour care" anywhere on the page, not only in the left
   menu; so does every "no entry" check.
+
+### Scenario 55, reworded
+
+The project owner reworded scenario 55 and added fault 61 on 18 Dec 2026, after the check first
+written for it was found to fail on O3's own side panel. That change to the check is approved; no
+other check changed with it. `browser/9-side-panel.scenario.ts` has two tests for it, and
+`watchMix`, `disarm`, `searchResult` and the planted faults 53 and 61 in `browser/support.ts` are
+for it alone (`searchAndOpen`, which scenario 46 uses, is unchanged in what it does).
+
+**What went.** The old watch failed whenever anything of the first woman was on screen while the
+address named the second. O3 changes the address before it asks, so that part is gone. The address
+is no longer looked at for the verdict.
+
+**The watch now** (`watchMix`). From the move (her click on the second woman's result in O3's
+search, caught as the click itself) until she has answered and the chart she is on has settled, at
+every frame the browser draws, it notes what of each woman is on screen, drawn and not hidden, under
+O3's dimmed layer included: her name (the family name, which is each made-up woman's alone; both
+are "Abena"), her identifier (as her banner shows it), her record (the header's time of diagnosis,
+06:00 for the first and 07:00 for the second), and for the first woman the entry form and any field
+holding the 140 she typed. A frame with anything of both women fails the scenario, and the message
+says what of each, when, under which address and whether the warning was up. Before the click, the
+second woman's name in O3's search list beside the first woman's chart is her search, not a move,
+and is not watched; the watch is also paused after "Keep editing" has brought her back, until she
+clicks again.
+
+**First test, "Never beside another patient":** the move; while the warning shows, the first
+woman's name and her form holding 140 are on screen, and not the second woman's name or identifier;
+"Keep editing": the first woman's chart, the form holding 140; the move again; the same while the
+warning shows; "Discard changes": the second woman's address, her chart settled, her name on screen,
+no entry form, not the first woman's name or identifier; the watch found no mix; "Record
+observations" on her record opens an untouched form; nothing saved for either woman.
+
+**Second test, "A save pressed while the warning shows is the first woman's or none":** the move;
+while the warning shows, "Save" is tried by every means a user has, and what each did is written
+into the test's result: the keyboard (Tab, up to 40 times, through whatever it reaches; Enter on the
+form's "Save", or in one of its fields; nothing in the warning is pressed), then the pointer (a click
+where "Save" is drawn, whatever is on top there, and what that was). Then "Discard changes" if she is
+still asked, the chart settles, and the backend is read: nothing for the second woman; for the first,
+nothing or exactly the 140. The watch runs through it too. It is a test of its own because a save
+that the scenario allows (for the first woman) would close the form, and the first test needs it
+open.
+
+**Planted faults 53 and 61, in the browser** (`LCG_PLANT=<n>` with the browser scenarios):
+
+- **53** (the form, with the first woman's values, is open on the second woman's chart): on the
+  screen. The entry form as it last stood, with its values, is drawn again at the right once the
+  module's own has gone while the address names another patient than the one whose chart it was
+  opened on. The first test must go red: the watch sees her form and 140 with the second woman's
+  name, and "no entry form" fails.
+- **61** (a save pressed while the warning shows is made for the patient the address names): in two
+  parts. On the screen, the pointer passes through the layer under O3's warning, so "Save" can be
+  pressed (the scenario allows that); on the way to the backend, a new encounter is made for the
+  patient the address names, in her active visit, whatever patient the module sent. The second test
+  must go red: the backend holds the 140 for the second woman.
+
+**In the code, for the builder's session.** 53: keep the form's state when the side panel closes
+(or do not close the module's window when the chart's patient changes), so that after "Discard
+changes" the second woman's chart opens the panel with 140. 61: read the patient for the save from
+the address (or from the chart's current patient) at the moment of saving, not from the patient the
+form was opened for; with O3's warning blocking the pointer and the keyboard, it is caught only if
+"Save" can be reached, so plant it with the screen half above.
+
+**Tried on O3's own side panel** (18 Dec 2026, O3's "Record vitals" on the reference site, framework
+11.0.0, chart 13.0.1, Pulse 140 typed, the same move through O3's search, with `watchMix` and a
+script of the same steps): no mix in 314 frames; while the warning showed, the address already
+named the second patient and the screen held the first patient's name and her form, nothing of the
+second; "Keep editing" and "Discard changes" did what the scenario says. With the form drawn again
+after "Discard changes" (fault 53 in kind), the watch reported the form's 140 with the second
+patient's name and identifier. **The keyboard reaches O3's own form under its warning:** Tab went
+past the warning into the form's fields, and Enter in one saved the 140 for the first patient,
+nothing for the second, with the warning still up. So the second test's save is not idle.
+
+**Not shown red yet.** The amendment is not built: today's module draws its form in its own panel,
+raises no warning when she leaves, and so both tests are red at the first "the warning shows",
+before the watch or a save attempt can say anything. The plants are for the builder's planter.
+
+**Not checked.** The watch reads the page's visible text and what is drawn, at each frame; a woman's
+details shown only as a picture would not be seen. The pointer is tried at "Save"'s centre only, and
+not after scrolling; a "Save" not drawn in view is said to be out of the pointer's reach. Keys other
+than Tab and Enter (an access key, Escape) are not tried: Escape answers the warning.
+
