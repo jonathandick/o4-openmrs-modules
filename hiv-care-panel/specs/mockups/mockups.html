@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIV care panel mockups</title>
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--ink:#161616;--soft:#525252;--line:#c6c6c6;--head:#e8e8e8;--red:#da1e28;--tint:#fff1f1;--blue:#0f62fe;--note:#edf5ff;--green:#198038;--gtint:#defbe6;--amber:#8e6a00;--atint:#fcf4d6;--grey:#6f6f6f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}}
+:root[data-theme="dark"]{--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 4px}
+p.lead,p.what{color:var(--soft);margin:4px 0 14px;max-width:72ch}
+.shot{background:var(--card);border:1px solid var(--line);display:flex;min-height:200px;overflow-x:auto}
+.nav{width:170px;flex:none;border-right:1px solid var(--line);padding:10px 0;font-size:14px;background:var(--bg)}
+.nav div{padding:6px 14px;color:var(--soft)}.nav .on{background:var(--card);color:var(--ink);font-weight:600;border-left:3px solid var(--blue)}
+.area{flex:1;padding:16px 18px;min-width:560px}
+.banner{font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.top h3{margin:0;font-size:20px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:12px;font-weight:600}
+.tag.g{background:var(--gtint);color:var(--green)}.tag.r{background:var(--tint);color:var(--red)}.tag.a{background:var(--atint);color:var(--amber)}.tag.n{background:var(--head);color:var(--soft)}
+.btn{display:inline-block;padding:8px 14px;background:var(--head);font-size:14px}.btn.pri{background:var(--blue);color:#fff}.btn.ghost{background:none;border:1px solid var(--line)}
+.notice{border-left:4px solid var(--red);background:var(--tint);padding:8px 12px;margin:0 0 12px;font-size:14px}
+.notice.a{border-color:var(--amber);background:var(--atint)}.notice.i{border-color:var(--blue);background:var(--note)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.cell{padding:9px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.cell:nth-child(2n){border-right:0}
+.cell label{display:block;font-size:12px;color:var(--soft)}
+.cell .v{font-weight:600}.cell .d{font-size:13px;color:var(--soft)}
+.none{color:var(--grey);font-style:italic;font-weight:400}
+.red{color:var(--red)}.amber{color:var(--amber)}
+h4{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:var(--head);font-weight:600}
+.panel{width:360px;flex:none;border-left:1px solid var(--line);background:var(--card)}
+.panel header{background:var(--head);padding:10px 14px;font-weight:600;display:flex;justify-content:space-between}
+.panel .body{padding:14px}
+.f{margin:0 0 14px}.f label{display:block;font-size:13px;color:var(--soft);margin-bottom:3px}
+.box{border:1px solid var(--line);border-bottom:2px solid var(--soft);padding:7px 10px;background:var(--bg);display:flex;justify-content:space-between}
+.box.err{border-color:var(--red)}
+.hint{color:var(--soft);font-size:13px;margin-top:3px}.errt{color:var(--red);font-size:13px;margin-top:3px}
+.btns{display:flex;margin-top:16px}.btns .btn{flex:1;padding:11px 14px}.off{opacity:.45}
+.dim{opacity:.5}
+ul.miss{margin:6px 0 0;padding-left:20px;font-family:ui-monospace,monospace;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>HIV care panel: mockups</h1>
+<p class="lead">Demonstration. Drawn before anything is built. Every person, date and value is made up. The chart around the panel is a rough stand-in for O3's patient chart. "Today" in every picture is 18 Dec 2026.</p>
+
+<h2>1. Enrolled, suppressed, nothing due</h2>
+<p class="what">The usual case. Enrolment, the summary and the last five viral loads, each value with the date it was observed.</p>
+<div class="shot" id="shot1">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Results</div><div>Orders</div><div class="on">HIV care</div><div>Visits</div></div>
+<div class="area">
+<div class="banner">Amina Testpatient (made up) · F · 36 y · OpenMRS ID 100XYZ</div>
+<div class="top"><h3>HIV care</h3><span><span class="tag g">Enrolled since 10 Mar 2024</span> <span class="btn ghost">Discontinue</span></span></div>
+<div class="grid">
+<div class="cell"><label>Date of HIV diagnosis</label><span class="v">20 Feb 2024</span></div>
+<div class="cell"><label>Started ART</label><span class="v">12 Mar 2024</span></div>
+<div class="cell"><label>WHO stage</label><span class="v">WHO stage 2 adult</span> <span class="d">· 12 Mar 2024</span></div>
+<div class="cell"><label>Latest CD4</label><span class="v">540 cells/µL</span> <span class="d">· 3 Sep 2025</span></div>
+<div class="cell"><label>Latest viral load</label><span class="v">Not detected</span> <span class="d">· 4 Sep 2026</span> <span class="tag g">Undetectable</span></div>
+<div class="cell"><label>Next viral load due</label><span class="v">4 Sep 2027</span></div>
+<div class="cell"><label>Current ARVs (active orders)</label><span class="v">Lamivudine / tenofovir disoproxil</span> <span class="d">since 12 Mar 2024</span><br><span class="v">Dolutegravir</span> <span class="d">since 12 Mar 2024</span></div>
+<div class="cell"><label>Next appointment</label><span class="v">15 Jan 2027, 09:30</span> <span class="d">· General Medicine service</span></div>
+</div>
+<h4>Viral load: last 5</h4>
+<table><tr><th>Date</th><th>Result</th><th>Reading</th></tr>
+<tr><td>4 Sep 2026</td><td>Not detected</td><td>Undetectable</td></tr>
+<tr><td>2 Sep 2025</td><td>180 copies/mL</td><td>Suppressed (≤1000)</td></tr>
+<tr><td>9 Mar 2025</td><td>Beyond detectable limit</td><td>Undetectable</td></tr>
+<tr><td>10 Sep 2024</td><td>1 450 copies/mL</td><td class="red">Not suppressed (&gt;1000)</td></tr>
+</table>
+<p class="hint">4 results in all. Thresholds: WHO 2021 and 2023, not verified by the project owner.</p>
+</div></div>
+
+<h2>2. Not enrolled, no results yet</h2>
+<p class="what">A patient never enrolled. "Not enrolled" is said plainly, with the one action. Each empty field reads "No result yet"; nothing is guessed. Nothing is worked out as due for a patient not enrolled.</p>
+<div class="shot" id="shot2">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Results</div><div>Orders</div><div class="on">HIV care</div><div>Visits</div></div>
+<div class="area">
+<div class="banner">Joseph Madeup · M · 29 y · OpenMRS ID 100ABC</div>
+<div class="top"><h3>HIV care</h3><span><span class="tag n">Not enrolled in HIV care</span> <span class="btn pri">Enrol in HIV care</span></span></div>
+<div class="grid">
+<div class="cell"><label>Date of HIV diagnosis</label><span class="none">No result yet</span></div>
+<div class="cell"><label>Started ART</label><span class="none">No result yet</span></div>
+<div class="cell"><label>WHO stage</label><span class="none">No result yet</span></div>
+<div class="cell"><label>Latest CD4</label><span class="none">No result yet</span></div>
+<div class="cell"><label>Latest viral load</label><span class="none">No result yet</span></div>
+<div class="cell"><label>Next viral load due</label><span class="none">Not worked out: not enrolled</span></div>
+<div class="cell"><label>Current ARVs (active orders)</label><span class="none">None ordered</span></div>
+<div class="cell"><label>Next appointment</label><span class="none">None booked</span></div>
+</div>
+<h4>Viral load: last 5</h4>
+<p class="none">No viral load recorded.</p>
+</div></div>
+
+<h2>3. Viral load not suppressed</h2>
+<p class="what">The latest result is over 1000 copies/mL. Said at the top in red, by the value and in the history. The next one is due three months after it, as WHO's algorithm says for a result over 1000.</p>
+<div class="shot" id="shot3">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Results</div><div>Orders</div><div class="on">HIV care</div><div>Visits</div></div>
+<div class="area">
+<div class="banner">Grace Fictional · F · 41 y · OpenMRS ID 100DEF</div>
+<div class="top"><h3>HIV care</h3><span><span class="tag g">Enrolled since 5 Jan 2023</span> <span class="btn ghost">Discontinue</span></span></div>
+<div class="notice"><b>Viral load not suppressed:</b> 12 400 copies/mL on 2 Nov 2026 (over 1000). Next viral load due 2 Feb 2027.</div>
+<div class="grid">
+<div class="cell"><label>Date of HIV diagnosis</label><span class="v">14 Dec 2022</span></div>
+<div class="cell"><label>Started ART</label><span class="v">6 Jan 2023</span></div>
+<div class="cell"><label>WHO stage</label><span class="v">WHO stage 3 adult</span> <span class="d">· 6 Jan 2023</span></div>
+<div class="cell"><label>Latest CD4</label><span class="v">210 cells/µL</span> <span class="d">· 2 Nov 2026</span></div>
+<div class="cell"><label>Latest viral load</label><span class="v red">12 400 copies/mL</span> <span class="d">· 2 Nov 2026</span> <span class="tag r">Not suppressed</span></div>
+<div class="cell"><label>Next viral load due</label><span class="v">2 Feb 2027</span></div>
+<div class="cell"><label>Current ARVs (active orders)</label><span class="v">Efavirenz / lamivudine / tenofovir disoproxil</span> <span class="d">since 6 Jan 2023</span></div>
+<div class="cell"><label>Next appointment</label><span class="v">3 Feb 2027</span> <span class="d">· return visit date recorded on a form</span></div>
+</div>
+<h4>Viral load: last 5</h4>
+<table><tr><th>Date</th><th>Result</th><th>Reading</th></tr>
+<tr><td>2 Nov 2026</td><td>12 400 copies/mL</td><td class="red">Not suppressed (&gt;1000)</td></tr>
+<tr><td>30 Oct 2025</td><td>640 copies/mL</td><td>Suppressed (≤1000)</td></tr>
+<tr><td>3 Oct 2024</td><td>Not detected</td><td>Undetectable</td></tr>
+</table>
+</div></div>
+
+<h2>4. Viral load overdue</h2>
+<p class="what">Enrolled and on ART, and the date a viral load was due has passed with none recorded. Amber, not red: it is a gap in monitoring, not a result.</p>
+<div class="shot" id="shot4">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Results</div><div>Orders</div><div class="on">HIV care</div><div>Visits</div></div>
+<div class="area">
+<div class="banner">Peter Notreal · M · 52 y · OpenMRS ID 100GHI</div>
+<div class="top"><h3>HIV care</h3><span><span class="tag g">Enrolled since 1 Jun 2021</span> <span class="btn ghost">Discontinue</span></span></div>
+<div class="notice a"><b>Viral load overdue:</b> due 14 Aug 2026, 12 months after the last one (14 Aug 2025). None recorded since.</div>
+<div class="grid">
+<div class="cell"><label>Date of HIV diagnosis</label><span class="v">20 May 2021</span></div>
+<div class="cell"><label>Started ART</label><span class="v">2 Jun 2021</span></div>
+<div class="cell"><label>WHO stage</label><span class="v">WHO stage 1 adult</span> <span class="d">· 2 Jun 2021</span></div>
+<div class="cell"><label>Latest CD4</label><span class="v">720 cells/µL</span> <span class="d">· 1 Jun 2022</span></div>
+<div class="cell"><label>Latest viral load</label><span class="v">90 copies/mL</span> <span class="d">· 14 Aug 2025</span> <span class="tag g">Suppressed</span></div>
+<div class="cell"><label>Next viral load due</label><span class="v amber">14 Aug 2026 · overdue</span> <span class="tag a">Overdue</span></div>
+<div class="cell"><label>Current ARVs (active orders)</label><span class="v">Abacavir / dolutegravir / lamivudine</span> <span class="d">since 9 Sep 2024</span></div>
+<div class="cell"><label>Next appointment</label><span class="none">None booked</span></div>
+</div>
+</div></div>
+
+<h2>5. Enrolling</h2>
+<p class="what">"Enrol in HIV care" opens the chart's own side panel. The date starts as today. A date in the future, or before the patient's birth, cannot be saved, and the form says why.</p>
+<div class="shot" id="shot5">
+<div class="area dim">
+<div class="top"><h3>HIV care</h3><span><span class="tag n">Not enrolled in HIV care</span> <span class="btn pri">Enrol in HIV care</span></span></div>
+<div class="grid"><div class="cell"><label>Date of HIV diagnosis</label><span class="v">2 Dec 2026</span></div><div class="cell"><label>Started ART</label><span class="none">No result yet</span></div></div>
+</div>
+<div class="panel"><header><span>Enrol in HIV care</span><span>✕</span></header><div class="body">
+<div class="f"><label>Programme</label><div class="box"><span>HIV Care and Treatment</span></div><div class="hint">Set by the site.</div></div>
+<div class="f"><label>Date enrolled</label><div class="box err"><span>20 Dec 2026</span><span>📅</span></div><div class="errt">The date cannot be in the future.</div></div>
+<div class="f"><label>Location</label><div class="box"><span>Outpatient Clinic</span><span>▾</span></div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri off">Enrol</span></div>
+</div></div>
+</div>
+
+<h2>6. Discontinuing</h2>
+<p class="what">"Discontinue" opens the side panel with the date (today, not before the enrolment, not in the future) and a reason from the site's list. The enrolment is kept and listed as past.</p>
+<div class="shot" id="shot6">
+<div class="area dim">
+<div class="top"><h3>HIV care</h3><span><span class="tag g">Enrolled since 10 Mar 2024</span> <span class="btn ghost">Discontinue</span></span></div>
+<div class="grid"><div class="cell"><label>Date of HIV diagnosis</label><span class="v">20 Feb 2024</span></div><div class="cell"><label>Started ART</label><span class="v">12 Mar 2024</span></div></div>
+</div>
+<div class="panel"><header><span>Discontinue HIV care</span><span>✕</span></header><div class="body">
+<div class="f"><label>Enrolled</label><div class="hint" style="color:var(--ink)">10 Mar 2024, Outpatient Clinic</div></div>
+<div class="f"><label>Date discontinued</label><div class="box"><span>18 Dec 2026</span><span>📅</span></div></div>
+<div class="f"><label>Reason (optional)</label><div class="box"><span>Transferred out</span><span>▾</span></div><div class="hint">The site's list: Died, Transferred out, Other, Unknown.</div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri">Discontinue</span></div>
+</div></div>
+</div>
+
+<h2>7. Previously enrolled</h2>
+<p class="what">After a discontinuation the panel says so, with the dates and reason, and offers to enrol again. Results already recorded stay visible; nothing is worked out as due.</p>
+<div class="shot" id="shot7">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Results</div><div>Orders</div><div class="on">HIV care</div><div>Visits</div></div>
+<div class="area">
+<div class="banner">Amina Testpatient (made up) · F · 36 y · OpenMRS ID 100XYZ</div>
+<div class="top"><h3>HIV care</h3><span><span class="tag n">Not enrolled in HIV care</span> <span class="btn pri">Enrol in HIV care</span></span></div>
+<div class="notice i">Previously enrolled: 10 Mar 2024 to 18 Dec 2026 · Transferred out.</div>
+<div class="grid">
+<div class="cell"><label>Latest viral load</label><span class="v">Not detected</span> <span class="d">· 4 Sep 2026</span> <span class="tag g">Undetectable</span></div>
+<div class="cell"><label>Next viral load due</label><span class="none">Not worked out: not enrolled</span></div>
+</div>
+<h4>Enrolments</h4>
+<table><tr><th>Programme</th><th>Enrolled</th><th>Discontinued</th><th>Reason</th></tr>
+<tr><td>HIV Care and Treatment</td><td>10 Mar 2024</td><td>18 Dec 2026</td><td>Transferred out</td></tr></table>
+</div></div>
+
+<h2>8. A setting is missing</h2>
+<p class="what">The Labour Care Guide's page, reused: each setting a site has not given is named, and nothing is read or offered.</p>
+<div class="shot" id="shot8">
+<div class="nav"><div>Patient summary</div><div>Results</div><div class="on">HIV care</div><div>Visits</div></div>
+<div class="area">
+<div class="top"><h3>HIV care</h3></div>
+<div class="notice a"><b>This site has not finished setting up the HIV care panel.</b> These settings have no value:
+<ul class="miss"><li>programUuid</li><li>concepts.whoStage</li><li>concepts.antiretroviralDrugs</li></ul></div>
+<p class="hint">Nothing is shown or offered until they are set.</p>
+</div></div>
+
+</main>
+</body>
+</html>
