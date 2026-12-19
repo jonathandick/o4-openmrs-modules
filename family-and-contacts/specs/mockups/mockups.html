@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family and contacts mockups</title>
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--ink:#161616;--soft:#525252;--line:#c6c6c6;--head:#e8e8e8;--red:#da1e28;--tint:#fff1f1;--blue:#0f62fe;--note:#edf5ff;--green:#198038;--gtint:#defbe6;--amber:#8e6a00;--atint:#fcf4d6;--grey:#6f6f6f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}}
+:root[data-theme="dark"]{--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 4px}
+p.lead,p.what{color:var(--soft);margin:4px 0 14px;max-width:72ch}
+.shot{background:var(--card);border:1px solid var(--line);display:flex;min-height:200px;overflow-x:auto}
+.nav{width:170px;flex:none;border-right:1px solid var(--line);padding:10px 0;font-size:14px;background:var(--bg)}
+.nav div{padding:6px 14px;color:var(--soft)}.nav .on{background:var(--card);color:var(--ink);font-weight:600;border-left:3px solid var(--blue)}
+.area{flex:1;padding:16px 18px;min-width:560px}
+.banner{font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.top h3{margin:0;font-size:20px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:12px;font-weight:600}
+.tag.g{background:var(--gtint);color:var(--green)}.tag.r{background:var(--tint);color:var(--red)}.tag.a{background:var(--atint);color:var(--amber)}.tag.n{background:var(--head);color:var(--soft)}
+.btn{display:inline-block;padding:8px 14px;background:var(--head);font-size:14px}.btn.pri{background:var(--blue);color:#fff}.btn.ghost{background:none;border:1px solid var(--line)}
+.notice{border-left:4px solid var(--red);background:var(--tint);padding:8px 12px;margin:0 0 12px;font-size:14px}
+.notice.a{border-color:var(--amber);background:var(--atint)}.notice.i{border-color:var(--blue);background:var(--note)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.cell{padding:9px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.cell:nth-child(2n){border-right:0}
+.cell label{display:block;font-size:12px;color:var(--soft)}
+.cell .v{font-weight:600}.cell .d{font-size:13px;color:var(--soft)}
+.none{color:var(--grey);font-style:italic;font-weight:400}
+.red{color:var(--red)}.amber{color:var(--amber)}
+h4{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:var(--head);font-weight:600}
+.panel{width:360px;flex:none;border-left:1px solid var(--line);background:var(--card)}
+.panel header{background:var(--head);padding:10px 14px;font-weight:600;display:flex;justify-content:space-between}
+.panel .body{padding:14px}
+.f{margin:0 0 14px}.f label{display:block;font-size:13px;color:var(--soft);margin-bottom:3px}
+.box{border:1px solid var(--line);border-bottom:2px solid var(--soft);padding:7px 10px;background:var(--bg);display:flex;justify-content:space-between}
+.box.err{border-color:var(--red)}
+.hint{color:var(--soft);font-size:13px;margin-top:3px}.errt{color:var(--red);font-size:13px;margin-top:3px}
+.btns{display:flex;margin-top:16px}.btns .btn{flex:1;padding:11px 14px}.off{opacity:.45}
+.dim{opacity:.5}
+ul.miss{margin:6px 0 0;padding-left:20px;font-family:ui-monospace,monospace;font-size:13px}
+.radio{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}.radio span::before{content:"○ ";color:var(--soft)}.radio span.sel::before{content:"◉ ";color:var(--blue)}.radio span.sel{font-weight:600}
+.check::before{content:"☑ ";color:var(--blue)}.check.no::before{content:"☐ ";color:var(--soft)}
+.sec{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);border-bottom:1px solid var(--line);margin:16px 0 10px;padding-bottom:3px}
+.final{border:1px solid var(--line);padding:9px 12px;background:var(--bg)}
+.panel{width:380px}
+a{color:var(--blue)}
+.mock{display:inline-block;font-size:12px;padding:1px 8px;border:1px dashed var(--amber);color:var(--amber)}
+.row2{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--line);margin:0 0 12px}
+.row2 .cell{border-bottom:0}.row2 .cell:nth-child(2n){border-right:1px solid var(--line)}.row2 .cell:last-child{border-right:0}
+.items{font-size:13px}.items .q{margin:0 0 8px}.items .q b{font-weight:600}.items .radio{gap:10px;font-size:13px}
+.score{border:1px solid var(--line);padding:9px 12px;background:var(--bg)}
+td.red,span.red{font-weight:600}
+.area.dim{min-width:0}
+.panel{width:390px}
+.lnk{color:var(--blue);text-decoration:underline}
+.sub{display:block;font-size:12px;color:var(--soft);font-weight:400}
+.res{border:1px solid var(--line);margin-top:6px}
+.res div{padding:7px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.res div:last-child{border-bottom:0}
+.res .sel{background:var(--note);border-left:3px solid var(--blue)}
+.res .dis{color:var(--grey)}
+.toggle{display:flex;border:1px solid var(--line);margin:0 0 14px}
+.toggle span{flex:1;text-align:center;padding:7px;font-size:14px}
+.toggle span.on{background:var(--blue);color:#fff}
+td.act{white-space:nowrap}
+main{max-width:1160px}
+</style>
+</head>
+<body>
+<main>
+<h1>Family and contacts: mockups</h1>
+<p class="lead">Demonstration. Drawn before anything is built. Every person, date and result is made up and belongs to no one. The chart around the page is a rough stand-in for O3's patient chart. "Today" in every picture is 19 Dec 2026. Nothing on these screens is mocked: everything is read from the standard backend.</p>
+
+<h2>1. No contacts; the patient is not in HIV care</h2>
+<p class="what">No relationship of a family or contact type is recorded. The patient has no open enrolment in the site's HIV programme, so no testing column and no testing line: one grey sentence says when they appear.</p>
+<div class="shot" id="shot1" data-file="1-no-contacts.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Medications</div><div>Conditions</div><div class="on">Family &amp; contacts</div><div>Visits</div></div><div class="area"><div class="banner">Demo Patient-FC (made up) · F · 36 y · OpenMRS ID 100FCA</div>
+<div class="top"><h3>Family and contacts</h3><span class="btn pri">Add a contact</span></div>
+<p class="none">No family members or contacts recorded.</p>
+<p class="hint">HIV testing of contacts is shown when this patient is in HIV care (an open enrolment in "HIV Care and Treatment").</p></div>
+</div>
+
+<h2>2. Contacts of a patient in HIV care</h2>
+<p class="what">The patient is in HIV care, so each current contact counted for testing (rules X1 to X3) has a testing status (rules T1 to T6), and two are due. The sibling is listed but not counted: the patient is an adult. An ended relationship is listed apart, with no testing status. A relationship of a type the site does not list (a doctor) is not shown; one line says so.</p>
+<div class="shot" id="shot2" data-file="2-contacts-in-care.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Medications</div><div>Conditions</div><div class="on">Family &amp; contacts</div><div>Visits</div></div><div class="area"><div class="banner">Demo Patient-FC (made up) · F · 36 y · OpenMRS ID 100FCA</div>
+<div class="top"><h3>Family and contacts</h3><span class="btn pri">Add a contact</span></div>
+<div class="notice a"><b>2 contacts due for an HIV test.</b> In HIV care since 3 Mar 2025 · 4 contacts counted for testing: partners and children of any age. Offer testing through the site's index testing service.</div>
+<h4>Current</h4>
+<table data-fc-contacts><tr><th>Name</th><th>Relationship</th><th>Age</th><th>Sex</th><th>Patient here</th><th>Since</th><th>HIV testing</th><th></th></tr>
+<tr><td><span class="lnk">Demo Partner-FC A</span></td><td>Partner</td><td>39 y</td><td>M</td><td>Yes · 100FCB</td><td>1 May 2020</td><td>Negative 4 Sep 2026<span class="sub">Next test from 4 Sep 2027</span></td><td class="act"><span class="btn ghost">End</span></td></tr>
+<tr><td>Demo Child-FC B</td><td>Child</td><td>~10 y</td><td>F</td><td><span class="tag n">Not registered</span></td><td class="none">—</td><td><span class="tag a">Due</span> Not registered here<span class="sub">Register to test</span></td><td class="act"><span class="btn ghost">End</span></td></tr>
+<tr><td><span class="lnk">Demo Child-FC C</span></td><td>Child</td><td>4 y</td><td>M</td><td>Yes · 100FCD</td><td>2 Feb 2022</td><td><span class="tag a">Due</span> Never tested</td><td class="act"><span class="btn ghost">End</span></td></tr>
+<tr><td><span class="lnk">Demo Partner-FC E</span></td><td>Partner</td><td>41 y</td><td>M</td><td>Yes · 100FCE</td><td>12 Aug 2023</td><td>Positive 10 Jan 2024<span class="sub">In HIV care</span></td><td class="act"><span class="btn ghost">End</span></td></tr>
+<tr><td><span class="lnk">Demo Sibling-FC F</span></td><td>Sibling</td><td>33 y</td><td>F</td><td>Yes · 100FCF</td><td class="none">—</td><td class="none">Not counted for testing</td><td class="act"><span class="btn ghost">End</span></td></tr>
+</table>
+<h4>Ended relationships</h4>
+<table data-fc-ended><tr><th>Name</th><th>Relationship</th><th>Age</th><th>Sex</th><th>Patient here</th><th>Since</th><th>Ended</th></tr>
+<tr><td><span class="lnk">Demo Partner-FC G</span></td><td>Partner</td><td>45 y</td><td>M</td><td>Yes · 100FCG</td><td>3 Mar 2012</td><td>30 Jun 2019</td></tr></table>
+<p class="hint">1 other relationship of this patient (Doctor) is not listed here.</p>
+<p class="hint">Who is counted and when a test is due: the module's demonstration rules, from WHO's HIV testing guidelines; not verified by the project owner.</p></div>
+</div>
+
+<h2>3. Adding a contact who is already a patient</h2>
+<p class="what">"Add a contact" opens the side panel on "Registered here". A search of at least two letters or an identifier lists patients; the patient themselves is not offered, and someone already listed says so; listing them again with the same relationship is refused (rule F2). One is chosen, then the relationship as seen from this patient's side, and an optional start date.</p>
+<div class="shot" id="shot3" data-file="3-add-registered.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div class="on">Family &amp; contacts</div><div>Visits</div></div><div class="area dim"><div class="banner">Demo Patient-FC (made up) · F · 36 y · OpenMRS ID 100FCA</div>
+<div class="top"><h3>Family and contacts</h3><span class="btn pri">Add a contact</span></div>
+<table><tr><th>Name</th><th>Relationship</th><th>Age</th></tr><tr><td>Demo Partner-FC A</td><td>Partner</td><td>39 y</td></tr></table></div>
+<div class="panel"><header><span>Add a contact</span><span>✕</span></header><div class="body" data-fc-add-form>
+<div class="toggle"><span class="on">Registered here</span><span>Not registered</span></div>
+<div class="f"><label>Search by name or identifier</label><div class="box"><span>Demo</span><span>⌕</span></div>
+<div class="res"><div>Demo Partner-FC A · M · 39 y · 100FCB<span class="sub">Already listed: Partner</span></div><div class="sel">Demo Mother-FC H · F · 61 y · 100FCH</div><div>Demo Other-FC J · M · 27 y · 100FCJ</div></div></div>
+<div class="f"><label>Demo Mother-FC H is this patient's</label><div class="box"><span>Parent</span><span>▾</span></div><div class="hint">Partner · Parent · Child · Sibling · Aunt/Uncle · Niece/Nephew · Other</div></div>
+<div class="f"><label>Since (optional)</label><div class="box"><span class="none">dd/mm/yyyy</span><span>▦</span></div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri">Save</span></div></div></div>
+</div>
+
+<h2>4. Adding someone not registered: not finished, a date refused</h2>
+<p class="what">"Not registered" asks for the person's names, sex, a birth date or an age in years (saved as an estimated birth date), the relationship and the start date. It saves a person, not a patient. Here the family name is missing and the start date is in the future, so Save is off and the panel says why.</p>
+<div class="shot" id="shot4" data-file="4-add-not-registered.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div class="on">Family &amp; contacts</div><div>Visits</div></div><div class="area dim"><div class="banner">Demo Patient-FC (made up) · F · 36 y · OpenMRS ID 100FCA</div>
+<div class="top"><h3>Family and contacts</h3><span class="btn pri">Add a contact</span></div>
+<table><tr><th>Name</th><th>Relationship</th><th>Age</th></tr><tr><td>Demo Partner-FC A</td><td>Partner</td><td>39 y</td></tr></table></div>
+<div class="panel"><header><span>Add a contact</span><span>✕</span></header><div class="body" data-fc-add-form>
+<div class="toggle"><span>Registered here</span><span class="on">Not registered</span></div>
+<div class="f"><label>Given name</label><div class="box"><span>Demo</span></div></div>
+<div class="f"><label>Family name</label><div class="box err"><span class="none"> </span></div><div class="errt">Required.</div></div>
+<div class="f"><label>Sex</label><div class="radio"><span class="sel">Female</span><span>Male</span><span>Other</span><span>Unknown</span></div></div>
+<div class="f"><label>Birth date, or age in years if the date is not known</label><div class="radio"><span>Birth date</span><span class="sel">Age</span></div><div class="box" style="margin-top:6px"><span>10</span><span>years</span></div><div class="hint">Saved as born about 19 Dec 2016 (estimated).</div></div>
+<div class="f"><label>This person is this patient's</label><div class="box"><span>Child</span><span>▾</span></div></div>
+<div class="f"><label>Since (optional)</label><div class="box err"><span>20/12/2026</span><span>▦</span></div><div class="errt">Cannot be after today.</div></div>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri off">Save</span></div></div></div>
+</div>
+
+<h2>5. Ending a relationship</h2>
+<p class="what">"End" on a row opens the panel with the person and the relationship. The end date starts as today; it may not be after today or before the start. The relationship is kept with its end date and moves to "Ended relationships"; nothing is deleted.</p>
+<div class="shot" id="shot5" data-file="5-end-relationship.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div class="on">Family &amp; contacts</div><div>Visits</div></div><div class="area dim"><div class="banner">Demo Patient-FC (made up) · F · 36 y · OpenMRS ID 100FCA</div>
+<div class="top"><h3>Family and contacts</h3><span class="btn pri">Add a contact</span></div>
+<table><tr><th>Name</th><th>Relationship</th><th>Age</th></tr><tr><td>Demo Partner-FC A</td><td>Partner</td><td>39 y</td></tr></table></div>
+<div class="panel"><header><span>End a relationship</span><span>✕</span></header><div class="body" data-fc-end-form>
+<div class="final"><b>Demo Partner-FC A</b> · Partner · since 1 May 2020</div>
+<div class="f" style="margin-top:14px"><label>Ended on</label><div class="box"><span>19/12/2026</span><span>▦</span></div><div class="hint">Not after today; not before 1 May 2020.</div></div>
+<p class="hint">The relationship is kept with this end date and listed under "Ended relationships". It is not deleted.</p>
+<div class="btns"><span class="btn">Cancel</span><span class="btn pri">End relationship</span></div></div></div>
+</div>
+
+<h2>6. A setting is missing</h2>
+<p class="what">The Labour Care Guide's missing-settings page, reused. Each missing setting by name; nothing read, nothing offered.</p>
+<div class="shot" id="shot6" data-file="6-settings-missing.png">
+<div class="nav"><div>Patient summary</div><div>Vitals &amp; biometrics</div><div>Medications</div><div>Conditions</div><div class="on">Family &amp; contacts</div><div>Visits</div></div><div class="area"><div class="banner">Demo Patient-FC (made up) · F · 36 y · OpenMRS ID 100FCA</div>
+<div class="top"><h3>Family and contacts</h3></div>
+<div class="notice a"><b>This site has not finished setting up family and contacts.</b> These settings have no value:
+<ul class="miss"><li>partnerRelationshipTypes</li><li>concepts.hivTestResult</li></ul>
+Ask the site's administrator. Nothing is shown or offered until they are set.</div></div>
+</div>
+
+</main>
+</body>
+</html>
