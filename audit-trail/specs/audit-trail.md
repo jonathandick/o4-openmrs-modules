@@ -371,7 +371,7 @@ Everything the mock stands in for, and a guard on who may look.
 
 ## Checks set aside
 
-None so far.
+- **`checks/browser/3-tabs.scenario.ts`, "16. The two tabs keep their own state; a reload starts on All activity with no filter", its last step** (`expectNoFilter(page, 'patient')` after the reload, with the patient tab at `data-state="search"`). It looks for the patient tab's filters (`[data-audit-filter="user"]`) while no patient is chosen. Spec item 7 shows the filters only after "Choose" ("shows the chosen patient's name and ID with 'Change patient', a blue notice, the filters and the list"), so the module has none in that state, and the check is left as written. Every step before it passes; it fails the same way on both runs.
 
 ## What it leaves out
 
@@ -407,3 +407,4 @@ None so far.
 - Pure files (`events.ts`, `filters.ts`, `list.ts`, `time.ts`, `types.ts`, `src/data/mock/events.ts`) load under Node's own type stripping (tried: `node -e "import('./src/clinical/events.ts')"`). The module's own tests (`src/clinical/audit-trail.test.ts`) are written for Vitest, as `check:module` runs them.
 - The made-up list is also used by nothing but `mockedEvents()`; screens import it from `src/data/audit.ts`.
 - `test-backend/set-up.mjs` adds the user `mock.registrar.e` with the made-up password `Registrar123`.
+- `test-backend/set-up.mjs` adds the made-up user `mock.registrar.e` (person "Registrar Mock E", role System Developer) with the made-up password `Registrar123` when it is not there, and leaves it alone when it is; the checks were run with `AUDIT_REGISTRAR_PASSWORD=Registrar123`.
