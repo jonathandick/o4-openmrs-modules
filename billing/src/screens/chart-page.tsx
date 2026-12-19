@@ -145,17 +145,13 @@ export function ChartPage() {
       {state === 'ready' && (
         <>
           <div className="bl-totals">
-            <div className="bl-total">
+            <div className="bl-total" data-bl-owing="" data-value={totals.owing}>
               <small>{t('balanceOwing', 'Balance owing')}</small>
-              <strong data-bl-owing="" data-value={totals.owing} className={totals.owing > 0 ? 'bl-red' : undefined}>
-                {money(totals.owing)}
-              </strong>
+              <strong className={totals.owing > 0 ? 'bl-red' : undefined}>{money(totals.owing)}</strong>
             </div>
-            <div className="bl-total">
+            <div className="bl-total" data-bl-unpaid="" data-value={totals.unpaid}>
               <small>{t('unpaidBills', 'Unpaid bills')}</small>
-              <strong data-bl-unpaid="" data-value={totals.unpaid}>
-                {totals.unpaid}
-              </strong>
+              <strong>{totals.unpaid}</strong>
             </div>
           </div>
           {payerLine}

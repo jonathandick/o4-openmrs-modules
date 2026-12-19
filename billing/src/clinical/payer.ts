@@ -34,7 +34,7 @@ export function payerToSave(
   if (candidate.payerKind === 'cash') return [{ attributeTypeUuid: types.paymentMethod, value: settings.payerValues.cash }];
   return [
     { attributeTypeUuid: types.paymentMethod, value: settings.payerValues.insurance },
-    { attributeTypeUuid: types.insuranceScheme, value: candidate.scheme },
-    { attributeTypeUuid: types.policyNumber, value: candidate.memberNumber },
+    { attributeTypeUuid: types.insuranceScheme, value: candidate.scheme.trim() },
+    { attributeTypeUuid: types.policyNumber, value: candidate.memberNumber.trim() },
   ];
 }
