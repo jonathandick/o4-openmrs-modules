@@ -1,0 +1,5 @@
+{
+  "@o4-modules/audit-trail": {
+    "pageSize": 25
+  }
+}

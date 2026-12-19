@@ -2,7 +2,7 @@
 
 Demonstration. Its scenarios have not been approved by the project owner. Its checks are not proven by planted faults.
 
-Written on 19 Dec 2026 for contract 1 with amendment 1. Nothing is built. A builder builds from it without waiting for approval; the project owner judges the running app afterwards.
+Written on 19 Dec 2026 for contract 1 with amendment 1. Built from it the same day (see "Built: what the builder states" at the end), without waiting for approval; the project owner judges the running app afterwards.
 
 ## Purpose
 
@@ -139,6 +139,14 @@ None is clinical. Made by the spec's author so the builder need not stop for the
 | A7 | **Mocked and real events are never mixed** in one list. "All activity" is wholly mocked and tagged; "One patient's record" is wholly read. | So that no one mistakes a made-up event for a real one, or the other way round. |
 | A8 | **Times to the second,** on the clinic's clock. | The backend keeps them to the second; an auditor ordering events needs the seconds. |
 | A9 | **A voided patient cannot be chosen:** the backend's patient search leaves them out, even with `includeAll` (tried). Their record's events are not shown here. | The backend's own limit. |
+| B1 | **An order's label** is its order number and the backend's own `display` of it, as given ("ORD-282 (NEW) Acetaminophen: Made-up: once" for a free-text order); the module does not rework the text. | The spec's example ("ORD-301 Acetaminophen 325 mg") assumed a description the backend does not give in that form (tried). |
+| B2 | **An edited observation gets no separate "Changed" event of its own from E2:** its edit is the one Changed event (E4), so that two events never share an id. A previous version that is handed in but has no value gives the same "Previous value not read" as one not handed in. | E8 says a record has at most one event of each action. |
+| B3 | **A replaced observation is not counted among those an encounter's void took with it** (E5), since its void was the edit's. | Its void time differs from the encounter's anyway; stated so that the count is not read as including it. |
+| B4 | **The patient text of F2 also matches the patient's record id** besides name and ID. For the mocked list the id is the patient's ID. | Harmless: it only lets a pasted id be found. |
+| B5 | **Choosing a patient starts that tab's filters and page afresh;** "Change patient" clears the matches and keeps the text. A failed record read leaves the search box and the matches in place so that the patient can be chosen again. | Spec item 7 and 8 do not say. |
+| B6 | **The count line and Previous/Next are shown even with no event** ("Showing 0–0 of 0 events", both off). | Checks read `data-total`. |
+| B7 | **Times are turned into the browser's clock** (the clinic's clock in a clinic), to the second. The mocked list's ids are `mock-user-a` to `-d` for users and the patient's ID for patients; its records' ids are `MOCK-Exx-record`. | Interface asks for ids; the table gives none. |
+| B8 | **Search by patient** ends a read at the first failed call and shows nothing of the record; more than 10 matches is read from the backend's own `next` link. | Items 7 and 8. |
 
 ## What is read
 
@@ -391,3 +399,11 @@ None so far.
 - `GET /order?patient=<id>&status=any` needs a care setting; a patient's orders in every setting take one call per setting.
 - Logins leave only each user's last login time and count of failures.
 - A user who has made records cannot be purged, only retired.
+
+## Built: what the builder states
+
+- No name, attribute or function shape of "The interface a checks session needs" was changed.
+- `recordLabel(kind, record)` takes the records of `types.ts` (an encounter's `type` and `datetime`; an observation's `concept` and `value`; an order's `number` and `description`; a patient's `name`); a missing part is left out, with its separator.
+- Pure files (`events.ts`, `filters.ts`, `list.ts`, `time.ts`, `types.ts`, `src/data/mock/events.ts`) load under Node's own type stripping (tried: `node -e "import('./src/clinical/events.ts')"`). The module's own tests (`src/clinical/audit-trail.test.ts`) are written for Vitest, as `check:module` runs them.
+- The made-up list is also used by nothing but `mockedEvents()`; screens import it from `src/data/audit.ts`.
+- `test-backend/set-up.mjs` adds the user `mock.registrar.e` with the made-up password `Registrar123`.
