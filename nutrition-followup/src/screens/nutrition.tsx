@@ -303,8 +303,8 @@ function Summary({ episode, curedMet }: { episode: Episode; curedMet: boolean | 
         data-oedema={admission.oedema ?? ''}
         data-criteria={criteria.join(' ')}
       >
-        <small>{t('admittedWith', 'Admitted with')}</small>
-        <strong>{t('sam', 'Severe acute malnutrition')}</strong>
+        <small>{t('admittedWith', 'Admitted with')}</small>{' '}
+        <strong>{t('sam', 'Severe acute malnutrition')}</strong>{' '}
         <small>
           {t('admissionLine', 'MUAC {{muac}} mm, {{oedema}} · {{weight}} kg · {{height}} cm', {
             muac: admission.muacMm ?? '—',

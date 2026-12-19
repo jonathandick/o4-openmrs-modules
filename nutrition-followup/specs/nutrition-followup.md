@@ -345,7 +345,7 @@ A real site would need:
 
 ## Checks set aside
 
-None so far.
+None. Run against the built module on 19 Dec 2026 (Docker test backend, site built with the module): the 145 pure tests of `checks/clinical/` pass (145 of 145) and the 40 browser tests of `checks/browser/` pass (40 of 40, covering all 20 scenarios). A first browser run found one real fault in the module (the admission line's words ran together without spaces); it was fixed in the module, not in the check. `check:module` as a whole was not run (it does not run the checks' `.mts` tests; see the repository README).
 
 ## What it leaves out
 
