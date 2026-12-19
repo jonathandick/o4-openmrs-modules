@@ -2,6 +2,7 @@
 export const styles = `
 .mg { color: #161616; padding: 1rem 1.5rem 3rem; }
 .mg h2 { font-size: 1.75rem; font-weight: 600; margin: 0 0 1rem; }
+.mg h3 { font-size: 1.125rem; font-weight: 600; margin: 1rem 0 0.5rem; }
 .mg-head { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
 .mg-head h2 { margin: 0; }
 .mg-layout { display: flex; gap: 1.5rem; align-items: flex-start; }
