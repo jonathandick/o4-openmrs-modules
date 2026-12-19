@@ -1,0 +1,24 @@
+{
+  "name": "@o4-modules/pharmacy-dispensing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pharmacy dispensing: a page of its own (the prescriptions of the last 90 days to dispense, paused or all, a search by patient, and a side panel to dispense, pause or decline each order) reached from the app menu, and a read-only page in the patient chart (the patient's drug orders, what became of each, and the record of dispensing). Read from and saved in the backend through FHIR. A demonstration O4 module, written for contract 1 with amendment 1. Synthetic data only.",
+  "license": "MPL-2.0",
+  "type": "module",
+  "browser": "dist/o4-modules-pharmacy-dispensing.js",
+  "main": "src/index.ts",
+  "source": true,
+  "o4Contract": 1,
+  "o4Check": {
+    "siteSettings": "test-backend/site-settings.json"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@o4/backend": "*",
+    "@openmrs/esm-framework": "11.x",
+    "react": "18.x",
+    "react-i18next": "16.x"
+  }
+}
