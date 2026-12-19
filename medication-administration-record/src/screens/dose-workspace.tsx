@@ -8,13 +8,14 @@ import { orderKind } from '../clinical/orders.ts';
 import { givenTimeRefusal, recordRefusals, recordTime, type Outcome, type TimeRefusal } from '../clinical/recording.ts';
 import { windowMinutes } from '../clinical/schedule.ts';
 import type { Order } from '../clinical/types.ts';
-import { readChoices, readOrders, saveDose, type Choice } from '../data/mar.ts';
+import { saveDose, type Choice } from '../data/mar.ts';
 import type { Settings } from '../settings.ts';
 import { longDay, nowOnTheClock, SAVED_EVENT } from './format.ts';
 import { styles } from './styles.ts';
 
 interface Props {
-  workspaceProps: { orderId: string; due: string | null; patientUuid: string } | null;
+  /** The page hands in the order and the two reason lists it has already read, so the form is complete at once. */
+  workspaceProps: { orderId: string; due: string | null; patientUuid: string; order: Order; notGivenReasons: Choice[]; heldReasons: Choice[] } | null;
   closeWorkspace: (options?: { closeWindow?: boolean; discardUnsavedChanges?: boolean }) => Promise<boolean>;
 }
 
@@ -26,9 +27,8 @@ export function DoseWorkspace({ workspaceProps, closeWorkspace }: Props) {
   const due = workspaceProps?.due ?? null;
   const patientUuid = workspaceProps?.patientUuid ?? '';
 
-  const [order, setOrder] = useState<Order | null>(null);
-  const [lists, setLists] = useState<{ notGiven: Choice[]; held: Choice[] }>({ notGiven: [], held: [] });
-  const [readFailed, setReadFailed] = useState(false);
+  const order: Order | null = workspaceProps?.order ?? null;
+  const lists = { notGiven: workspaceProps?.notGivenReasons ?? [], held: workspaceProps?.heldReasons ?? [] };
   const [now, setNow] = useState(nowOnTheClock());
   const [touched, setTouched] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -38,27 +38,6 @@ export function DoseWorkspace({ workspaceProps, closeWorkspace }: Props) {
   const [time, setTime] = useState(nowOnTheClock().slice(11, 16));
   const [reason, setReason] = useState('');
   const [note, setNote] = useState('');
-
-  useEffect(() => {
-    let current = true;
-    void (async () => {
-      try {
-        const [orders, notGiven, held] = await Promise.all([
-          readOrders(patientUuid, settings),
-          readChoices(settings.notGivenReasons),
-          readChoices(settings.heldReasons),
-        ]);
-        if (!current) return;
-        setOrder(orders.find((o) => o.id === orderId) ?? null);
-        setLists({ notGiven, held });
-      } catch {
-        if (current) setReadFailed(true);
-      }
-    })();
-    return () => {
-      current = false;
-    };
-  }, [patientUuid, orderId, settings]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -137,7 +116,6 @@ export function DoseWorkspace({ workspaceProps, closeWorkspace }: Props) {
     <Workspace2 title={t('recordADose', 'Record a dose')} hasUnsavedChanges={touched}>
       <style>{styles}</style>
       <div className="mar-form" data-mar-dose-form="" data-order={orderId} data-due={due ?? ''}>
-        {readFailed && <p className="mar-red">{t('readFailed', 'The medication administration record could not be read. Nothing is shown.')}</p>}
         {order !== null && (
           <div className="mar-summary-order">
             <strong>{order.name}</strong>
@@ -221,12 +199,12 @@ export function DoseWorkspace({ workspaceProps, closeWorkspace }: Props) {
                 </div>
               )}
             </div>
-            <div>
-              <span className="mar-label">{t('givenBy', 'Given by')}</span>
-              <div data-mar-given-by="">{session?.user?.person?.display ?? session?.user?.display ?? ''}</div>
-            </div>
           </>
         )}
+        <div>
+          <span className="mar-label">{outcome === 'given' ? t('givenBy', 'Given by') : t('recordedBy', 'Recorded by')}</span>
+          <div data-mar-given-by="">{session?.user?.person?.display ?? session?.user?.display ?? ''}</div>
+        </div>
         {(outcome === 'notGiven' || outcome === 'held') && (
           <div>
             <label className="mar-label" htmlFor="mar-reason">{t('reason', 'Reason')}</label>

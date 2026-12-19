@@ -431,7 +431,7 @@ A real site would need:
 
 ## Checks set aside
 
-None so far.
+None. All 189 pure tests and all 25 browser tests of `checks/` were run against the finished module and the Docker backend, and passed (see the pull request).
 
 ## What it leaves out
 
@@ -468,7 +468,8 @@ None so far.
 Names, attributes and function shapes are as the interface above, with these differences:
 
 - **`Order` has one optional extra field, `stopped?: boolean`**, true when `end` is a date stopped (the row then reads "Stopped <time>" instead of "Until <time>"). `src/clinical/types.ts` holds the types; `orders.ts` re-exports them.
-- **The workspace's props are `{ orderId, due, patientUuid }`**: the patient is passed in as the other modules' panels do. The panel reads the order and the reason lists itself.
+- **The workspace's props are `{ orderId, due, patientUuid, order, notGivenReasons, heldReasons }`**: the patient is passed in as the other modules' panels do, and the page hands in the order and the two reason lists it has already read, so the form is complete when it opens (a first version read them itself and offered only Given until the read finished: found by the checks).
+- **"Given by" is shown whatever the outcome** (labelled "Recorded by" until Given is chosen), as the interface lists `[data-mar-given-by]` apart from the outcome.
 - **Backend finding:** CIEL 168097 and 168096 are already in the test backend, under their own ids (see `docs/backend-friction.md`), so the set-up adds only 170412 and the three made-up concepts, and `site-settings.json` names those two ids in `heldReasons`. Reasons saved are therefore not `168097AAAA…`/`168096AAAA…`.
 - **Outcome has no default:** no outcome is chosen when the panel opens; Save is off until one is.
 - **Units** such as "Milligram" are shown as "mg" (data folder).

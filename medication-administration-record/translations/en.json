@@ -40,6 +40,7 @@
   "readFailed": "The medication administration record could not be read. Nothing is shown.",
   "reason": "Reason",
   "recordADose": "Record a dose",
+  "recordedBy": "Recorded by",
   "records": "{{n}} records",
   "required": "This needs an answer.",
   "save": "Save",

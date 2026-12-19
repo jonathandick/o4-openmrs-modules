@@ -136,8 +136,17 @@ function Ready({
   const { rows, counts } = marDay({ orders, records, day, now });
   const reasonName = (id: string | null): string => (id === null ? '' : (reasons.find((r) => r.uuid === id)?.name ?? ''));
 
-  const launch = (orderId: string, due: string | null) => {
-    void launchWorkspace2(DOSE_WORKSPACE, { orderId, due, patientUuid });
+  const settings = useConfig() as Settings;
+  const listOf = (ids: string[]): Choice[] => ids.flatMap((id) => reasons.filter((r) => r.uuid === id).slice(0, 1));
+  const launch = (order: Order, due: string | null) => {
+    void launchWorkspace2(DOSE_WORKSPACE, {
+      orderId: order.id,
+      due,
+      patientUuid,
+      order,
+      notGivenReasons: listOf(settings.notGivenReasons),
+      heldReasons: listOf(settings.heldReasons),
+    });
   };
 
   const details = (r: DoseRecord): string => {
@@ -193,7 +202,7 @@ function Ready({
           key={d.due}
           {...attrs}
           onClick={() => {
-            launch(row.order.id, d.due);
+            launch(row.order, d.due);
           }}
         >
           {doseText(d)}
@@ -344,7 +353,7 @@ function Ready({
                           className="cds--btn cds--btn--tertiary cds--btn--sm"
                           data-mar-record-new=""
                           onClick={() => {
-                            launch(row.order.id, null);
+                            launch(row.order, null);
                           }}
                         >
                           {t('recordADose', 'Record a dose')}
