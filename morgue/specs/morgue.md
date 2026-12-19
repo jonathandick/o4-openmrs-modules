@@ -462,6 +462,8 @@ Everything the mock stands in for. The calls named were tried on the test backen
 
 ## Checks set aside
 
+- **Browser scenario 21** (`checks/browser/3-chart.scenario.ts`, "Chart: a record held, the death no longer recorded"), left as written, **fails against the Docker test backend**: its helper `setNotDead` (`checks/browser/support.ts`) sends `POST /person/<uuid>` with `{ "dead": false }` alone, and the backend answers 200 but keeps the person dead (`dead: true`, the same death date), so the chart rightly shows `data-dead="true"` and no mismatch notice. Sent with `{ "dead": false, "deathDate": null }` the person reads not dead (tried on 19 Dec 2026, 3.8.0), and the module, run by hand through the same steps, shows the admitted record, `[data-mg-death-mismatch]` and "Release body" (screenshot `docs/screens/17-chart-record-no-death.png`). The spec's own "Backend assumptions, tried" row said `dead: false` works; it does not without the date.
+
 ## What it leaves out
 
 - **Billing:** fees, bills raised at admission, and a release refused on an unpaid bill (KenyaEMR's). A site with mortuary fees needs them.
@@ -505,6 +507,6 @@ Built on 19 Dec 2026 from this spec. No name of the interface was changed. Choic
 - **Panel titles:** "Admit to the mortuary", "Release: <id>", "Body: <id>". The admit and release panels show a summary of the body above the fields.
 - **Reading the clock:** the data folder takes "now" as the browser's clock when the screens save; the pure functions are handed it.
 - **A body admitted from the chart** has `placeOfDeathId` from the panel's answer and `notifiedAt` = `admittedAt`. Its age is by I1 at the date of death, else at the date of "now".
-- **Scenario 21's REST call:** `POST /person/<uuid>` with `{ "dead": false }` alone leaves the person dead on the test backend (see `docs/backend-friction.md`); the check must send `{ "dead": false, "deathDate": null }`. The module reads whatever the backend then answers.
+- **Scenario 21's REST call:** see "Checks set aside" and `docs/backend-friction.md`.
 
 Nothing was found that contradicts a rule.

@@ -144,7 +144,7 @@ export function ListPage() {
                     {person(b)}
                     <td>{dayTime(t, b.admittedAt ?? '')}</td>
                     <td>{dayTime(t, b.releasedAt ?? '')}</td>
-                    <td>{days}</td>
+                    <td>{' '}{days === 1 ? t('dayHeldOne', '1 day held') : t('daysHeld', '{{count}} days held', { count: days })}{' '}</td>
                     <td>
                       {b.collector?.name}
                       {b.collector && <span className="mg-quiet">{relationshipText(t, b.collector, settings.relationships, settings.otherRelationship)}</span>}
