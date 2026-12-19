@@ -1,0 +1,22 @@
+{
+  "@o4-modules/family-and-contacts": {
+    "relationshipTypes": [
+      "5e3c8f1a-2b7d-4f60-9c1e-8a4d3b2f6c07",
+      "8d91a210-c2cc-11de-8d13-0010c6dffd0f",
+      "8d91a01c-c2cc-11de-8d13-0010c6dffd0f",
+      "8d91a3dc-c2cc-11de-8d13-0010c6dffd0f",
+      "057de23f-3d9c-4314-9391-4452970739c6"
+    ],
+    "partnerRelationshipTypes": ["5e3c8f1a-2b7d-4f60-9c1e-8a4d3b2f6c07"],
+    "parentChildRelationshipType": "8d91a210-c2cc-11de-8d13-0010c6dffd0f",
+    "siblingRelationshipType": "8d91a01c-c2cc-11de-8d13-0010c6dffd0f",
+    "programUuid": "64f950e6-1b07-4ac0-8e7e-f3e148f3463f",
+    "retestIntervalMonths": 12,
+    "concepts": {
+      "hivTestResult": "159427AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "positive": "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "negative": "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "inconclusive": "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  }
+}
