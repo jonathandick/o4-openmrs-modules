@@ -483,3 +483,18 @@ The backend's four existing services have no price and are never offered (P2).
 - `POST /billing/api/billable-service` answers `true`, not the service; a duplicate name is accepted.
 - A bill with no cash point fails with HTTP 500, not a validation message.
 - The bill's patient comes as "<identifier> - <name>" in one `display` text, which the module must split.
+
+## Built: what the builder states
+
+Choices the spec left open, and the places where the build differs from the text above.
+
+- **A bill's lines are added one at a time.** `createBill` makes the bill with its first line and adds each next line by updating the bill (`POST /billing/bill/<uuid>` with `lineItems`: the existing lines by uuid, then the new one). Reason: sent all at once, the backend renumbered `lineItemOrder` in an order of its own (tried: the same three lines came back in a different order in each of four bills), so "the lines in order" (scenario 2) could not hold. Added one at a time, the order is kept (tried: five lines, three bills). The cost: a failure part-way leaves a bill with fewer lines, and the panel then says "Could not save"; nothing in this version voids it.
+- **The payment's `amount` and `amountTendered` are JSON numbers**, as M2's note says; text is refused by the backend (HTTP 400, "String cannot be cast to Double"). The discount's `discountValue` is sent as a number too.
+- **Set-up.** A new billable service is made with `POST /billing/billableService` (name, short name, service type, status) and its prices are then set by updating it with `servicePrices`; the first call answers HTTP 500 after saving the service (its empty price list does not convert), so the script looks the service up again by name. The set-up script reads `O4_BACKEND_URL`, `O4_BACKEND_USER`, `O4_BACKEND_PASSWORD` (and, as the other modules' scripts do, `OPENMRS_BACKEND`, `OPENMRS_USER`, `OPENMRS_PASSWORD`).
+- **The data folder reads the payer's attribute types from settings through a module-level variable** (`setPayerSettings` in `src/data/bills.ts`, set by the screens when they read the settings) because the spec's data functions take no settings argument.
+- **`data-state` on the cashier page** goes back to `loading` while "Try again" reloads; a silent re-read after a save keeps the rows shown.
+- **A refusal of the visit's payer (`bill` field) is shown under the fields** ("Nothing is due on this bill.", "This bill has a waiver already."), which only appears if the panel is open on a bill another cashier changed.
+- **A waiver the backend recorded but did not approve** (`WaiverNotApproved`): the panel stays with "The waiver was recorded but not approved, so it does not count yet. Close this panel and open the bill again." and the page's list is read again.
+- **Credit figure:** `[data-bl-figure="credit"]` is present only when the credit is above 0.
+- **No concept, encounter or observation is saved**, as the spec says.
+- **Screens.** `docs/screens/` holds every state, taken at device scale factor 2 on the Docker test backend with made-up patients; the numbering follows the spec's table (1 to 10), with letters for the further states.

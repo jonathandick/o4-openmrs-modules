@@ -120,6 +120,18 @@ export async function createBill(input: {
   cashPointUuid: string;
   lines: { serviceUuid: string; priceUuid: string; priceName: string; unitPrice: number; quantity: number }[];
 }): Promise<Bill> {
+  const lineBody = (line: (typeof input.lines)[number], order: number) => ({
+    billableService: line.serviceUuid,
+    priceUuid: line.priceUuid,
+    priceName: line.priceName,
+    price: Number(toDecimalString(line.unitPrice)),
+    quantity: line.quantity,
+    lineItemOrder: order,
+    status: 'PENDING',
+  });
+  // The backend renumbers `lineItemOrder` in an order of its own when a bill is made with several lines (tried: the same
+  // three lines came back in a different order each time). Lines added one at a time to a bill that exists keep theirs. So
+  // the bill is made with its first line and each next line is added by updating the bill.
   const created = await callBackend<{ uuid: string }>(`${REST}/billing/bill`, {
     method: 'POST',
     body: {
@@ -128,17 +140,16 @@ export async function createBill(input: {
       cashPoint: input.cashPointUuid,
       status: 'PENDING',
       payments: [],
-      lineItems: input.lines.map((line, order) => ({
-        billableService: line.serviceUuid,
-        priceUuid: line.priceUuid,
-        priceName: line.priceName,
-        price: Number(toDecimalString(line.unitPrice)),
-        quantity: line.quantity,
-        lineItemOrder: order,
-        status: 'PENDING',
-      })),
+      lineItems: input.lines.slice(0, 1).map((line, order) => lineBody(line, order)),
     },
   });
+  for (let order = 1; order < input.lines.length; order++) {
+    const existing = await callBackend<{ lineItems: { uuid: string }[] }>(`${REST}/billing/bill/${enc(created.uuid)}?v=${enc('custom:(lineItems:(uuid))')}`);
+    await callBackend(`${REST}/billing/bill/${enc(created.uuid)}`, {
+      method: 'POST',
+      body: { lineItems: [...existing.lineItems.map((l) => ({ uuid: l.uuid })), lineBody(input.lines[order]!, order)] },
+    });
+  }
   return getBill(created.uuid);
 }
 
