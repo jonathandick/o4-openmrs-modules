@@ -30,7 +30,7 @@ export function personLine(t: TFunction, p: Body['deceased']): string {
 
 export function relationshipText(t: TFunction, collector: NonNullable<Body['collector']>, relationships: Option[], other: string): string {
   const base = label(relationships, collector.relationshipId);
-  return collector.relationshipId === other && collector.relationshipOther ? t('relationshipOther', '{{label}}: {{words}}', { label: base, words: collector.relationshipOther }) : base;
+  return collector.relationshipId === other && collector.relationshipOther ? t('relationshipOther', '{{label}}: {{words}}', { label: base, words: collector.relationshipOther, interpolation: { escapeValue: false } }) : base;
 }
 
 export const SEX: Record<string, 'F' | 'M' | 'O' | 'U'> = { female: 'F', male: 'M', other: 'O', unknown: 'U' };

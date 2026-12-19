@@ -34,13 +34,13 @@ function useRefusalText() {
       case 'full':
         return t('refFull', 'This compartment is full.');
       case 'beforeDeath':
-        return t('refBeforeDeath', 'Before the time of death ({{time}}).', { time: dayTime(t, extra.deathAt ?? '') });
+        return t('refBeforeDeath', 'Before the time of death ({{time}}).', { time: dayTime(t, extra.deathAt ?? ''), interpolation: { escapeValue: false } });
       case 'future':
         return t('refFuture', 'In the future.');
       case 'duplicate':
-        return t('refDuplicate', "Tag {{tag}} is already on {{name}}'s body.", { tag: extra.tag, name: extra.name });
+        return t('refDuplicate', "Tag {{tag}} is already on {{name}}'s body.", { tag: extra.tag, name: extra.name, interpolation: { escapeValue: false } });
       case 'beforeAdmission':
-        return t('refBeforeAdmission', 'Before the time of admission ({{time}}).', { time: dayTime(t, extra.admittedAt ?? '') });
+        return t('refBeforeAdmission', 'Before the time of admission ({{time}}).', { time: dayTime(t, extra.admittedAt ?? ''), interpolation: { escapeValue: false } });
       default:
         return t('refPhone', 'Not a phone number: 9 to 15 digits, with an optional + in front.');
     }
@@ -114,8 +114,8 @@ export function AdmitPanel({ target, bodies, settings, now, onSave, onClose }: {
     <Frame name="admit" id={target.id ?? ''} title={t('admitTitle', 'Admit to the mortuary')} onClose={onClose}>
       <div className="mg-summary">
         <strong>{target.name}</strong> · {target.identifier}
-        <div>{target.deathAt ? t('diedAt', 'Died {{time}}', { time: dayTime(t, target.deathAt) }) : t('noDeathTime', 'Time of death not recorded')}</div>
-        {target.placeOfDeathId && <div>{t('notifiedPlace', 'Place of death as notified: {{place}}', { place: label(settings.placesOfDeath, target.placeOfDeathId) })}</div>}
+        <div>{target.deathAt ? t('diedAt', 'Died {{time}}', { time: dayTime(t, target.deathAt), interpolation: { escapeValue: false } }) : t('noDeathTime', 'Time of death not recorded')}</div>
+        {target.placeOfDeathId && <div>{t('notifiedPlace', 'Place of death as notified: {{place}}', { place: label(settings.placesOfDeath, target.placeOfDeathId), interpolation: { escapeValue: false } })}</div>}
       </div>
       <fieldset data-mg-field="compartment" aria-invalid={invalid('compartment')} className="mg-radios">
         <legend>{t('fieldCompartment', 'Compartment')}</legend>
@@ -124,7 +124,7 @@ export function AdmitPanel({ target, bodies, settings, now, onSave, onClose }: {
           return (
             <label key={o.compartmentId}>
               <input type="radio" name="mg-compartment" value={o.compartmentId} checked={c.compartmentId === o.compartmentId} disabled={blocked} onChange={() => set({ compartmentId: o.compartmentId })} />
-              {t('compartmentOption', '{{name}} · {{held}} of {{capacity}} held', { name: o.name, held: o.held, capacity: o.capacity })}
+              {t('compartmentOption', '{{name}} · {{held}} of {{capacity}} held', { name: o.name, held: o.held, capacity: o.capacity, interpolation: { escapeValue: false } })}
               {blocked && <span className="mg-red">{t('full', 'Full')}</span>}
             </label>
           );
@@ -202,13 +202,13 @@ export function ReleasePanel({ body, settings, now, onSave, onClose }: { body: B
     </div>
   );
   return (
-    <Frame name="release" id={body.id} title={t('releaseTitle', 'Release: {{id}}', { id: body.id })} onClose={onClose}>
+    <Frame name="release" id={body.id} title={t('releaseTitle', 'Release: {{id}}', { id: body.id, interpolation: { escapeValue: false } })} onClose={onClose}>
       <div className="mg-summary">
         <strong>{body.deceased.name}</strong> · {personLine(t, body.deceased)}
         <div>
-          {label(settings.compartments.map((x) => ({ id: x.id, label: x.name })), body.compartmentId)} · {body.tagNumber} · {t('admittedOn', 'admitted {{time}}', { time: dayTime(t, body.admittedAt ?? '') })} · {t('dayN', 'Day {{n}}', { n: daysHeld(body.admittedAt as string, now) })}
+          {label(settings.compartments.map((x) => ({ id: x.id, label: x.name })), body.compartmentId)} · {body.tagNumber} · {t('admittedOn', 'admitted {{time}}', { time: dayTime(t, body.admittedAt ?? ''), interpolation: { escapeValue: false } })} · {t('dayN', 'Day {{n}}', { n: daysHeld(body.admittedAt as string, now), interpolation: { escapeValue: false } })}
         </div>
-        {body.policeCase && <div>{t('policeCaseRef', 'Police case · {{ref}}', { ref: body.policeReference })}</div>}
+        {body.policeCase && <div>{t('policeCaseRef', 'Police case · {{ref}}', { ref: body.policeReference, interpolation: { escapeValue: false } })}</div>}
       </div>
       <div>
         <label htmlFor="mg-released-at">{t('fieldReleasedAt', 'Released at')}</label>
@@ -237,7 +237,7 @@ export function ReleasePanel({ body, settings, now, onSave, onClose }: { body: B
       {settings.requireBurialPermit && text('mg-permit', 'permitNumber', 'permitNumber', t('fieldPermit', 'Burial permit number'), 'permitNumber')}
       {body.policeCase && (
         <fieldset>
-          <legend>{t('policeCaseRef', 'Police case · {{ref}}', { ref: body.policeReference })}</legend>
+          <legend>{t('policeCaseRef', 'Police case · {{ref}}', { ref: body.policeReference, interpolation: { escapeValue: false } })}</legend>
           <label className="mg-check">
             <input type="checkbox" data-mg-field="policeCleared" aria-invalid={invalid('policeCleared')} checked={c.policeCleared} onChange={(e) => set({ policeCleared: e.target.checked })} />
             {t('fieldPoliceCleared', 'Police have cleared the body for release')}
@@ -267,7 +267,7 @@ export function ViewPanel({ body, settings, now, onAdmit, onRelease, onClose }: 
   );
   const c = body.collector;
   return (
-    <Frame name="view" id={body.id} title={t('viewTitle', 'Body: {{id}}', { id: body.id })} onClose={onClose}>
+    <Frame name="view" id={body.id} title={t('viewTitle', 'Body: {{id}}', { id: body.id, interpolation: { escapeValue: false } })} onClose={onClose}>
       <dl className="mg-view">
         {row('deceased', t('viewDeceased', 'Deceased'), `${body.deceased.name} · ${personLine(t, body.deceased)}`)}
         {row(
@@ -278,13 +278,13 @@ export function ViewPanel({ body, settings, now, onAdmit, onRelease, onClose }: 
           </>,
         )}
         {body.placeOfDeathId && row('place', t('viewPlace', 'Place of death'), label(settings.placesOfDeath, body.placeOfDeathId))}
-        {row('notified', t('viewNotified', 'Notified'), t('notifiedBy', '{{time}} by {{by}}', { time: dayTime(t, body.notifiedAt), by: body.notifiedBy }))}
+        {row('notified', t('viewNotified', 'Notified'), t('notifiedBy', '{{time}} by {{by}}', { time: dayTime(t, body.notifiedAt), by: body.notifiedBy, interpolation: { escapeValue: false } }))}
         {body.admittedAt &&
           row(
             'admission',
             t('viewAdmission', 'Admission'),
             <>
-              {t('notifiedBy', '{{time}} by {{by}}', { time: dayTime(t, body.admittedAt), by: body.admittedBy ?? '' })} · {compartment} · {body.tagNumber}
+              {t('notifiedBy', '{{time}} by {{by}}', { time: dayTime(t, body.admittedAt), by: body.admittedBy ?? '', interpolation: { escapeValue: false } })} · {compartment} · {body.tagNumber}
               {body.admissionNote && <span className="mg-quiet">{body.admissionNote}</span>}
             </>,
           )}
@@ -292,10 +292,10 @@ export function ViewPanel({ body, settings, now, onAdmit, onRelease, onClose }: 
           row(
             'police',
             t('viewPolice', 'Police case'),
-            body.status === 'released' && body.policeCleared ? t('policeCleared', '{{ref}}, cleared', { ref: body.policeReference }) : (body.policeReference ?? ''),
+            body.status === 'released' && body.policeCleared ? t('policeCleared', '{{ref}}, cleared', { ref: body.policeReference, interpolation: { escapeValue: false } }) : (body.policeReference ?? ''),
           )}
-        {days !== null && row('days', t('viewDays', 'Days held'), days === 1 ? t('dayHeldOne', '1 day held') : t('daysHeld', '{{count}} days held', { count: days }))}
-        {body.releasedAt && row('release', t('viewRelease', 'Release'), t('notifiedBy', '{{time}} by {{by}}', { time: dayTime(t, body.releasedAt), by: body.releasedBy ?? '' }))}
+        {days !== null && row('days', t('viewDays', 'Days held'), days === 1 ? t('dayHeldOne', '1 day held') : t('daysHeld', '{{count}} days held', { count: days, interpolation: { escapeValue: false } }))}
+        {body.releasedAt && row('release', t('viewRelease', 'Release'), t('notifiedBy', '{{time}} by {{by}}', { time: dayTime(t, body.releasedAt), by: body.releasedBy ?? '', interpolation: { escapeValue: false } }))}
         {c &&
           row(
             'collector',

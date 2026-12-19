@@ -158,8 +158,8 @@ export function ChartPage() {
             <h3>{t('deathHeading', 'The death, as recorded')}</h3>
             {shown.dead ? (
               <>
-                <p>{shown.deathAt ? t('diedAt', 'Died {{time}}', { time: dayTime(t, shown.deathAt) }) : t('noDeathTime', 'Time of death not recorded')}</p>
-                <p>{shown.cause ? t('causeIs', 'Cause: {{cause}}', { cause: shown.cause }) : t('causeNotRecorded', 'Cause not recorded')}</p>
+                <p>{shown.deathAt ? t('diedAt', 'Died {{time}}', { time: dayTime(t, shown.deathAt), interpolation: { escapeValue: false } }) : t('noDeathTime', 'Time of death not recorded')}</p>
+                <p>{shown.cause ? t('causeIs', 'Cause: {{cause}}', { cause: shown.cause, interpolation: { escapeValue: false } }) : t('causeNotRecorded', 'Cause not recorded')}</p>
               </>
             ) : (
               <p>{t('notDeceasedShort', 'Not recorded as deceased.')}</p>
@@ -192,7 +192,7 @@ export function ChartPage() {
                     <td>{compartment}</td>
                     <td className="mg-mono">{body.tagNumber}</td>
                     <td>
-                      {body.admittedAt && t('notifiedBy', '{{time}} by {{by}}', { time: dayTime(t, body.admittedAt), by: body.admittedBy ?? '' })}
+                      {body.admittedAt && t('notifiedBy', '{{time}} by {{by}}', { time: dayTime(t, body.admittedAt), by: body.admittedBy ?? '', interpolation: { escapeValue: false } })}
                       {body.policeCase && (
                         <span className="mg-quiet">
                           <span className="mg-tag" data-tone="red">
@@ -205,21 +205,21 @@ export function ChartPage() {
                     <td>
                       {body.status === 'admitted' && (
                         <span className="mg-tag" data-band={stayBand(days)}>
-                          {t('dayN', 'Day {{n}}', { n: days })}
+                          {t('dayN', 'Day {{n}}', { n: days, interpolation: { escapeValue: false } })}
                         </span>
                       )}
-                      {body.status === 'released' && (days === 1 ? t('dayHeldOne', '1 day held') : t('daysHeld', '{{count}} days held', { count: days }))}
+                      {body.status === 'released' && (days === 1 ? t('dayHeldOne', '1 day held') : t('daysHeld', '{{count}} days held', { count: days, interpolation: { escapeValue: false } }))}
                     </td>
                     <td>
                       {body.status === 'released' && body.releasedAt && (
                         <>
-                          {t('notifiedBy', '{{time}} by {{by}}', { time: dayTime(t, body.releasedAt), by: body.releasedBy ?? '' })}
+                          {t('notifiedBy', '{{time}} by {{by}}', { time: dayTime(t, body.releasedAt), by: body.releasedBy ?? '', interpolation: { escapeValue: false } })}
                           {body.collector && (
                             <span className="mg-quiet">
-                              {t('collectedByLine', 'Collected by {{name}}', { name: body.collector.name })} · {relationshipText(t, body.collector, settings.relationships, settings.otherRelationship)} · {body.collector.idNumber} · {body.collector.phone}
+                              {t('collectedByLine', 'Collected by {{name}}', { name: body.collector.name, interpolation: { escapeValue: false } })} · {relationshipText(t, body.collector, settings.relationships, settings.otherRelationship)} · {body.collector.idNumber} · {body.collector.phone}
                             </span>
                           )}
-                          {body.permitNumber && <span className="mg-quiet">{t('permitLine', 'Burial permit {{permit}}', { permit: body.permitNumber })}</span>}
+                          {body.permitNumber && <span className="mg-quiet">{t('permitLine', 'Burial permit {{permit}}', { permit: body.permitNumber, interpolation: { escapeValue: false } })}</span>}
                         </>
                       )}
                     </td>

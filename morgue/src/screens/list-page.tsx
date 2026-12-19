@@ -124,7 +124,7 @@ export function ListPage() {
                     <td>{dayTime(t, b.admittedAt ?? '')}</td>
                     <td>
                       <span className="mg-tag" data-band={stayBand(days)}>
-                        {t('dayN', 'Day {{n}}', { n: days })}
+                        {t('dayN', 'Day {{n}}', { n: days, interpolation: { escapeValue: false } })}
                       </span>
                     </td>
                     <td>
@@ -235,7 +235,7 @@ export function ListPage() {
         {occ.map((o) => (
           <div key={o.compartmentId} className="mg-comp" data-mg-compartment={o.compartmentId} data-held={o.held} data-capacity={o.capacity} data-free={o.free} data-state={o.state} data-body-ids={o.bodyIds.join(' ')}>
             <strong>{o.name}</strong>
-            <span>{t('heldOf', '{{held}} of {{capacity}} held', { held: o.held, capacity: o.capacity })}</span>
+            <span>{t('heldOf', '{{held}} of {{capacity}} held', { held: o.held, capacity: o.capacity, interpolation: { escapeValue: false } })}</span>
             <div className="mg-bar">
               <span style={{ width: `${o.capacity > 0 ? Math.min(100, (o.held / o.capacity) * 100) : 100}%` }} />
             </div>
