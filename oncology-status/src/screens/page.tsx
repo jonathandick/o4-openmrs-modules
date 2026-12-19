@@ -287,7 +287,7 @@ function Ready({ patientUuid, data, today, settings }: { patientUuid: string; da
                     <span>{t('cycle1NotGiven', 'Cycle 1 not yet given')}</span>
                   ) : (
                     <>
-                      <span>{t('nextDue', 'Cycle {{n}} due {{date}}', { n: next.number, date: longDay(next.due) })}</span>
+                      <span>{t('nextDue', 'Cycle {{n}} due {{date}}', { n: next.number, date: longDay(next.due) })}</span>{' '}
                       {next.dueState === 'notYetDue' && (
                         <span className="onc-tag" data-tone="blue">
                           {t('notYetDue', 'Not yet due · in {{days}} days', { days: daysBetween(today, next.due) })}

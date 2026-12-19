@@ -429,7 +429,7 @@ A real site would need:
 
 ## Checks set aside
 
-None so far.
+None. The checks' 207 pure tests and 24 browser scenarios were run against the built module; one browser scenario (8, the "due" case) first failed because the page ran the date and the word "Due" together; the page was changed, not the check.
 
 ## What it leaves out
 
