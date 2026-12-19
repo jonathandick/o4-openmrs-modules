@@ -1,0 +1,31 @@
+{
+  "o4Routes": [{ "path": "cashier", "component": "cashierPage" }],
+  "extensions": [
+    {
+      "name": "billing-app-menu-link",
+      "slot": "app-menu-slot",
+      "component": "cashierAppMenuLink",
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "billing-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "billsChartEntry",
+      "order": 32,
+      "meta": {
+        "slot": "patient-chart-bills-dashboard-slot",
+        "path": "bills"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "billing-chart-page",
+      "slot": "patient-chart-bills-dashboard-slot",
+      "component": "billsChartPage",
+      "online": true,
+      "offline": false
+    }
+  ]
+}
