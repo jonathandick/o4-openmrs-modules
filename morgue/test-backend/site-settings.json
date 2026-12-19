@@ -1,0 +1,92 @@
+{
+  "@o4-modules/morgue": {
+    "compartments": [
+      {
+        "id": "MC-01",
+        "name": "Compartment 1",
+        "capacity": 3
+      },
+      {
+        "id": "MC-02",
+        "name": "Compartment 2",
+        "capacity": 3
+      },
+      {
+        "id": "MC-03",
+        "name": "Compartment 3",
+        "capacity": 3
+      },
+      {
+        "id": "MC-04",
+        "name": "Compartment 4",
+        "capacity": 3
+      }
+    ],
+    "placesOfDeath": [
+      {
+        "id": "1589AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "In this hospital"
+      },
+      {
+        "id": "142934AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Brought in dead"
+      },
+      {
+        "id": "1536AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Home"
+      },
+      {
+        "id": "1601AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "En route to a health facility"
+      },
+      {
+        "id": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Other"
+      },
+      {
+        "id": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Unknown"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "5617AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Partner or spouse"
+      },
+      {
+        "id": "1527AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Parent"
+      },
+      {
+        "id": "1528AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Child"
+      },
+      {
+        "id": "972AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Sibling"
+      },
+      {
+        "id": "973AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Grandparent"
+      },
+      {
+        "id": "1529AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Grandchild"
+      },
+      {
+        "id": "5620AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Other family member"
+      },
+      {
+        "id": "5618AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Friend"
+      },
+      {
+        "id": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Other"
+      }
+    ],
+    "otherRelationship": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "requireBurialPermit": true
+  }
+}

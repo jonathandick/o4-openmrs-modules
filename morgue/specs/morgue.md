@@ -459,7 +459,10 @@ Everything the mock stands in for. The calls named were tried on the test backen
 - **Who may do what:** a privilege for the mortuary page and for admitting and releasing (KenyaEMR names ten and checks one).
 - **The clinical choices K2, K5, K6, K7 and K8** set by the site's mortuary staff and, for K5 and K6, against the country's law on the release of bodies and on police inquiries.
 
+
 ## Checks set aside
+
+- **Browser scenario 21** (`checks/browser/3-chart.scenario.ts`, "Chart: a record held, the death no longer recorded"), left as written, **fails against the Docker test backend**: its helper `setNotDead` (`checks/browser/support.ts`) sends `POST /person/<uuid>` with `{ "dead": false }` alone, and the backend answers 200 but keeps the person dead (`dead: true`, the same death date), so the chart rightly shows `data-dead="true"` and no mismatch notice. Sent with `{ "dead": false, "deathDate": null }` the person reads not dead (tried on 19 Dec 2026, 3.8.0), and the module, run by hand through the same steps, shows the admitted record, `[data-mg-death-mismatch]` and "Release body" (screenshot `docs/screens/17-chart-record-no-death.png`). The spec's own "Backend assumptions, tried" row said `dead: false` works; it does not without the date.
 
 ## What it leaves out
 
@@ -489,3 +492,21 @@ Everything the mock stands in for. The calls named were tried on the test backen
 - A visit cannot be ended before the time its bed assignment ended; deleting the assignment ends it at "now", so a release recorded for an earlier time cannot end the visit at that time.
 - `GET /bedPatientAssignment?patientUuid=` answered nothing for a patient in a bed; `GET /beds?patientUuid=` did.
 - A queue's service must be a member of the configured queue service set; nothing says which set without reading the settings.
+
+## Built: what the builder states
+
+Built on 19 Dec 2026 from this spec. No name of the interface was changed. Choices the spec left open:
+
+- **Tests of the pure functions and the data folder** are in `src/clinical/clinical.test.ts` and `src/data/mortuary.test.ts` (Vitest, 14 tests); the checks session's files are in `checks/`.
+- **Totals:** "Free places" shows `data-mg-total="free"` on the whole tile and the places figure inside it as `[data-mg-total="places"]` (its own `data-value`), so the tile reads "4 of 12".
+- **Chart, error state:** when the death could not be read, the page has `data-state="error"`, the band and `[data-mg-chart-error]`, and no `[data-mg-death]` or `[data-mg-chart-state]`.
+- **Chart, record awaiting admission** (not reachable from the chart, but possible if a made-up record carries the patient's uuid): C3 gives `admit`, shown as a button `[data-mg-admit]` that opens the admit panel for that record.
+- **Relationship in words:** kept trimmed, or `null` when empty, whatever the relationship chosen; the panel asks for it only for `otherRelationship`.
+- **Collector's relationship in lists and the view:** "Other: Cousin" (the label, a colon and the words) for the setting `otherRelationship`, the label alone otherwise.
+- **Days held in the chart:** "Day <n>" in its colour while admitted, "<n> days held" ("1 day held") once released. In the view panel always "<n> days held".
+- **Panel titles:** "Admit to the mortuary", "Release: <id>", "Body: <id>". The admit and release panels show a summary of the body above the fields.
+- **Reading the clock:** the data folder takes "now" as the browser's clock when the screens save; the pure functions are handed it.
+- **A body admitted from the chart** has `placeOfDeathId` from the panel's answer and `notifiedAt` = `admittedAt`. Its age is by I1 at the date of death, else at the date of "now".
+- **Scenario 21's REST call:** see "Checks set aside" and `docs/backend-friction.md`.
+
+Nothing was found that contradicts a rule.
