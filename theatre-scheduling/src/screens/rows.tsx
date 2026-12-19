@@ -157,7 +157,7 @@ export function BookingRow({
         </>
       )}
       <td>
-        <StatusCell booking={booking} now={now} lookups={lookups} withRebook={variant === 'chart'} />
+        <StatusCell booking={booking} now={now} lookups={lookups} withRebook />
       </td>
       <td>
         <div className="ts-buttons">
@@ -169,6 +169,7 @@ export function BookingRow({
 }
 
 export function BookingTable({
+  title,
   bookings,
   variant,
   now,
@@ -176,6 +177,7 @@ export function BookingTable({
   onAction,
   attribute,
 }: {
+  title?: string;
   bookings: Booking[];
   variant: 'list' | 'chart';
   now: string;
@@ -186,6 +188,7 @@ export function BookingTable({
   const { t } = useTranslation();
   return (
     <table className={`ts-table ts-${variant}`} {...attribute}>
+      {title && <caption>{title}</caption>}
       <thead>
         <tr>
           {variant === 'list' ? (

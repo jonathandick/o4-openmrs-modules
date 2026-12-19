@@ -448,3 +448,5 @@ Built on 19 Dec 2026 to the interface above; no name was changed. Choices the sp
 - **B8. The procedures list** is sorted by label, Cesarean section included.
 - **B9. The open-bookings notice** uses the spec's closing words ("Mark it in theatre, postponed or cancelled.") although rule I1 allows only postponing or cancelling an earlier day's booking.
 - Own tests: 35 (`src/clinical/clinical.test.ts`, `src/data/theatre.test.ts`), run with Vitest. Screenshots of every state, at 1600 px wide and device scale 2, are in `docs/screens/`.
+- **B10. In a row, "rebooked from" and "rebooked as" show on the theatre list as well as in the chart,** and the chart's two tables are headed by a caption inside the table, as the checks read them.
+- **Run against the checks:** 322 of 322 pure tests and 28 of 28 browser tests pass; no check is set aside.

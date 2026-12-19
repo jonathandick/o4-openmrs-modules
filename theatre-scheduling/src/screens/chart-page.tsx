@@ -66,14 +66,12 @@ export function ChartPage() {
       )}
       {list.open.length > 0 && (
         <>
-          <h3>{t('openList', 'Booked or in theatre')}</h3>
-          <BookingTable bookings={list.open} variant="chart" now={now} lookups={lookups} onAction={onAction} attribute={{ 'data-ts-patient-list': 'open' }} />
+          <BookingTable title={t('openList', 'Booked or in theatre')} bookings={list.open} variant="chart" now={now} lookups={lookups} onAction={onAction} attribute={{ 'data-ts-patient-list': 'open' }} />
         </>
       )}
       {list.closed.length > 0 && (
         <>
-          <h3>{t('closedList', 'Done, postponed or cancelled')}</h3>
-          <BookingTable bookings={list.closed} variant="chart" now={now} lookups={lookups} onAction={onAction} attribute={{ 'data-ts-patient-list': 'closed' }} />
+          <BookingTable title={t('closedList', 'Done, postponed or cancelled')} bookings={list.closed} variant="chart" now={now} lookups={lookups} onAction={onAction} attribute={{ 'data-ts-patient-list': 'closed' }} />
         </>
       )}
     </Shell>

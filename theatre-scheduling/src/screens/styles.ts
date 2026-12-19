@@ -23,7 +23,8 @@ export const styles = `
 .ts-quiet { color: #525252; font-size: 0.875rem; }
 .ts-empty { padding: 0.75rem 1rem; color: #525252; }
 .ts-table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
-.ts h3 + .ts-table { margin-bottom: 1.5rem; }
+.ts-table { margin-bottom: 1.5rem; }
+.ts-table caption { text-align: left; font-size: 1.125rem; font-weight: 600; padding-bottom: 0.5rem; }
 .ts-table { table-layout: fixed; }
 .ts-table.ts-list th:nth-child(1) { width: 7rem; } .ts-table.ts-list th:nth-child(2) { width: 14rem; } .ts-table.ts-list th:nth-child(4) { width: 11rem; } .ts-table.ts-list th:nth-child(5) { width: 11rem; } .ts-table.ts-list th:nth-child(6) { width: 18rem; }
 .ts-table.ts-chart th:nth-child(1) { width: 11rem; } .ts-table.ts-chart th:nth-child(2) { width: 8rem; } .ts-table.ts-chart th:nth-child(4) { width: 11rem; } .ts-table.ts-chart th:nth-child(5) { width: 11rem; } .ts-table.ts-chart th:nth-child(6) { width: 18rem; }

@@ -191,8 +191,8 @@ export function BookPanel({ patient, bookings, from, save, lookups, now, onClose
         <legend>{t('fieldPriority', 'Priority')}</legend>
         <div className="ts-radios">
           {(['elective', 'emergency'] as const).map((p) => (
-            <label key={p}>
-              <input type="radio" name="ts-priority" value={p} checked={priority === p} onChange={() => setPriority(p)} />
+            <label key={p} htmlFor={`ts-priority-${p}`}>
+              <input id={`ts-priority-${p}`} type="radio" name="ts-priority" value={p} checked={priority === p} onChange={() => setPriority(p)} />
               {p === 'elective' ? t('elective', 'Elective') : t('emergency', 'Emergency')}
             </label>
           ))}
@@ -374,8 +374,8 @@ export function StopPanel({
         <legend>{t('fieldReason', 'Reason')}</legend>
         <div className="ts-radios">
           {lookups.settings.stopReasons.map((r) => (
-            <label key={r.id}>
-              <input type="radio" name="ts-reason" value={r.id} checked={reasonId === r.id} onChange={() => setReason(r.id)} />
+            <label key={r.id} htmlFor={`ts-reason-${r.id}`}>
+              <input id={`ts-reason-${r.id}`} type="radio" name="ts-reason" value={r.id} checked={reasonId === r.id} onChange={() => setReason(r.id)} />
               {r.label}
             </label>
           ))}
@@ -430,7 +430,7 @@ export function ViewPanel({ booking, lookups, onClose, onRebook }: Common & { bo
           row(
             'signIn',
             t('viewSignIn', 'Sign in'),
-            `${yes(booking.signIn.identity)} ${t('checkIdentityShort', 'Identity, site, procedure and consent')}; ${yes(booking.signIn.siteMarked)} ${t('checkSiteShort', 'Site marked')}; ${yes(booking.signIn.anaesthesiaCheck)} ${t('checkAnaesthesiaShort', 'Anaesthesia check')}`,
+            `${yes(booking.signIn.identity)} ${t('checkIdentity', 'Patient has confirmed identity, site, procedure and consent')}; ${yes(booking.signIn.siteMarked)} ${t('checkSite', 'Site marked, or not applicable')}; ${yes(booking.signIn.anaesthesiaCheck)} ${t('checkAnaesthesia', 'Anaesthesia safety check done')}`,
           )}
         {booking.inAt && row('in', t('viewIn', 'Into theatre'), t('viewWhenBy', '{{when}} by {{by}}', { when: dayAndTime(t, booking.inAt), by: booking.inBy ?? '' }))}
         {booking.outAt && row('out', t('viewOut', 'Out of theatre'), `${t('viewWhenBy', '{{when}} by {{by}}', { when: dayAndTime(t, booking.outAt), by: booking.outBy ?? '' })}${booking.outNote ? ` — ${booking.outNote}` : ''}`)}
