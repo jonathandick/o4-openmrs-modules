@@ -1,0 +1,31 @@
+{
+  "o4Routes": [{ "path": "theatre-list", "component": "theatreListPage" }],
+  "extensions": [
+    {
+      "name": "theatre-scheduling-app-menu-link",
+      "slot": "app-menu-slot",
+      "component": "theatreListAppMenuLink",
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "theatre-scheduling-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "theatreChartEntry",
+      "order": 30,
+      "meta": {
+        "slot": "patient-chart-theatre-bookings-dashboard-slot",
+        "path": "theatre-bookings"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "theatre-scheduling-chart-page",
+      "slot": "patient-chart-theatre-bookings-dashboard-slot",
+      "component": "theatreChartPage",
+      "online": true,
+      "offline": false
+    }
+  ]
+}

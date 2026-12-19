@@ -1,0 +1,24 @@
+{
+  "name": "@o4-modules/theatre-scheduling",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Theatre scheduling: a theatre list page (one day, one section per theatre) reached from the app menu, and a page in the patient chart listing the patient's theatre bookings and booking a theatre and time slot. A demonstration O4 module, written for contract 1. Every booking is mocked inside the module. Synthetic data only.",
+  "license": "MPL-2.0",
+  "type": "module",
+  "browser": "dist/o4-modules-theatre-scheduling.js",
+  "main": "src/index.ts",
+  "source": true,
+  "o4Contract": 1,
+  "o4Check": {
+    "siteSettings": "test-backend/site-settings.json"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@o4/backend": "*",
+    "@openmrs/esm-framework": "11.x",
+    "react": "18.x",
+    "react-i18next": "16.x"
+  }
+}

@@ -433,3 +433,18 @@ Everything the mock stands in for. The calls named were tried on the test backen
 - The appointments module accepts any status change in any order and keeps no reason with it; "Postponed" is not a status.
 - A location's tags must be given by uuid when it is made through REST; a tag given by name fails with HTTP 500, not a message.
 - Appointment times come back as milliseconds, not in the ISO form they were sent in.
+
+## Built: what the builder states
+
+Built on 19 Dec 2026 to the interface above; no name was changed. Choices the spec left open, each **not verified by the project owner**:
+
+- **B1. The data folder's candidate** for `bookTheatre` and `rebook` is the form's values plus the patient and note: `{ patient: { key, uuid, name, identifier, sex, age }, procedureId, priority, date, theatreId, start, duration (text or number), surgeonId, anaesthesiaId, note? }`. The options argument takes an optional `settings`; without it the defaults are used. `postpone` and `cancel` take an optional `otherReason`.
+- **B2. Rejections** carry `rule` (`I1`, `R3`, `R4`, `R5`, `R6`, `RB1`, or the S rule) on `TransitionRefused`; the order of tests is status first, then I1, then the time, then the sign-in.
+- **B3. `TRANSITIONS`** has one line per from-status and action for the refusals (S5 has two, S6 twelve), each naming its rule; `signInRefusal` returns `{ field: 'signIn', reason: 'required' }` or `null`.
+- **B4. Without `sessionStorage`** (a test in Node) the data folder keeps the mock in memory. `resetMock(load)` takes a `YYYY-MM-DDTHH:MM` text or a Date.
+- **B5. Errors of every kind show at once** in the booking form, including "required" on opening; overlaps are `[data-ts-conflict]` lines and not `[data-ts-field-error]`.
+- **B6. In the view panel,** `reason` holds the reason's label and the stop note; `note` holds the booking's note and the stop note.
+- **B7. The patient's identifier** in the chart is the one with use "usual", else the first.
+- **B8. The procedures list** is sorted by label, Cesarean section included.
+- **B9. The open-bookings notice** uses the spec's closing words ("Mark it in theatre, postponed or cancelled.") although rule I1 allows only postponing or cancelling an earlier day's booking.
+- Own tests: 35 (`src/clinical/clinical.test.ts`, `src/data/theatre.test.ts`), run with Vitest. Screenshots of every state, at 1600 px wide and device scale 2, are in `docs/screens/`.
