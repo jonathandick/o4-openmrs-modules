@@ -1,0 +1,18 @@
+{
+  "//": "Type-checking only (tsc -p pharmacy-dispensing/checks). Needs node_modules here, as README.md says.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["clinical/**/*.mts", "browser/**/*.ts"]
+}
