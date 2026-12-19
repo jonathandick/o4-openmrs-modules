@@ -53,7 +53,7 @@ export function dispenseRefusals(candidate: DispenseCandidate, context: Dispense
   else if (quantity.hundredths > context.left) refusals.push({ field: 'quantity', reason: 'overLeft' });
   if (missing(candidate.drugUuid)) refusals.push({ field: 'drug', reason: 'required' });
   else if (!context.formulations.includes(candidate.drugUuid as string)) refusals.push({ field: 'drug', reason: 'invalid' });
-  if (isSubstitution(context.order, candidate.drugUuid)) {
+  if (isSubstitution(context.order, missing(candidate.drugUuid) ? null : candidate.drugUuid)) {
     if (missing(candidate.substitutionTypeUuid)) refusals.push({ field: 'substitutionType', reason: 'required' });
     else if (!context.substitutionTypes.includes(candidate.substitutionTypeUuid as string)) refusals.push({ field: 'substitutionType', reason: 'invalid' });
     if (missing(candidate.substitutionReasonUuid)) refusals.push({ field: 'substitutionReason', reason: 'required' });

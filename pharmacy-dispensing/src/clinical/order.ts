@@ -29,14 +29,14 @@ export function orderFigures(order: Order): { perFill: number; refills: number; 
 /** The latest event of the order (O2), or null. */
 export function latestEvent(order: Order): DispenseEvent | null {
   const sorted = sortEvents(order.events);
-  return sorted.length === 0 ? null : sorted[sorted.length - 1];
+  return sorted[sorted.length - 1] ?? null;
 }
 
 const pad = (n: number, width = 2) => String(n).padStart(width, '0');
 
 /** D1: the date `days` days before `today`, on the calendar. */
 export function sinceDate(today: string, days: number): string {
-  const [y, m, d] = today.split('-').map(Number);
+  const [y = 0, m = 1, d = 1] = today.split('-').map(Number);
   const date = new Date(Date.UTC(y, m - 1, d - days));
   return `${pad(date.getUTCFullYear(), 4)}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
 }

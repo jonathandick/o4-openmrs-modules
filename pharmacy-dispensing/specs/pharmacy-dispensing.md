@@ -422,7 +422,7 @@ Under amendment 1, in the module's own `test-backend/` folder:
 
 ## Checks set aside
 
-None yet.
+- **`checks/browser/1-entries.scenario.ts`, "the app menu holds "Dispensing", which opens the page on To dispense with its period" (scenario 1, first test).** Left as written; it fails (run on 19 Dec 2026). The reference site the checks run against also builds O3's own dispensing app (`@openmrs/esm-dispensing-app`), whose app-menu link is also named "Dispensing" and opens `/openmrs/spa/dispensing`. The check clicks the first link of that name, which is O3's, and then expects `/openmrs/spa/pharmacy-dispensing`. The module's own link is in the menu with `href` `/openmrs/spa/pharmacy-dispensing` (read in the browser), and the module's page opens when it is used, as every other browser scenario shows by address. The spec says the path is not `dispensing` so that a site can hold both; the check does not allow for the two links.
 
 ## What it leaves out
 
@@ -453,3 +453,19 @@ None yet.
 - FHIR date-times need `+00:00`, not `+0000`.
 - A MedicationRequest names its drug, not the drug's concept: a second call (`Medication/<uuid>`) is needed to list the formulations for a substitution.
 - The patient comes as "<name> (<type>: <identifier>)" in one `display` text, which the module must split.
+
+## Built: what the builder states
+
+Run on 19 Dec 2026 on the Docker test backend, with the site built by `try-it.sh`'s command. Results: `lint:module` clean; pure checks 372 of 372 (`node --test pharmacy-dispensing/checks/clinical/*.test.mts`); the module's own 16 tests pass; browser checks 21 of 22 passed, the one failure set aside above. The module's own files were type-checked strictly (`strict`, `noUncheckedIndexedAccess`, unused names; against declarations written for `@o4/backend` and the framework's functions the module uses, and the real React types): no error. Screenshots of every state are in `docs/screens/` (device scale factor 2; made-up patients; the numbering follows the mockups, with further states added).
+
+Where the build differs from the text above, or the text left a choice:
+
+- **`setFulfillerStatus` does not use `callBackend`.** The backend takes the fulfiller status only as `PATCH` with `application/merge-patch+json` (tried: `PATCH` with `application/json` answers 400, `PUT` of the request 400, the REST order resource refuses an update), and `callBackend` sends only GET, POST, PUT and DELETE, always as `application/json`. This one call uses the framework's `openmrsFetch` inside `src/data/dispenses.ts` (the contract's rules allow it there; it is outside its "may use" list). A foundation `callBackend` that takes `PATCH` and a content type would remove it.
+- **Times keep seconds inside the module.** The data folder gives `at`, `recordedAt` and `prescribedAt` as `YYYY-MM-DDTHH:MM:SS` on the browser's clock, so a pause and a dispense saved in the same minute stay in order (O2 compares them as text). Every `data-*` time on the pages is cut to `YYYY-MM-DDTHH:MM`.
+- **The framework adds `?_summary=data` to every FHIR call** the module makes. A browser check that makes a call fail by its address must allow a query string.
+- **"Unknown config key" in the browser's log.** On a page load that has not yet loaded the module (the home page, the chart page), the framework logs `Unknown config key '@o4-modules/pharmacy-dispensing.<name>'` for each of the five settings; the names are those of `test-backend/site-settings.json` and of the module's schema, and the values are the defaults. Not understood further; the module's own page does not log it.
+- **A drug the checks pick by name:** the formulations offered are F1 of `Medication?code=<concept>`; the ordered drug is kept even when inactive.
+- **R1 treats an empty text as missing** for the drug and substitution fields, and applies F2 to a drug that is not missing.
+- **Both pages' texts:** an event in an order's card is one line "Dispensed · 10 Tablet · Amoxicillin 500mg" (or "Paused · <reason>"), the substitution and "Not counted" detail under it, "<by> · <where>" under that; the chart's record has the columns of item 7.
+- **Not done:** no scenario of the checks makes the choices' reads fail, but the panel's "Could not read the choices for this form." and "Try again" were tried by hand (`docs/screens/7-pause-choices-error.png`). A reload of the prescription that fails after a save shows the prescription as it was before the save. `noProvider` was not tried on the screen (the admin is a provider).
+- **Settings** are declared in `src/settings.ts` under the names of `test-backend/site-settings.json`; no set-up script, as the spec says.
