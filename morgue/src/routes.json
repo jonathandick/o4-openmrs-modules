@@ -1,0 +1,31 @@
+{
+  "o4Routes": [{ "path": "mortuary", "component": "mortuaryPage" }],
+  "extensions": [
+    {
+      "name": "morgue-app-menu-link",
+      "slot": "app-menu-slot",
+      "component": "mortuaryAppMenuLink",
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "morgue-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "mortuaryChartEntry",
+      "order": 31,
+      "meta": {
+        "slot": "patient-chart-mortuary-dashboard-slot",
+        "path": "mortuary"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "morgue-chart-page",
+      "slot": "patient-chart-mortuary-dashboard-slot",
+      "component": "mortuaryChartPage",
+      "online": true,
+      "offline": false
+    }
+  ]
+}
