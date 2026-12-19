@@ -1,0 +1,36 @@
+{
+  "extensions": [
+    {
+      "name": "medication-administration-record-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "marChartEntry",
+      "order": 26,
+      "meta": {
+        "slot": "patient-chart-medication-administration-record-dashboard-slot",
+        "path": "medication-administration"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "medication-administration-record-page",
+      "slot": "patient-chart-medication-administration-record-dashboard-slot",
+      "component": "marPage",
+      "online": true,
+      "offline": false
+    }
+  ],
+  "workspaces2": [
+    {
+      "name": "medication-administration-record-dose",
+      "component": "marDoseWorkspace",
+      "window": "medication-administration-record"
+    }
+  ],
+  "workspaceWindows2": [
+    {
+      "name": "medication-administration-record",
+      "group": "patient-chart"
+    }
+  ]
+}

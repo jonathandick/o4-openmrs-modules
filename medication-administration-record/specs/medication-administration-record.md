@@ -462,3 +462,16 @@ None so far.
 - The backend accepts a dose record dated before its order started, and an observation naming an order that does not exist (it drops the link). The module guards the first and never sends the second.
 - Voiding two of the made-up orders directly failed with HTTP 500 (a Hibernate error about a person's addresses); voiding their encounters worked.
 - Due times, windows, late and missed are worked out in the browser for one patient at a time. A ward's list would have to repeat this for every patient. This is logic the backend could own.
+
+## Built: what the builder states
+
+Names, attributes and function shapes are as the interface above, with these differences:
+
+- **`Order` has one optional extra field, `stopped?: boolean`**, true when `end` is a date stopped (the row then reads "Stopped <time>" instead of "Until <time>"). `src/clinical/types.ts` holds the types; `orders.ts` re-exports them.
+- **The workspace's props are `{ orderId, due, patientUuid }`**: the patient is passed in as the other modules' panels do. The panel reads the order and the reason lists itself.
+- **Backend finding:** CIEL 168097 and 168096 are already in the test backend, under their own ids (see `docs/backend-friction.md`), so the set-up adds only 170412 and the three made-up concepts, and `site-settings.json` names those two ids in `heldReasons`. Reasons saved are therefore not `168097AAAA…`/`168096AAAA…`.
+- **Outcome has no default:** no outcome is chosen when the panel opens; Save is off until one is.
+- **Units** such as "Milligram" are shown as "mg" (data folder).
+- Extra pure helpers: `recordsOfDose`, `doseState` (`doses.ts`), `recordTime` (`recording.ts`), and `time.ts`.
+- The page re-reads the backend when the day changes, after a save and when it opens; each minute only the states are worked out again.
+

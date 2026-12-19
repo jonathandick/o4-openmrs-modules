@@ -1,0 +1,30 @@
+{
+  "@o4-modules/medication-administration-record": {
+    "careSettingUuid": "c365e560-c3ec-11e3-9c1a-0800200c9a66",
+    "encounterTypeUuid": "7d3a4c61-2b8e-4f0a-9c55-0e1f6a2b3c4d",
+    "encounterRoleUuid": "a0b03050-c99b-11e0-9572-0800200c9a66",
+    "notGivenReasons": [
+      "127750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "1899AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "1754AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "122983AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    ],
+    "heldReasons": [
+      "170412AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "c5362f75-7d83-42e2-9962-0bd62059afa9",
+      "ad710bc3-0402-43f1-b9cf-416045568b13",
+      "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    ],
+    "concepts": {
+      "administrationStatus": "9b1f2e64-5a0c-4d7e-8f31-6c2a7e9d0b15",
+      "given": "1267AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "notGiven": "1118AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "held": "167154AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "scheduledTime": "3c8e5f20-7b1d-4a96-a2e4-5d0f9c1b7e38",
+      "reason": "5e2d7a93-1c4f-4b08-9e6a-8f3b2c0d1a57",
+      "otherReason": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "note": "161011AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  }
+}
