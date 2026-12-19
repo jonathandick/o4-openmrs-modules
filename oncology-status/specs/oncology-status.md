@@ -429,7 +429,7 @@ A real site would need:
 
 ## Checks set aside
 
-None so far.
+None. The checks' 207 pure tests and 24 browser scenarios were run against the built module; one browser scenario (8, the "due" case) first failed because the page ran the date and the word "Due" together; the page was changed, not the check.
 
 ## What it leaves out
 
@@ -461,3 +461,14 @@ None so far.
 - **The backend accepts a second open enrolment in the same programme.** The module reads the latest.
 - **A terminal state completes the enrolment but does not mark the person dead,** and marking the person dead does not complete the enrolment. The module reads both.
 - **Many calls for one page:** enrolments, the module's encounters page after page, ECOG observations page after page, the last encounter, the person, and one call per concept in two lists. Cycle counting, due dates, overdue and lost to follow-up are worked out in the browser for one patient at a time; a programme's list of patients overdue or lost would have to repeat it for every patient. This is logic the backend could own (a report).
+
+## Built: what the builder states
+
+Built on 19 Dec 2026 to the interface above; no name was changed. Choices the spec left open, each **not verified by the project owner**:
+
+- **B1. Record a cycle needs the status shown not to be Died,** as well as a plan, n < N and a recorded status of On treatment or none (F1 says "besides" after the Died exception for the other two forms; scenario 17 needs it).
+- **B2. A form's field errors of kind `required` appear only after the form has been touched;** every other refusal shows at once. Save is off throughout.
+- **B3. A cycle record on the same day as the current plan counts for that plan (T3), even when it was given earlier that day than the plan was set.** A new plan set on the day a cycle was given therefore starts with that cycle counted.
+- **B4. Programme dates and date observations are read as the calendar day the backend sends;** encounter and observation times are turned into the browser's clock.
+- **B5. The number of cycles and the cycle length are typed text** in the form, so that "2.5" and "abc" are refused as out of range rather than silently rounded.
+- Dates are saved to the programme as `YYYY-MM-DD`, as W2 says; the backend accepted it.

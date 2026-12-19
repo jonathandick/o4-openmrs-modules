@@ -1,0 +1,35 @@
+{
+  "extensions": [
+    {
+      "name": "oncology-status-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "oncChartEntry",
+      "order": 28,
+      "meta": {
+        "slot": "patient-chart-oncology-status-dashboard-slot",
+        "path": "oncology-status"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "oncology-status-page",
+      "slot": "patient-chart-oncology-status-dashboard-slot",
+      "component": "oncPage",
+      "online": true,
+      "offline": false
+    }
+  ],
+  "workspaces2": [
+    { "name": "oncology-status-diagnosis", "component": "oncDiagnosisWorkspace", "window": "oncology-status" },
+    { "name": "oncology-status-plan", "component": "oncPlanWorkspace", "window": "oncology-status" },
+    { "name": "oncology-status-cycle", "component": "oncCycleWorkspace", "window": "oncology-status" },
+    { "name": "oncology-status-status", "component": "oncStatusWorkspace", "window": "oncology-status" }
+  ],
+  "workspaceWindows2": [
+    {
+      "name": "oncology-status",
+      "group": "patient-chart"
+    }
+  ]
+}
