@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit trail mockups</title>
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--ink:#161616;--soft:#525252;--line:#c6c6c6;--head:#e8e8e8;--red:#da1e28;--tint:#fff1f1;--blue:#0f62fe;--note:#edf5ff;--green:#198038;--gtint:#defbe6;--amber:#8e6a00;--atint:#fcf4d6;--grey:#6f6f6f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}}
+:root[data-theme="dark"]{--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 4px}
+p.lead,p.what{color:var(--soft);margin:4px 0 14px;max-width:76ch}
+.shot{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;overflow-x:auto}
+.row{display:flex;min-height:200px}
+.topbar{background:#161616;color:#f4f4f4;font-size:14px;padding:9px 16px;display:flex;justify-content:space-between}
+.page{flex:1;padding:16px 18px;min-width:620px}
+.top h3{margin:0 0 12px;font-size:20px}
+.mockbar{border:1px dashed var(--amber);background:var(--atint);color:var(--ink);padding:8px 12px;font-size:14px;margin:0 0 12px}
+.mockbar b{color:var(--amber)}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:0 0 10px;font-size:14px}
+.tabs span{padding:8px 14px;color:var(--soft)}.tabs .on{color:var(--ink);font-weight:600;border-bottom:3px solid var(--blue)}
+.filters{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:0 0 10px;font-size:14px}
+.filters .f{margin:0}.f label{display:block;font-size:12px;color:var(--soft);margin-bottom:3px}
+.box{border:1px solid var(--line);border-bottom:2px solid var(--soft);padding:6px 10px;background:var(--bg);display:flex;justify-content:space-between;gap:12px;min-width:120px}
+.box.err{border-color:var(--red)}
+.errt{color:var(--red);font-size:13px;margin-top:3px}
+.none{color:var(--grey);font-style:italic;font-weight:400}
+.link{color:var(--blue);font-size:14px;padding-bottom:7px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--head);font-weight:600}
+tr.sel td{background:var(--note)}
+td .sub{display:block;font-size:12px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.tag.a{background:var(--atint);color:var(--amber)}.tag.g{background:var(--gtint);color:var(--green)}.tag.r{background:var(--tint);color:var(--red)}.tag.n{background:var(--head);color:var(--soft)}.tag.b{background:var(--note);color:var(--blue)}
+.count{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft);margin:8px 0 0}
+.btn{display:inline-block;padding:6px 12px;background:var(--head);font-size:14px;color:var(--ink)}.btn.pri{background:var(--blue);color:#fff}.off{opacity:.45}
+.notice{border-left:4px solid var(--blue);background:var(--note);padding:8px 12px;margin:0 0 12px;font-size:14px}
+.notice.r{border-color:var(--red);background:var(--tint)}
+.panel{width:380px;flex:none;border-left:1px solid var(--line);background:var(--card)}
+.panel header{background:var(--head);padding:10px 14px;font-weight:600;display:flex;justify-content:space-between}
+.panel .body{padding:14px}
+.ro{font-size:14px;margin:0 0 10px}.ro label{display:block;font-size:12px;color:var(--soft)}
+.dim{opacity:.55}
+.chosen{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);padding:8px 12px;margin:0 0 10px;font-size:14px}
+.empty{border:1px dashed var(--line);padding:18px;color:var(--soft);font-size:14px;text-align:center}
+h4{font-size:15px;margin:18px 0 6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Audit trail: mockups</h1>
+<p class="lead">Demonstration. Drawn before anything is built. Every person, user, record and time is made up. "Now" in every picture is Saturday 19 Dec 2026, 10:30; the logged-in user is Admin Mock D. The "All activity" tab is mocked inside the module: the test backend keeps no log of events across patients and none of logins. The "One patient's record" tab is read from the backend.</p>
+
+<h2>1. All activity (mocked)</h2>
+<p class="what">The page opens on "All activity": every event of the made-up list, newest first, 25 to a page. Each row says when, who, what was done, to which record and for which patient, and is tagged "mocked". The amber band is on every state of the page.</p>
+<div class="shot" id="shot1" data-file="1-all-activity.png">
+<div class="topbar"><span>OpenMRS · Outpatient Clinic</span><span>Admin Mock D ▾</span></div>
+<div class="row"><div class="page">
+<div class="top"><h3>Audit trail</h3></div>
+<div class="mockbar"><b>Partly mocked.</b> "All activity" is made up: this site's backend keeps no log of events across patients and none of logins, so every event in that tab is invented, about made-up users and patients. "One patient's record" is read from the backend.</div>
+<div class="tabs"><span class="on">All activity</span><span>One patient's record</span></div>
+<div class="filters">
+<div class="f"><label>User</label><div class="box"><span>All users</span><span>▾</span></div></div>
+<div class="f"><label>Patient name or ID</label><div class="box" style="min-width:170px"><span class="none">Any patient</span><span>⌕</span></div></div>
+<div class="f"><label>Action</label><div class="box"><span>All actions</span><span>▾</span></div></div>
+<div class="f"><label>From</label><div class="box"><span class="none">dd/mm/yyyy</span><span>📅</span></div></div>
+<div class="f"><label>To</label><div class="box"><span class="none">dd/mm/yyyy</span><span>📅</span></div></div>
+</div>
+<table><tr><th>When</th><th>User</th><th>Action</th><th>Record</th><th>Patient</th><th></th></tr>
+<tr><td>19 Dec 2026, 10:25:00</td><td>Nurse Mock B<span class="sub">nurse.mock.b</span></td><td><span class="tag b">Logged in</span></td><td class="none">—<span class="sub">at Inpatient Ward</span></td><td class="none">—</td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 10:18:00</td><td>Nurse Mock B<span class="sub">nurse.mock.b</span></td><td><span class="tag g">Created</span></td><td>Observation<span class="sub">Weight (kg): 61</span></td><td>Imara Mockpatient<span class="sub">MOCK-2001</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 10:18:00</td><td>Nurse Mock B<span class="sub">nurse.mock.b</span></td><td><span class="tag g">Created</span></td><td>Encounter<span class="sub">Vitals</span></td><td>Imara Mockpatient<span class="sub">MOCK-2001</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 09:50:00</td><td>Clinician Mock C<span class="sub">clinician.mock.c</span></td><td><span class="tag n">Changed</span></td><td>Observation<span class="sub">Temperature (°C): 37.9, was 38.9</span></td><td>Tumaini Mockpatient<span class="sub">MOCK-2002</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 09:32:00</td><td>Clerk Mock A<span class="sub">clerk.mock.a</span></td><td><span class="tag r">Login failed</span></td><td class="none">—<span class="sub">at Outpatient Clinic</span></td><td class="none">—</td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 09:25:00</td><td>Clinician Mock C<span class="sub">clinician.mock.c</span></td><td><span class="tag g">Created</span></td><td>Observation<span class="sub">Temperature (°C): 38.9</span></td><td>Tumaini Mockpatient<span class="sub">MOCK-2002</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 09:00:00</td><td>Clerk Mock A<span class="sub">clerk.mock.a</span></td><td><span class="tag b">Logged in</span></td><td class="none">—<span class="sub">at Outpatient Clinic</span></td><td class="none">—</td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 08:58:00</td><td>Clerk Mock A<span class="sub">clerk.mock.a</span></td><td><span class="tag g">Created</span></td><td>Patient record</td><td>Zuri Mockpatient<span class="sub">MOCK-2003</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 08:30:00</td><td>Clinician Mock C<span class="sub">clinician.mock.c</span></td><td><span class="tag g">Created</span></td><td>Order<span class="sub">ORD-MOCK-11 Amoxicillin 500 mg</span></td><td>Tumaini Mockpatient<span class="sub">MOCK-2002</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 08:20:00</td><td>Clinician Mock C<span class="sub">clinician.mock.c</span></td><td><span class="tag r">Voided</span></td><td>Encounter<span class="sub">Consultation, 19 Dec 2026 08:05 · with 3 observations</span></td><td>Tumaini Mockpatient<span class="sub">MOCK-2002</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td colspan="6" class="none" style="text-align:center">… eight more rows, down to 11 Dec 2026, 10:30:00 (Nurse Mock B, logged in)</td></tr>
+</table>
+<div class="count"><span>Showing 1–18 of 18 events</span><span><span class="btn off">Previous</span> <span class="btn off">Next</span></span></div>
+</div></div></div>
+
+<h2>2. Filtered by user and action, one event open</h2>
+<p class="what">"Clinician Mock C" and "Voided" chosen: one event. Choosing a row opens it in the side panel. Observations and orders voided with their encounter are folded into the encounter's event and counted there.</p>
+<div class="shot" id="shot2" data-file="2-filtered-detail.png">
+<div class="topbar"><span>OpenMRS · Outpatient Clinic</span><span>Admin Mock D ▾</span></div>
+<div class="row"><div class="page">
+<div class="top"><h3>Audit trail</h3></div>
+<div class="mockbar"><b>Partly mocked.</b> "All activity" is made up: this site's backend keeps no log of events across patients and none of logins. "One patient's record" is read from the backend.</div>
+<div class="tabs"><span class="on">All activity</span><span>One patient's record</span></div>
+<div class="filters">
+<div class="f"><label>User</label><div class="box"><span>Clinician Mock C</span><span>▾</span></div></div>
+<div class="f"><label>Patient name or ID</label><div class="box"><span class="none">Any patient</span><span>⌕</span></div></div>
+<div class="f"><label>Action</label><div class="box"><span>Voided</span><span>▾</span></div></div>
+<div class="link">Clear filters</div>
+</div>
+<table><tr><th>When</th><th>User</th><th>Action</th><th>Record</th><th>Patient</th><th></th></tr>
+<tr class="sel"><td>19 Dec 2026, 08:20:00</td><td>Clinician Mock C<span class="sub">clinician.mock.c</span></td><td><span class="tag r">Voided</span></td><td>Encounter<span class="sub">Consultation, 19 Dec 2026 08:05 · with 3 observations</span></td><td>Tumaini Mockpatient<span class="sub">MOCK-2002</span></td><td><span class="tag a">mocked</span></td></tr>
+</table>
+<div class="count"><span>Showing 1–1 of 1 event</span><span><span class="btn off">Previous</span> <span class="btn off">Next</span></span></div>
+</div>
+<div class="panel"><header><span>Event</span><span>✕</span></header><div class="body">
+<div class="ro"><label>When</label>Saturday 19 Dec 2026, 08:20:00</div>
+<div class="ro"><label>Who</label>Clinician Mock C (clinician.mock.c)</div>
+<div class="ro"><label>Action</label><span class="tag r">Voided</span></div>
+<div class="ro"><label>Record</label>Encounter: Consultation, 19 Dec 2026 08:05</div>
+<div class="ro"><label>Patient</label>Tumaini Mockpatient · MOCK-2002</div>
+<div class="ro"><label>Reason given</label>Entered for the wrong patient</div>
+<div class="ro"><label>Voided with it</label>3 observations</div>
+<div class="ro"><label>Source</label><span class="tag a">mocked</span> Made up inside the module; not read from the backend.</div>
+<div><span class="btn">Close</span></div>
+</div></div>
+</div></div>
+
+<h2>3. Search by patient, and dates refused</h2>
+<p class="what">The patient box matches any part of a patient's name or ID, ignoring case; logins have no patient and drop out. A "To" date before "From" is refused with the reason, and the dates are not applied until it is put right; the other filters still are.</p>
+<div class="shot" id="shot3" data-file="3-patient-text-dates-refused.png">
+<div class="topbar"><span>OpenMRS · Outpatient Clinic</span><span>Admin Mock D ▾</span></div>
+<div class="row"><div class="page">
+<div class="top"><h3>Audit trail</h3></div>
+<div class="mockbar"><b>Partly mocked.</b> "All activity" is made up: this site's backend keeps no log of events across patients and none of logins. "One patient's record" is read from the backend.</div>
+<div class="tabs"><span class="on">All activity</span><span>One patient's record</span></div>
+<div class="filters">
+<div class="f"><label>User</label><div class="box"><span>All users</span><span>▾</span></div></div>
+<div class="f"><label>Patient name or ID</label><div class="box" style="min-width:170px"><span>tumaini</span><span>✕</span></div></div>
+<div class="f"><label>Action</label><div class="box"><span>All actions</span><span>▾</span></div></div>
+<div class="f"><label>From</label><div class="box"><span>19/12/2026</span><span>📅</span></div></div>
+<div class="f"><label>To</label><div class="box err"><span>18/12/2026</span><span>📅</span></div><div class="errt">"To" is before "From"; dates not applied.</div></div>
+<div class="link">Clear filters</div>
+</div>
+<table><tr><th>When</th><th>User</th><th>Action</th><th>Record</th><th>Patient</th><th></th></tr>
+<tr><td>19 Dec 2026, 09:50:00</td><td>Clinician Mock C<span class="sub">clinician.mock.c</span></td><td><span class="tag n">Changed</span></td><td>Observation<span class="sub">Temperature (°C): 37.9, was 38.9</span></td><td>Tumaini Mockpatient<span class="sub">MOCK-2002</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 09:25:00</td><td>Clinician Mock C<span class="sub">clinician.mock.c</span></td><td><span class="tag g">Created</span></td><td>Observation<span class="sub">Temperature (°C): 38.9</span></td><td>Tumaini Mockpatient<span class="sub">MOCK-2002</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 08:30:00</td><td>Clinician Mock C<span class="sub">clinician.mock.c</span></td><td><span class="tag g">Created</span></td><td>Order<span class="sub">ORD-MOCK-11 Amoxicillin 500 mg</span></td><td>Tumaini Mockpatient<span class="sub">MOCK-2002</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 08:20:00</td><td>Clinician Mock C<span class="sub">clinician.mock.c</span></td><td><span class="tag r">Voided</span></td><td>Encounter<span class="sub">Consultation, 19 Dec 2026 08:05 · with 3 observations</span></td><td>Tumaini Mockpatient<span class="sub">MOCK-2002</span></td><td><span class="tag a">mocked</span></td></tr>
+</table>
+<div class="count"><span>Showing 1–4 of 4 events</span><span><span class="btn off">Previous</span> <span class="btn off">Next</span></span></div>
+</div></div></div>
+
+<h2>4. One patient's record: finding the patient</h2>
+<p class="what">The second tab reads the backend. First a patient is found by name or ID in the backend's own patient search (up to 10 shown). A voided patient is not found: the backend's search leaves them out.</p>
+<div class="shot" id="shot4" data-file="4-patient-search.png">
+<div class="topbar"><span>OpenMRS · Outpatient Clinic</span><span>Admin Mock D ▾</span></div>
+<div class="row"><div class="page">
+<div class="top"><h3>Audit trail</h3></div>
+<div class="mockbar"><b>Partly mocked.</b> "All activity" is made up. "One patient's record" is read from the backend: each record's creator, last change and void. Logins are not shown here: the backend keeps no log of them.</div>
+<div class="tabs"><span>All activity</span><span class="on">One patient's record</span></div>
+<div class="filters">
+<div class="f"><label>Find a patient by name or ID</label><div class="box" style="min-width:320px"><span>Recordtest</span><span>✕</span></div></div>
+<span class="btn pri">Search</span>
+</div>
+<table><tr><th>Patient</th><th>ID</th><th></th></tr>
+<tr><td>Asha Recordtest</td><td>100GT7</td><td><span class="btn pri">Choose</span></td></tr>
+<tr><td>Baraka Recordtest</td><td>100HU4</td><td><span class="btn pri">Choose</span></td></tr>
+</table>
+<h4>With the search "Zzznomatch"</h4>
+<div class="empty">No patient matches "Zzznomatch".</div>
+</div></div></div>
+
+<h2>5. One patient's record: what the backend holds</h2>
+<p class="what">Every event the backend can give for the patient: the patient record, each encounter (voided ones too), each observation and each order, created, last changed or voided, by whom and when. An observation that was edited shows one "Changed" event with the old and the new value. An encounter's void carries its observations and orders voided with it. Rows are not tagged mocked; a blue line says what the backend does not keep.</p>
+<div class="shot" id="shot5" data-file="5-patient-record.png">
+<div class="topbar"><span>OpenMRS · Outpatient Clinic</span><span>Admin Mock D ▾</span></div>
+<div class="row"><div class="page">
+<div class="top"><h3>Audit trail</h3></div>
+<div class="mockbar"><b>Partly mocked.</b> "All activity" is made up. "One patient's record" is read from the backend.</div>
+<div class="tabs"><span>All activity</span><span class="on">One patient's record</span></div>
+<div class="chosen"><span><b>Asha Recordtest</b> · 100GT7</span><span class="link" style="padding:0">Change patient</span></div>
+<div class="notice">Read from the backend. For each record it keeps who created it, who changed it <b>last</b> and who voided it; earlier changes, and what a change to a patient record or encounter was, are not kept.</div>
+<div class="filters">
+<div class="f"><label>User</label><div class="box"><span>All users</span><span>▾</span></div></div>
+<div class="f"><label>Action</label><div class="box"><span>All actions</span><span>▾</span></div></div>
+<div class="f"><label>From</label><div class="box"><span class="none">dd/mm/yyyy</span><span>📅</span></div></div>
+<div class="f"><label>To</label><div class="box"><span class="none">dd/mm/yyyy</span><span>📅</span></div></div>
+</div>
+<table><tr><th>When</th><th>User</th><th>Action</th><th>Record</th></tr>
+<tr><td>19 Dec 2026, 09:41:07</td><td>Super User<span class="sub">admin</span></td><td><span class="tag r">Voided</span></td><td>Encounter<span class="sub">Consultation, 19 Dec 2026 09:05 · with 1 observation and 1 order</span></td></tr>
+<tr class="sel"><td>19 Dec 2026, 09:40:12</td><td>Super User<span class="sub">admin</span></td><td><span class="tag n">Changed</span></td><td>Observation<span class="sub">Weight (kg): 72, was 70</span></td></tr>
+<tr><td>19 Dec 2026, 09:39:30</td><td>Super User<span class="sub">admin</span></td><td><span class="tag n">Changed</span></td><td>Patient record<span class="sub">Asha Recordtest</span></td></tr>
+<tr><td>19 Dec 2026, 09:06:15</td><td>Registrar Mock E<span class="sub">mock.registrar.e</span></td><td><span class="tag g">Created</span></td><td>Order<span class="sub">ORD-301 Acetaminophen 325 mg</span></td></tr>
+<tr><td>19 Dec 2026, 09:05:58</td><td>Registrar Mock E<span class="sub">mock.registrar.e</span></td><td><span class="tag g">Created</span></td><td>Encounter<span class="sub">Consultation, 19 Dec 2026 09:05</span></td></tr>
+<tr><td>19 Dec 2026, 09:05:58</td><td>Registrar Mock E<span class="sub">mock.registrar.e</span></td><td><span class="tag g">Created</span></td><td>Observation<span class="sub">Temperature (c): 37.2</span></td></tr>
+<tr><td>19 Dec 2026, 08:56:40</td><td>Registrar Mock E<span class="sub">mock.registrar.e</span></td><td><span class="tag g">Created</span></td><td>Encounter<span class="sub">Vitals, 19 Dec 2026 08:55</span></td></tr>
+<tr><td>19 Dec 2026, 08:56:40</td><td>Registrar Mock E<span class="sub">mock.registrar.e</span></td><td><span class="tag g">Created</span></td><td>Observation<span class="sub">Weight (kg): 70</span></td></tr>
+<tr><td>19 Dec 2026, 08:52:03</td><td>Registrar Mock E<span class="sub">mock.registrar.e</span></td><td><span class="tag g">Created</span></td><td>Patient record<span class="sub">Asha Recordtest</span></td></tr>
+</table>
+<div class="count"><span>Showing 1–9 of 9 events</span><span><span class="btn off">Previous</span> <span class="btn off">Next</span></span></div>
+</div>
+<div class="panel"><header><span>Event</span><span>✕</span></header><div class="body">
+<div class="ro"><label>When</label>Saturday 19 Dec 2026, 09:40:12</div>
+<div class="ro"><label>Who</label>Super User (admin)</div>
+<div class="ro"><label>Action</label><span class="tag n">Changed</span></div>
+<div class="ro"><label>Record</label>Observation: Weight (kg): 72</div>
+<div class="ro"><label>Patient</label>Asha Recordtest · 100GT7</div>
+<div class="ro"><label>Value</label>70 → 72</div>
+<div class="ro"><label>Source</label>Read from the backend: the new version of the observation names the one it replaced.</div>
+<div><span class="link">Open the patient's chart</span> &nbsp; <span class="btn">Close</span></div>
+</div></div>
+</div></div>
+
+<h2>6. Nothing matches; a read that failed</h2>
+<p class="what">Above: filters that match no event say so in one line. Below: when the backend refuses a read, the patient tab says so and shows no event; nothing it has not read is shown.</p>
+<div class="shot" id="shot6" data-file="6-no-match-and-failed.png">
+<div class="topbar"><span>OpenMRS · Outpatient Clinic</span><span>Admin Mock D ▾</span></div>
+<div class="row"><div class="page">
+<div class="top"><h3>Audit trail</h3></div>
+<div class="mockbar"><b>Partly mocked.</b> "All activity" is made up: this site's backend keeps no log of events across patients and none of logins. "One patient's record" is read from the backend.</div>
+<div class="tabs"><span class="on">All activity</span><span>One patient's record</span></div>
+<div class="filters">
+<div class="f"><label>User</label><div class="box"><span>All users</span><span>▾</span></div></div>
+<div class="f"><label>Patient name or ID</label><div class="box" style="min-width:170px"><span>Wanjiru</span><span>✕</span></div></div>
+<div class="f"><label>Action</label><div class="box"><span>All actions</span><span>▾</span></div></div>
+<div class="link">Clear filters</div>
+</div>
+<div class="empty">No event matches these filters.</div>
+<h4>"One patient's record", the backend refusing</h4>
+<div class="tabs"><span>All activity</span><span class="on">One patient's record</span></div>
+<div class="chosen"><span><b>Asha Recordtest</b> · 100GT7</span><span class="link" style="padding:0">Change patient</span></div>
+<div class="notice r">The record could not be read from the backend. Nothing is shown. Try again, or choose the patient again.</div>
+</div></div></div>
+
+<h2>7. Paging, and a login</h2>
+<p class="what">With the site's page size set to 10: the second page of "All activity", 11 to 18 of 18. A login, open in the side panel, has a user and a place but no record or patient; a failed login (page 1) reads the same with "Login failed".</p>
+<div class="shot" id="shot7" data-file="7-paging-login.png">
+<div class="topbar"><span>OpenMRS · Outpatient Clinic</span><span>Admin Mock D ▾</span></div>
+<div class="row"><div class="page">
+<div class="top"><h3>Audit trail</h3></div>
+<div class="mockbar"><b>Partly mocked.</b> "All activity" is made up: this site's backend keeps no log of events across patients and none of logins. "One patient's record" is read from the backend.</div>
+<div class="tabs"><span class="on">All activity</span><span>One patient's record</span></div>
+<table><tr><th>When</th><th>User</th><th>Action</th><th>Record</th><th>Patient</th><th></th></tr>
+<tr><td>19 Dec 2026, 07:30:00</td><td>Clerk Mock A</td><td><span class="tag n">Changed</span></td><td>Patient record</td><td>Imara Mockpatient<span class="sub">MOCK-2001</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>19 Dec 2026, 05:30:00</td><td>Admin Mock D</td><td><span class="tag r">Voided</span></td><td>Patient record</td><td>Kito Mockpatient<span class="sub">MOCK-2004</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr class="sel"><td>18 Dec 2026, 09:30:00</td><td>Admin Mock D</td><td><span class="tag b">Logged in</span></td><td class="none">—</td><td class="none">—</td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>18 Dec 2026, 08:30:00</td><td>Nurse Mock B</td><td><span class="tag r">Voided</span></td><td>Observation<span class="sub">Pulse: 88</span></td><td>Zuri Mockpatient<span class="sub">MOCK-2003</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>18 Dec 2026, 07:30:00</td><td>Clinician Mock C</td><td><span class="tag g">Created</span></td><td>Encounter<span class="sub">Consultation</span></td><td>Zuri Mockpatient<span class="sub">MOCK-2003</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>17 Dec 2026, 10:30:00</td><td>Clinician Mock C</td><td><span class="tag b">Logged in</span></td><td class="none">—</td><td class="none">—</td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>16 Dec 2026, 10:30:00</td><td>Clerk Mock A</td><td><span class="tag g">Created</span></td><td>Patient record</td><td>Imara Mockpatient<span class="sub">MOCK-2001</span></td><td><span class="tag a">mocked</span></td></tr>
+<tr><td>11 Dec 2026, 10:30:00</td><td>Nurse Mock B</td><td><span class="tag b">Logged in</span></td><td class="none">—</td><td class="none">—</td><td><span class="tag a">mocked</span></td></tr>
+</table>
+<div class="count"><span>Showing 11–18 of 18 events</span><span><span class="btn">Previous</span> <span class="btn off">Next</span></span></div>
+</div>
+<div class="panel"><header><span>Event</span><span>✕</span></header><div class="body">
+<div class="ro"><label>When</label>Friday 18 Dec 2026, 09:30:00</div>
+<div class="ro"><label>Who</label>Admin Mock D (admin.mock.d)</div>
+<div class="ro"><label>Action</label><span class="tag b">Logged in</span></div>
+<div class="ro"><label>Where</label>Outpatient Clinic</div>
+<div class="ro"><label>Source</label><span class="tag a">mocked</span> Made up inside the module; not read from the backend.</div>
+<div><span class="btn">Close</span></div>
+</div></div>
+</div></div>
+
+</main>
+</body>
+</html>
