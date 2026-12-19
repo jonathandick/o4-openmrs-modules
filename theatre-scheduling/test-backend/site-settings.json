@@ -1,0 +1,134 @@
+{
+  "@o4-modules/theatre-scheduling": {
+    "theatres": [
+      {
+        "id": "T1",
+        "name": "Theatre 1",
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      {
+        "id": "T2",
+        "name": "Theatre 2",
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      {
+        "id": "MT",
+        "name": "Minor theatre",
+        "opens": "08:00",
+        "closes": "13:00"
+      }
+    ],
+    "electiveDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "lateStartMinutes": 30,
+    "minDurationMinutes": 15,
+    "maxDurationMinutes": 720,
+    "defaultDurationMinutes": 60,
+    "procedures": [
+      {
+        "id": "161768AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Appendectomy"
+      },
+      {
+        "id": "1171AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Cesarean section"
+      },
+      {
+        "id": "163961AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Debridement of skin wound"
+      },
+      {
+        "id": "159739AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Emergency caesarean section"
+      },
+      {
+        "id": "161789AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Exploratory laparotomy"
+      },
+      {
+        "id": "161865AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Extraction of cataract"
+      },
+      {
+        "id": "159728AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Manual vacuum aspiration"
+      },
+      {
+        "id": "162014AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Open reduction of fracture of shaft of femur with internal fixation"
+      },
+      {
+        "id": "161791AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Repair of inguinal hernia"
+      },
+      {
+        "id": "161830AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Total abdominal hysterectomy"
+      },
+      {
+        "id": "1472AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Tubal ligation procedure"
+      }
+    ],
+    "anaesthesiaTypes": [
+      {
+        "id": "161909AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "General"
+      },
+      {
+        "id": "160326AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Spinal"
+      },
+      {
+        "id": "161912AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Epidural"
+      },
+      {
+        "id": "161914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Local"
+      },
+      {
+        "id": "164244AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Sedation"
+      }
+    ],
+    "stopReasons": [
+      {
+        "id": "164143AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Patient did not attend"
+      },
+      {
+        "id": "127750AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Patient declined"
+      },
+      {
+        "id": "168353AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Patient not fit for surgery"
+      },
+      {
+        "id": "165386AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Equipment not available"
+      },
+      {
+        "id": "165183AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Supplies not available"
+      },
+      {
+        "id": "THEATRE-TIME-RAN-OUT",
+        "label": "Theatre time ran out"
+      },
+      {
+        "id": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "label": "Other"
+      }
+    ],
+    "otherReason": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  }
+}
