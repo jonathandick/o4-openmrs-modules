@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theatre scheduling mockups</title>
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--ink:#161616;--soft:#525252;--line:#c6c6c6;--head:#e8e8e8;--red:#da1e28;--tint:#fff1f1;--blue:#0f62fe;--note:#edf5ff;--green:#198038;--gtint:#defbe6;--amber:#8e6a00;--atint:#fcf4d6;--grey:#6f6f6f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}}
+:root[data-theme="dark"]{--bg:#161616;--card:#262626;--ink:#f4f4f4;--soft:#c6c6c6;--line:#525252;--head:#393939;--red:#ff8389;--tint:#3b1d20;--blue:#78a9ff;--note:#1c2b45;--green:#42be65;--gtint:#0e2b18;--amber:#f1c21b;--atint:#302400;--grey:#a8a8a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 4px}
+p.lead,p.what{color:var(--soft);margin:4px 0 14px;max-width:72ch}
+.shot{background:var(--card);border:1px solid var(--line);display:flex;min-height:200px;overflow-x:auto}
+.nav{width:170px;flex:none;border-right:1px solid var(--line);padding:10px 0;font-size:14px;background:var(--bg)}
+.nav div{padding:6px 14px;color:var(--soft)}.nav .on{background:var(--card);color:var(--ink);font-weight:600;border-left:3px solid var(--blue)}
+.area{flex:1;padding:16px 18px;min-width:560px}
+.banner{font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.top h3{margin:0;font-size:20px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:12px;font-weight:600}
+.tag.g{background:var(--gtint);color:var(--green)}.tag.r{background:var(--tint);color:var(--red)}.tag.a{background:var(--atint);color:var(--amber)}.tag.n{background:var(--head);color:var(--soft)}
+.btn{display:inline-block;padding:8px 14px;background:var(--head);font-size:14px}.btn.pri{background:var(--blue);color:#fff}.btn.ghost{background:none;border:1px solid var(--line)}
+.notice{border-left:4px solid var(--red);background:var(--tint);padding:8px 12px;margin:0 0 12px;font-size:14px}
+.notice.a{border-color:var(--amber);background:var(--atint)}.notice.i{border-color:var(--blue);background:var(--note)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.cell{padding:9px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.cell:nth-child(2n){border-right:0}
+.cell label{display:block;font-size:12px;color:var(--soft)}
+.cell .v{font-weight:600}.cell .d{font-size:13px;color:var(--soft)}
+.none{color:var(--grey);font-style:italic;font-weight:400}
+.red{color:var(--red)}.amber{color:var(--amber)}
+h4{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:var(--head);font-weight:600}
+.panel{width:360px;flex:none;border-left:1px solid var(--line);background:var(--card)}
+.panel header{background:var(--head);padding:10px 14px;font-weight:600;display:flex;justify-content:space-between}
+.panel .body{padding:14px}
+.f{margin:0 0 14px}.f label{display:block;font-size:13px;color:var(--soft);margin-bottom:3px}
+.box{border:1px solid var(--line);border-bottom:2px solid var(--soft);padding:7px 10px;background:var(--bg);display:flex;justify-content:space-between}
+.box.err{border-color:var(--red)}
+.hint{color:var(--soft);font-size:13px;margin-top:3px}.errt{color:var(--red);font-size:13px;margin-top:3px}
+.btns{display:flex;margin-top:16px}.btns .btn{flex:1;padding:11px 14px}.off{opacity:.45}
+.dim{opacity:.5}
+ul.miss{margin:6px 0 0;padding-left:20px;font-family:ui-monospace,monospace;font-size:13px}
+.radio{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}.radio span::before{content:"○ ";color:var(--soft)}.radio span.sel::before{content:"◉ ";color:var(--blue)}.radio span.sel{font-weight:600}
+.check::before{content:"☑ ";color:var(--blue)}.check.no::before{content:"☐ ";color:var(--soft)}
+.sec{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);border-bottom:1px solid var(--line);margin:16px 0 10px;padding-bottom:3px}
+.final{border:1px solid var(--line);padding:9px 12px;background:var(--bg)}
+.panel{width:380px}
+a{color:var(--blue)}
+
+.topbar{background:#161616;color:#f4f4f4;font-size:14px;padding:9px 16px;display:flex;justify-content:space-between}
+.page{flex:1;padding:16px 18px;min-width:0}
+.mockbar{border:1px dashed var(--amber);background:var(--atint);color:var(--ink);padding:8px 12px;font-size:14px;margin:0 0 12px}
+.mockbar b{color:var(--amber)}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:0 0 10px;font-size:14px}
+.tabs span{padding:8px 14px;color:var(--soft)}.tabs .on{color:var(--ink);font-weight:600;border-bottom:3px solid var(--blue)}
+.tabs .n{display:inline-block;background:var(--head);border-radius:10px;padding:0 7px;margin-left:6px;font-size:12px;color:var(--soft)}
+.tools{display:flex;gap:10px;align-items:center;margin:0 0 10px;font-size:14px}
+.tools .box{flex:1;max-width:320px}
+.seg{display:flex;border:1px solid var(--line)}.seg span{padding:6px 12px}.seg .on{background:var(--blue);color:#fff}
+td .sub{display:block;font-size:12px;color:var(--soft)}
+td .act{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid var(--line);margin:1px 2px 1px 0;white-space:nowrap}
+td .act.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.k{display:block;font-size:12px;color:var(--soft)}
+textarea,.ta{display:block;width:100%;min-height:64px;border:1px solid var(--line);border-bottom:2px solid var(--soft);background:var(--bg);padding:7px 10px;font-size:14px}
+.ro{font-size:14px;margin:0 0 10px}.ro label{display:block;font-size:12px;color:var(--soft)}
+
+.sect{border:1px solid var(--line);margin:0 0 14px}
+.sect>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:var(--head);padding:8px 12px}
+.sect>header b{font-size:16px}.sect>header span{font-size:13px;color:var(--soft)}
+.sect table{border:0}.sect th,.sect td{border-left:0;border-right:0}
+tr.off td{color:var(--grey)}tr.off td .strk{text-decoration:line-through}
+.daybar{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-size:14px}
+.daybar .box{min-width:200px}
+.chk{display:block;font-size:14px;margin:4px 0}.chk::before{content:"☑ ";color:var(--blue)}.chk.no::before{content:"☐ ";color:var(--soft)}
+.pbanner{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;font-size:14px}
+.pbanner b{font-size:16px}
+.ends{font-size:13px;color:var(--soft);margin-top:3px}
+.row2{display:flex;gap:10px}.row2 .f{flex:1}
+.conf{border-left:4px solid var(--red);background:var(--tint);padding:6px 10px;margin:0 0 6px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Theatre scheduling: mockups</h1>
+<p class="lead">Demonstration. Drawn before anything is built. Every person, booking, date and value is made up, and in this version every booking is mocked inside the module: the test backend has no theatre scheduling module. "Now" in every picture is Monday 21 Dec 2026, 10:30, and the logged-in user is "Nurse Mock B".</p>
+
+<h2>1. The day's theatre list (today)</h2>
+<p class="what">The page opens on today. One section per theatre, in the site's order, each with its bookings by start time and a line saying how much of its opening hours is booked. A booking in theatre past its expected length is flagged "over"; a booked case not in theatre 30 minutes after its start is flagged "late". Postponed and cancelled bookings stay in their place, greyed, with the reason. A notice names earlier days that still have a booking marked "Booked". The amber band says plainly that the data is mocked.</p>
+<div class="shot" data-file="1-day-list.png" style="flex-direction:column">
+<div class="topbar"><span>OpenMRS · Inpatient Ward</span><span>Nurse Mock B ▾</span></div>
+<div class="page">
+<div class="top"><h3>Theatre list</h3></div>
+<div class="mockbar"><b>Mocked data.</b> This site's backend has no theatre scheduling. Every booking on this page is made up or was made in this browser tab, and is kept only in this tab. Nothing is saved to any patient's record. <span class="act" style="border:1px solid var(--line);padding:2px 8px;margin-left:6px;font-size:13px;background:var(--card)">Reset mocked list</span></div>
+<div class="daybar"><span class="btn ghost">‹ Previous day</span><div class="box"><span>Mon 21 Dec 2026</span><span>📅</span></div><span class="btn ghost">Next day ›</span><span class="btn ghost off">Today</span></div>
+<div class="notice a">1 booking on an earlier day is still marked Booked: <a href="#">Fri 18 Dec 2026</a>. Mark it in theatre, postponed or cancelled.</div>
+
+<div class="sect"><header><b>Theatre 1</b><span>08:00–17:00 · 4 cases · 6 h 0 min of 9 h 0 min booked (67 %)</span></header>
+<table><tr><th>Time</th><th>Patient</th><th>Procedure</th><th>Surgeon · anaesthesia</th><th>Status</th><th></th></tr>
+<tr><td>08:00–09:30<span class="sub">90 min</span></td><td>Juma Mockpatient<span class="sub">MOCK-2001 · M · 52 y</span></td><td>Repair of inguinal hernia<span class="k">Elective</span></td><td>Surgeon Mock A<span class="sub">General</span></td><td><span class="tag g">Done</span><span class="sub">in 08:05 · out 09:20</span></td><td><span class="act">View</span></td></tr>
+<tr><td>09:30–10:30<span class="sub">60 min</span></td><td>Baraka Mockpatient<span class="sub">MOCK-2002 · M · 34 y</span></td><td>Exploratory laparotomy<span class="k"><span class="red">Emergency</span></span></td><td>Surgeon Mock A<span class="sub">General</span></td><td><span class="tag a" style="background:var(--note);color:var(--blue)">In theatre</span><span class="sub">since 09:25</span><b class="red" style="font-size:13px">over by 5 min</b></td><td><span class="act pri">Out of theatre</span><span class="act">View</span></td></tr>
+<tr><td>11:00–13:00<span class="sub">120 min</span></td><td>Rehema Mockpatient<span class="sub">MOCK-2003 · F · 47 y</span></td><td>Total abdominal hysterectomy<span class="k">Elective</span></td><td>Surgeon Mock B<span class="sub">Spinal</span></td><td><span class="tag n">Booked</span></td><td><span class="act pri">Into theatre</span><span class="act">Postpone</span><span class="act">Cancel</span><span class="act">View</span></td></tr>
+<tr><td>14:00–15:30<span class="sub">90 min</span></td><td>Hamisi Mockpatient<span class="sub">MOCK-2004 · M · 29 y</span></td><td>Open reduction of fracture of shaft of femur with internal fixation<span class="k">Elective</span></td><td>Surgeon Mock C<span class="sub">Spinal</span></td><td><span class="tag n">Booked</span></td><td><span class="act pri">Into theatre</span><span class="act">Postpone</span><span class="act">Cancel</span><span class="act">View</span></td></tr>
+</table></div>
+
+<div class="sect"><header><b>Theatre 2</b><span>08:00–17:00 · 2 cases · 45 min of 9 h 0 min booked (8 %)</span></header>
+<table><tr><th>Time</th><th>Patient</th><th>Procedure</th><th>Surgeon · anaesthesia</th><th>Status</th><th></th></tr>
+<tr><td>06:40–07:30<span class="sub">50 min</span></td><td>Zawadi Mockpatient<span class="sub">MOCK-2005 · F · 26 y</span></td><td>Emergency caesarean section<span class="k"><span class="red">Emergency</span></span></td><td>Surgeon Mock B<span class="sub">Spinal</span></td><td><span class="tag g">Done</span><span class="sub">in 06:45 · out 07:35</span></td><td><span class="act">View</span></td></tr>
+<tr><td>09:00–09:45<span class="sub">45 min</span></td><td>Neema Mockpatient<span class="sub">MOCK-2006 · F · 33 y</span></td><td>Tubal ligation procedure<span class="k">Elective</span></td><td>Surgeon Mock B<span class="sub">Spinal</span></td><td><span class="tag n">Booked</span><b class="amber" style="display:block;font-size:13px">late by 1 h 30 min</b></td><td><span class="act pri">Into theatre</span><span class="act">Postpone</span><span class="act">Cancel</span><span class="act">View</span></td></tr>
+<tr class="off"><td><span class="strk">10:00–11:00</span><span class="sub">60 min</span></td><td>Faraji Mockpatient<span class="sub">MOCK-2007 · M · 41 y</span></td><td><span class="strk">Debridement of skin wound</span><span class="k">Elective</span></td><td>Surgeon Mock C<span class="sub">General</span></td><td><span class="tag a">Postponed</span><span class="sub">Supplies not available</span></td><td><span class="act">Rebook</span><span class="act">View</span></td></tr>
+<tr class="off"><td><span class="strk">13:00–14:00</span><span class="sub">60 min</span></td><td>Pendo Mockpatient<span class="sub">MOCK-2008 · F · 19 y</span></td><td><span class="strk">Appendectomy</span><span class="k">Elective</span></td><td>Surgeon Mock A<span class="sub">General</span></td><td><span class="tag r">Cancelled</span><span class="sub">Patient declined</span></td><td><span class="act">View</span></td></tr>
+</table></div>
+
+<div class="sect"><header><b>Minor theatre</b><span>08:00–13:00 · 1 case · 30 min of 5 h 0 min booked (10 %)</span></header>
+<table><tr><th>Time</th><th>Patient</th><th>Procedure</th><th>Surgeon · anaesthesia</th><th>Status</th><th></th></tr>
+<tr><td>10:45–11:15<span class="sub">30 min</span></td><td>Amani Mockpatient<span class="sub">MOCK-2009 · F · 24 y</span></td><td>Manual vacuum aspiration<span class="k">Elective</span></td><td>Surgeon Mock C<span class="sub">Sedation</span></td><td><span class="tag n">Booked</span></td><td><span class="act pri">Into theatre</span><span class="act">Postpone</span><span class="act">Cancel</span><span class="act">View</span></td></tr>
+</table></div>
+</div></div>
+
+<h2>2. Another day: a closed day, and an earlier day with a booking left open</h2>
+<p class="what">Above: a Saturday. Elective lists are only on the site's elective days (Monday to Friday by default), so each theatre says it is closed for elective lists; an emergency booking would still show here. Below: the earlier day the notice named, with its booking still "Booked" flagged as left open. "Into theatre" is offered only on today's list; a booking left open can be postponed or cancelled.</p>
+<div class="shot" data-file="2-other-days.png" style="flex-direction:column">
+<div class="topbar"><span>OpenMRS · Inpatient Ward</span><span>Nurse Mock B ▾</span></div>
+<div class="page">
+<div class="mockbar"><b>Mocked data.</b> Every booking on this page is made up or was made in this browser tab.</div>
+<div class="daybar"><span class="btn ghost">‹ Previous day</span><div class="box"><span>Sat 26 Dec 2026</span><span>📅</span></div><span class="btn ghost">Next day ›</span><span class="btn ghost">Today</span></div>
+<div class="sect"><header><b>Theatre 1</b><span>Closed for elective lists on Saturdays · 0 cases</span></header><p class="none" style="padding:8px 12px;margin:0">No booking.</p></div>
+<div class="sect"><header><b>Theatre 2</b><span>Closed for elective lists on Saturdays · 0 cases</span></header><p class="none" style="padding:8px 12px;margin:0">No booking.</p></div>
+<div class="sect"><header><b>Minor theatre</b><span>Closed for elective lists on Saturdays · 0 cases</span></header><p class="none" style="padding:8px 12px;margin:0">No booking.</p></div>
+<h4 style="margin-top:22px">Fri 18 Dec 2026, Theatre 2</h4>
+<div class="sect"><header><b>Theatre 2</b><span>08:00–17:00 · 1 case · 1 h 0 min of 9 h 0 min booked (11 %)</span></header>
+<table><tr><th>Time</th><th>Patient</th><th>Procedure</th><th>Surgeon · anaesthesia</th><th>Status</th><th></th></tr>
+<tr><td>14:00–15:00<span class="sub">60 min</span></td><td>Salim Mockpatient<span class="sub">MOCK-2012 · M · 63 y</span></td><td>Repair of inguinal hernia<span class="k">Elective</span></td><td>Surgeon Mock A<span class="sub">General</span></td><td><span class="tag n">Booked</span><b class="amber" style="display:block;font-size:13px">left open since Fri 18 Dec</b></td><td><span class="act">Postpone</span><span class="act">Cancel</span><span class="act">View</span></td></tr>
+</table></div>
+</div></div>
+
+<h2>3. Into theatre: the sign-in</h2>
+<p class="what">"Into theatre" on a booked case on today's list. The time starts as now; it cannot be in the future or before the booking's day. Three sign-in checks, abridged from the WHO Surgical Safety Checklist, must all be ticked before Save is on.</p>
+<div class="shot" data-file="3-into-theatre.png">
+<div class="page dim">
+<div class="top"><h3>Theatre list</h3></div>
+<div class="mockbar"><b>Mocked data.</b> Every booking on this page is made up.</div>
+<div class="sect"><header><b>Theatre 1</b><span>Mon 21 Dec 2026</span></header>
+<table><tr><th>Time</th><th>Patient</th><th>Procedure</th></tr>
+<tr><td>09:30–10:30</td><td>Baraka Mockpatient</td><td>Exploratory laparotomy</td></tr>
+<tr><td>11:00–13:00</td><td>Rehema Mockpatient</td><td>Total abdominal hysterectomy</td></tr></table></div>
+</div>
+<div class="panel"><header><span>Into theatre: TB-03</span><span>✕</span></header><div class="body">
+<div class="ro"><label>Patient</label>Rehema Mockpatient · MOCK-2003 · F · 47 y</div>
+<div class="ro"><label>Booking</label>Total abdominal hysterectomy · Theatre 1 · Mon 21 Dec 2026, 11:00–13:00 · Surgeon Mock B · spinal</div>
+<div class="f"><label>Into theatre at</label><div class="box"><span>21 Dec 2026, 10:30</span><span>📅</span></div></div>
+<div class="sec">Sign-in, before induction of anaesthesia</div>
+<span class="chk">Patient has confirmed identity, site, procedure and consent</span>
+<span class="chk">Site marked, or not applicable</span>
+<span class="chk no">Anaesthesia safety check done</span>
+<div class="errt">Tick all three to continue.</div>
+<div class="btns"><span class="btn">Close</span><span class="btn pri off">Save</span></div>
+</div></div>
+</div>
+
+<h2>4. Out of theatre, a time refused</h2>
+<p class="what">"Out of theatre" on a case in theatre. The time starts as now; it cannot be before the time into theatre or in the future. A short note is optional. Save moves the booking to "Done".</p>
+<div class="shot" data-file="4-out-of-theatre.png">
+<div class="page dim">
+<div class="top"><h3>Theatre list</h3></div>
+<div class="mockbar"><b>Mocked data.</b> Every booking on this page is made up.</div>
+<div class="sect"><header><b>Theatre 1</b><span>Mon 21 Dec 2026</span></header>
+<table><tr><th>Time</th><th>Patient</th><th>Procedure</th></tr>
+<tr><td>09:30–10:30</td><td>Baraka Mockpatient</td><td>Exploratory laparotomy</td></tr>
+<tr><td>11:00–13:00</td><td>Rehema Mockpatient</td><td>Total abdominal hysterectomy</td></tr></table></div>
+</div>
+<div class="panel"><header><span>Out of theatre: TB-02</span><span>✕</span></header><div class="body">
+<div class="ro"><label>Patient</label>Baraka Mockpatient · MOCK-2002 · M · 34 y</div>
+<div class="ro"><label>Booking</label>Exploratory laparotomy · Theatre 1 · emergency · in theatre since 09:25 (Nurse Mock B)</div>
+<div class="f"><label>Out of theatre at</label><div class="box err"><span>21 Dec 2026, 09:20</span><span>📅</span></div><div class="errt">Cannot be before the time into theatre (09:25).</div></div>
+<div class="f"><label>Note (optional)</label><div class="ta">Perforated duodenal ulcer, oversewn.</div></div>
+<div class="btns"><span class="btn">Close</span><span class="btn pri off">Save</span></div>
+</div></div>
+</div>
+
+<h2>5. Postponing a booking: "Other" needs a note</h2>
+<p class="what">"Postpone" on a booked case. A reason from the site's list is required; "Other" needs a few words, any other reason takes an optional note. Save moves the booking to "Postponed" with the time and the logged-in user; it can then be rebooked.</p>
+<div class="shot" data-file="5-postpone.png">
+<div class="page dim">
+<div class="top"><h3>Theatre list</h3></div>
+<div class="mockbar"><b>Mocked data.</b> Every booking on this page is made up.</div>
+<div class="sect"><header><b>Theatre 2</b><span>Mon 21 Dec 2026</span></header>
+<table><tr><th>Time</th><th>Patient</th><th>Procedure</th></tr>
+<tr><td>09:00–09:45</td><td>Neema Mockpatient</td><td>Tubal ligation procedure</td></tr>
+<tr><td>10:00–11:00</td><td>Faraji Mockpatient</td><td>Debridement of skin wound</td></tr></table></div>
+</div>
+<div class="panel"><header><span>Postpone: TB-06</span><span>✕</span></header><div class="body">
+<div class="ro"><label>Patient</label>Neema Mockpatient · MOCK-2006 · F · 33 y</div>
+<div class="ro"><label>Booking</label>Tubal ligation procedure · Theatre 2 · Mon 21 Dec 2026, 09:00–09:45</div>
+<div class="f"><label>Reason</label><div class="radio" style="flex-direction:column;gap:4px"><span>Patient did not attend</span><span>Patient declined</span><span>Patient not fit for surgery</span><span>Equipment not available</span><span>Supplies not available</span><span>Theatre time ran out</span><span class="sel">Other</span></div></div>
+<div class="f"><label>Note (required for "Other")</label><div class="box err"><span class="none">&nbsp;</span></div><div class="errt">Say in a few words why.</div></div>
+<div class="btns"><span class="btn">Close</span><span class="btn pri off">Save</span></div>
+</div></div>
+</div>
+
+<h2>6. Cancelling a booking</h2>
+<p class="what">"Cancel" on a booked case asks for a reason in the same way. A cancelled booking is final: it cannot be rebooked from here; a new booking is made from the patient's chart.</p>
+<div class="shot" data-file="6-cancel.png">
+<div class="page dim">
+<div class="top"><h3>Theatre list</h3></div>
+<div class="mockbar"><b>Mocked data.</b> Every booking on this page is made up.</div>
+<div class="sect"><header><b>Minor theatre</b><span>Mon 21 Dec 2026</span></header>
+<table><tr><th>Time</th><th>Patient</th><th>Procedure</th></tr>
+<tr><td>10:45–11:15</td><td>Amani Mockpatient</td><td>Manual vacuum aspiration</td></tr></table></div>
+</div>
+<div class="panel"><header><span>Cancel booking: TB-09</span><span>✕</span></header><div class="body">
+<div class="ro"><label>Patient</label>Amani Mockpatient · MOCK-2009 · F · 24 y</div>
+<div class="ro"><label>Booking</label>Manual vacuum aspiration · Minor theatre · Mon 21 Dec 2026, 10:45–11:15</div>
+<div class="f"><label>Reason</label><div class="radio" style="flex-direction:column;gap:4px"><span>Patient did not attend</span><span class="sel">Patient declined</span><span>Patient not fit for surgery</span><span>Equipment not available</span><span>Supplies not available</span><span>Theatre time ran out</span><span>Other</span></div></div>
+<div class="f"><label>Note (optional)</label><div class="box"><span>Wishes to discuss with her partner first.</span></div></div>
+<div class="btns"><span class="btn">Close</span><span class="btn pri" style="background:var(--red)">Cancel booking</span></div>
+</div></div>
+</div>
+
+<h2>7. A postponed booking, open</h2>
+<p class="what">"View" on any booking opens it read only: who booked it and when, the slot, the team, the sign-in, the times in and out, and for a postponed or cancelled booking the reason, the note, who and when. A postponed booking not yet rebooked offers "Rebook".</p>
+<div class="shot" data-file="7-view-postponed.png">
+<div class="page dim">
+<div class="top"><h3>Theatre list</h3></div>
+<div class="mockbar"><b>Mocked data.</b> Every booking on this page is made up.</div>
+<div class="sect"><header><b>Theatre 2</b><span>Mon 21 Dec 2026</span></header>
+<table><tr><th>Time</th><th>Patient</th><th>Procedure</th></tr>
+<tr><td>09:00–09:45</td><td>Neema Mockpatient</td><td>Tubal ligation procedure</td></tr>
+<tr class="off"><td>10:00–11:00</td><td>Faraji Mockpatient</td><td>Debridement of skin wound</td></tr></table></div>
+</div>
+<div class="panel"><header><span>Booking TB-07</span><span>✕</span></header><div class="body">
+<div class="ro"><label>Patient</label>Faraji Mockpatient · MOCK-2007 · M · 41 y</div>
+<div class="ro"><label>Procedure</label>Debridement of skin wound · elective</div>
+<div class="ro"><label>Slot</label>Theatre 2 · Mon 21 Dec 2026, 10:00–11:00 (60 min)</div>
+<div class="ro"><label>Surgeon · anaesthesia</label>Surgeon Mock C · general</div>
+<div class="ro"><label>Booked</label>16 Dec 2026, 12:00, by Clinician Mock A</div>
+<div class="ro"><label>Status</label><span class="tag a">Postponed</span> 21 Dec 2026, 08:40, by Nurse Mock C</div>
+<div class="ro"><label>Reason</label>Supplies not available<div class="hint">No sterile major set until 14:00.</div></div>
+<div class="btns"><span class="btn">Close</span><span class="btn pri">Rebook</span></div>
+</div></div>
+</div>
+
+<h2>8. Rebooking a postponed booking</h2>
+<p class="what">"Rebook" opens the booking form for the same patient with the procedure, priority, duration, surgeon and anaesthesia filled in from the postponed booking; the day, theatre and start are chosen afresh. The end time is worked out as the fields change. Save makes a new booking; the postponed one says which booking replaced it and offers "Rebook" no more.</p>
+<div class="shot" data-file="8-rebook.png">
+<div class="page dim">
+<div class="top"><h3>Theatre list</h3></div>
+<div class="mockbar"><b>Mocked data.</b> Every booking on this page is made up.</div>
+<div class="sect"><header><b>Theatre 2</b><span>Mon 21 Dec 2026</span></header>
+<table><tr><th>Time</th><th>Patient</th><th>Procedure</th></tr>
+<tr class="off"><td>10:00–11:00</td><td>Faraji Mockpatient</td><td>Debridement of skin wound</td></tr></table></div>
+</div>
+<div class="panel"><header><span>Rebook TB-07</span><span>✕</span></header><div class="body">
+<div class="ro"><label>Patient</label>Faraji Mockpatient · MOCK-2007 · M · 41 y</div>
+<div class="f"><label>Procedure</label><div class="box"><span>Debridement of skin wound</span><span>▾</span></div></div>
+<div class="f"><label>Priority</label><div class="radio"><span class="sel">Elective</span><span>Emergency</span></div></div>
+<div class="row2"><div class="f"><label>Day</label><div class="box"><span>22 Dec 2026</span><span>📅</span></div></div><div class="f"><label>Theatre</label><div class="box"><span>Theatre 2</span><span>▾</span></div></div></div>
+<div class="row2"><div class="f"><label>Start</label><div class="box"><span>10:00</span></div></div><div class="f"><label>Expected minutes</label><div class="box"><span>60</span></div></div></div>
+<div class="ends">Ends at 11:00. Theatre 2 is free then.</div>
+<div class="f" style="margin-top:10px"><label>Surgeon</label><div class="box"><span>Surgeon Mock C</span><span>▾</span></div></div>
+<div class="f"><label>Anaesthesia</label><div class="box"><span>General</span><span>▾</span></div></div>
+<div class="f"><label>Note (optional)</label><div class="box"><span class="none">&nbsp;</span></div></div>
+<div class="btns"><span class="btn">Close</span><span class="btn pri">Book</span></div>
+</div></div>
+</div>
+
+<h2>9. Patient chart: no booking yet, booking refused for an overlap</h2>
+<p class="what">The patient chart's "Theatre bookings" page with no booking, and "Book theatre" open. The chosen slot overlaps two bookings in the same theatre, so it is refused, naming each; Book is off. A slot that only touches another (one ends as the next starts) is accepted.</p>
+<div class="shot" data-file="9-chart-book-overlap.png">
+<div class="nav"><div>Patient summary</div><div>Vitals and biometrics</div><div>Orders</div><div>Visits</div><div class="on">Theatre bookings</div></div>
+<div class="area" style="padding:0;min-width:380px">
+<div class="pbanner"><b>Mwajuma Mockpatient</b> · F · 38 y · OpenMRS ID 10002XT</div>
+<div style="padding:16px 18px">
+<div class="top"><h3>Theatre bookings</h3><span class="btn pri">Book theatre</span></div>
+<div class="mockbar"><b>Mocked data.</b> Bookings are kept only in this browser tab. Nothing is saved to this patient's record.</div>
+<p class="none">No theatre booking for this patient.</p>
+</div></div>
+<div class="panel"><header><span>Book theatre</span><span>✕</span></header><div class="body">
+<div class="ro"><label>Patient</label>Mwajuma Mockpatient · 10002XT · F · 38 y</div>
+<div class="f"><label>Procedure</label><div class="box"><span>Repair of inguinal hernia</span><span>▾</span></div></div>
+<div class="f"><label>Priority</label><div class="radio"><span class="sel">Elective</span><span>Emergency</span></div></div>
+<div class="row2"><div class="f"><label>Day</label><div class="box"><span>22 Dec 2026</span><span>📅</span></div></div><div class="f"><label>Theatre</label><div class="box"><span>Theatre 1</span><span>▾</span></div></div></div>
+<div class="row2"><div class="f"><label>Start</label><div class="box err"><span>08:30</span></div></div><div class="f"><label>Expected minutes</label><div class="box"><span>60</span></div></div></div>
+<div class="ends">Ends at 09:30.</div>
+<div class="conf">Theatre 1 is booked 08:00–09:00 (TB-10, Extraction of cataract).</div>
+<div class="conf">Theatre 1 is booked 09:00–10:30 (TB-11, Repair of inguinal hernia).</div>
+<div class="f"><label>Surgeon</label><div class="box"><span>Surgeon Mock A</span><span>▾</span></div></div>
+<div class="f"><label>Anaesthesia</label><div class="box"><span>Spinal</span><span>▾</span></div></div>
+<div class="btns"><span class="btn">Close</span><span class="btn pri off">Book</span></div>
+</div></div>
+</div>
+
+<h2>10. Booking refused: a closed day and outside the hours</h2>
+<p class="what">An elective booking on a day with no elective list is refused, and so is one that starts before the theatre opens or ends after it closes. An emergency booking is not held to the day or the hours: the same Saturday slot is accepted as an emergency. Required fields left empty are named.</p>
+<div class="shot" data-file="10-book-refused.png">
+<div class="nav"><div>Patient summary</div><div>Vitals and biometrics</div><div>Orders</div><div>Visits</div><div class="on">Theatre bookings</div></div>
+<div class="area" style="padding:0;min-width:300px">
+<div class="pbanner"><b>Mwajuma Mockpatient</b> · F · 38 y · OpenMRS ID 10002XT</div>
+<div style="padding:16px 18px" class="dim"><div class="top"><h3>Theatre bookings</h3></div><p class="none">No theatre booking for this patient.</p></div></div>
+<div class="panel"><header><span>Book theatre</span><span>✕</span></header><div class="body">
+<div class="f"><label>Procedure</label><div class="box"><span>Repair of inguinal hernia</span><span>▾</span></div></div>
+<div class="f"><label>Priority</label><div class="radio"><span class="sel">Elective</span><span>Emergency</span></div></div>
+<div class="row2"><div class="f"><label>Day</label><div class="box err"><span>26 Dec 2026</span><span>📅</span></div><div class="errt">No elective list on Saturdays. An emergency may be booked on any day.</div></div><div class="f"><label>Theatre</label><div class="box"><span>Theatre 1</span><span>▾</span></div></div></div>
+<div class="row2"><div class="f"><label>Start</label><div class="box err"><span>16:30</span></div><div class="errt">Theatre 1 is open 08:00–17:00; this ends at 17:30.</div></div><div class="f"><label>Expected minutes</label><div class="box"><span>60</span></div></div></div>
+<div class="f"><label>Surgeon</label><div class="box err"><span class="none">Choose</span><span>▾</span></div><div class="errt">Required.</div></div>
+<div class="f"><label>Anaesthesia</label><div class="box"><span>General</span><span>▾</span></div></div>
+<div class="btns"><span class="btn">Close</span><span class="btn pri off">Book</span></div>
+</div></div>
+</div>
+
+<h2>11. Patient chart: the patient's bookings</h2>
+<p class="what">Open bookings first (booked or in theatre, soonest first), then closed ones (done, postponed or cancelled, newest first). Each says the day, time, theatre, procedure, surgeon and status, with the reason for a postponed or cancelled one and which booking replaced it. The same actions as on the theatre list are offered, by the same rules.</p>
+<div class="shot" data-file="11-chart-bookings.png">
+<div class="nav"><div>Patient summary</div><div>Vitals and biometrics</div><div>Orders</div><div>Visits</div><div class="on">Theatre bookings</div></div>
+<div class="area" style="padding:0">
+<div class="pbanner"><b>Mwajuma Mockpatient</b> · F · 38 y · OpenMRS ID 10002XT</div>
+<div style="padding:16px 18px">
+<div class="top"><h3>Theatre bookings</h3><span class="btn pri">Book theatre</span></div>
+<div class="mockbar"><b>Mocked data.</b> Bookings are kept only in this browser tab. Nothing is saved to this patient's record.</div>
+<h4>Booked or in theatre</h4>
+<table><tr><th>Day and time</th><th>Theatre</th><th>Procedure</th><th>Surgeon</th><th>Status</th><th></th></tr>
+<tr><td>Wed 23 Dec 2026<span class="sub">08:00–09:00</span></td><td>Theatre 1</td><td>Repair of inguinal hernia<span class="k">Elective · TB-14</span></td><td>Surgeon Mock A</td><td><span class="tag n">Booked</span><span class="sub">rebooked from TB-13</span></td><td><span class="act">Postpone</span><span class="act">Cancel</span><span class="act">View</span></td></tr>
+</table>
+<h4>Done, postponed or cancelled</h4>
+<table><tr><th>Day and time</th><th>Theatre</th><th>Procedure</th><th>Surgeon</th><th>Status</th><th></th></tr>
+<tr class="off"><td>Mon 21 Dec 2026<span class="sub">15:30–16:30</span></td><td>Theatre 1</td><td><span class="strk">Repair of inguinal hernia</span><span class="k">Elective · TB-13</span></td><td>Surgeon Mock A</td><td><span class="tag a">Postponed</span><span class="sub">Patient not fit for surgery · rebooked as TB-14</span></td><td><span class="act">View</span></td></tr>
+</table>
+</div></div>
+</div>
+
+</main>
+</body>
+</html>
