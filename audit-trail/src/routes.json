@@ -1,0 +1,12 @@
+{
+  "o4Routes": [{ "path": "audit-trail", "component": "auditTrailPage" }],
+  "extensions": [
+    {
+      "name": "audit-trail-app-menu-link",
+      "slot": "app-menu-slot",
+      "component": "auditTrailAppMenuLink",
+      "online": true,
+      "offline": false
+    }
+  ]
+}
