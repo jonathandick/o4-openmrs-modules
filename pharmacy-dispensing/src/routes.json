@@ -1,0 +1,31 @@
+{
+  "o4Routes": [{ "path": "pharmacy-dispensing", "component": "dispensingPage" }],
+  "extensions": [
+    {
+      "name": "pharmacy-dispensing-app-menu-link",
+      "slot": "app-menu-slot",
+      "component": "dispensingAppMenuLink",
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "pharmacy-dispensing-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "dispensingChartEntry",
+      "order": 33,
+      "meta": {
+        "slot": "patient-chart-dispensing-dashboard-slot",
+        "path": "dispensing"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "pharmacy-dispensing-chart-page",
+      "slot": "patient-chart-dispensing-dashboard-slot",
+      "component": "dispensingChartPage",
+      "online": true,
+      "offline": false
+    }
+  ]
+}
