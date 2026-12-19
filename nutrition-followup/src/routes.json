@@ -1,0 +1,46 @@
+{
+  "extensions": [
+    {
+      "name": "nutrition-followup-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "nutritionChartEntry",
+      "order": 23,
+      "meta": {
+        "slot": "patient-chart-nutrition-dashboard-slot",
+        "path": "nutrition"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "nutrition-followup-page",
+      "slot": "patient-chart-nutrition-dashboard-slot",
+      "component": "nutritionPage",
+      "online": true,
+      "offline": false
+    }
+  ],
+  "workspaces2": [
+    {
+      "name": "nutrition-followup-admit",
+      "component": "nutritionAdmitWorkspace",
+      "window": "nutrition-followup"
+    },
+    {
+      "name": "nutrition-followup-visit",
+      "component": "nutritionVisitWorkspace",
+      "window": "nutrition-followup"
+    },
+    {
+      "name": "nutrition-followup-discharge",
+      "component": "nutritionDischargeWorkspace",
+      "window": "nutrition-followup"
+    }
+  ],
+  "workspaceWindows2": [
+    {
+      "name": "nutrition-followup",
+      "group": "patient-chart"
+    }
+  ]
+}
