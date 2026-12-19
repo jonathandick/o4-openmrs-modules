@@ -1,0 +1,41 @@
+{
+  "extensions": [
+    {
+      "name": "family-and-contacts-chart-entry",
+      "slot": "patient-chart-dashboard-slot",
+      "component": "familyAndContactsChartEntry",
+      "order": 25,
+      "meta": {
+        "slot": "patient-chart-family-and-contacts-dashboard-slot",
+        "path": "family-and-contacts"
+      },
+      "online": true,
+      "offline": false
+    },
+    {
+      "name": "family-and-contacts-page",
+      "slot": "patient-chart-family-and-contacts-dashboard-slot",
+      "component": "familyAndContactsPage",
+      "online": true,
+      "offline": false
+    }
+  ],
+  "workspaces2": [
+    {
+      "name": "family-and-contacts-add",
+      "component": "familyAndContactsAddWorkspace",
+      "window": "family-and-contacts"
+    },
+    {
+      "name": "family-and-contacts-end",
+      "component": "familyAndContactsEndWorkspace",
+      "window": "family-and-contacts"
+    }
+  ],
+  "workspaceWindows2": [
+    {
+      "name": "family-and-contacts",
+      "group": "patient-chart"
+    }
+  ]
+}

@@ -330,7 +330,7 @@ A real site would need:
 
 ## Checks set aside
 
-None so far.
+None. All 129 pure tests and all 23 browser tests of `checks/` ran against the built module and the Docker backend and passed (the first browser run had 2 red, both the module's fault: the negative-result line had lost its "·"; fixed in the module, no check touched).
 
 ## What it leaves out
 
@@ -357,3 +357,10 @@ None so far.
 - `isPatient` is in a custom view but not in `v=full`; a patient's `display` inside a relationship starts with their identifier.
 - A relationship type, once used, cannot be purged through REST, only retired, so trying one leaves it on the backend.
 - The page makes one call for the relationships and then up to two per counted contact (results and enrolments) and one per contact who is a patient (identifier); a patient with many contacts makes many calls. "Due for a test" is worked out for one index patient at a time; a clinic's list would have to repeat this for every patient. This is logic the backend could own.
+
+## Built: what the builder states
+
+- **One backend assumption was false as written.** The relationships call with `preferredName:(display)` inside `personA`/`personB` is refused with HTTP 400 ("Unknown property 'preferredName' on class Patient") as soon as either person is a patient; it works only when both are persons. The data folder reads `display` there instead, and reads each contact who is a patient once from `/patient/<id>?v=custom:(uuid,identifiers:(identifier,preferred),person:(preferredName:(display)))`, which gives the name and the identifier together (the same number of calls as the spec's plan). For a person who is not a patient `display` is the plain name.
+- **A relationship type with a fixed id can be made through REST** (the spec had it as not tried): the set-up does so and is safe to run twice.
+- **Interface names are as the spec fixes them.** The patient's side panels read the patient's relationships from props handed by the page (the current contacts) and the types from the backend. `[data-fc-field="sex"]` and `[data-fc-field="birthMode"]` are radio groups (the container carries the attribute, each radio its `value`); `relationship` is a `<select>`; `search`, `givenName`, `familyName`, `ageYears` are text inputs; `since`, `birthdate`, `endDate` are date inputs. An age is typed in a text input so that "2.5" and "-1" can be entered and refused.
+- **The Add form shows "required" under a missing relationship only in "Not registered";** in "Registered here" Save is simply off until a person is chosen and a relationship picked.
