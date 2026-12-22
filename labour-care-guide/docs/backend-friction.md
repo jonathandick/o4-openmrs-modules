@@ -4,7 +4,7 @@ Awkward spots met in the OpenMRS backend while building this module. Each is som
 
 ## From the spec, before anything was built
 
-- The test backend's dictionary lacks most intrapartum concepts and a labour encounter type. They are added as test data (`test-backend/labour-care-guide/`).
+- The test backend's dictionary lacks most intrapartum concepts and a labour encounter type. They are added as test data (`labour-care-guide/test-backend/`).
 - The REST API has no "this labour" to hang observations on. The record is "the 'Labour care' encounters of this visit", so two labours in one visit cannot be told apart, and a record started in the wrong visit cannot be moved.
 - Reading one record is one call per page of encounters with their observations, voided ones included; a long labour is some hundreds of observations.
 - Alerts are worked out in the browser on every reading. A second screen (a ward list) would have to repeat that for every woman; this is clinical logic the backend could own.

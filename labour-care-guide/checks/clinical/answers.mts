@@ -1,8 +1,9 @@
 // Amendment 3, as these checks read it: for each of the eleven coded rows, each of the Guide's
 // codes and the setting that names its answer concept; the CIEL concept each setting is, where the
 // amendment says it is one. Written from the amendment's tables ("The concept for every setting",
-// "What a site must now set"), not from the module. No imports: the browser checks and the
-// set-up's check (../set-up/) use it too.
+// "What a site must now set"), not from the module. Nothing from the module is imported: the browser
+// checks and the set-up's check (../set-up/) use it too. The one import says where the set-up is.
+import '../set-up/find-set-up.mts';
 
 /** The eleven coded rows, by their key in ALERT_TABLE, with their row number in the spec's table. */
 export const CODED_ROWS = {

@@ -14,7 +14,7 @@ make the module pass.
 | ----------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | `clinical/` | Tests of the pure functions of `src/clinical/` (Node's own test runner). No browser, no backend.                          | 3, 5, 7, 10, 11, 13, 15 and 16 (limits), 16 (the rule), 17; the table itself; 26 to 32 (`grid.test.mts`), 38 (`second-stage.test.mts`); amendment 3's pure tests (`answers.test.mts`) |
 | `browser/`  | Playwright scenarios on a site built with the module, against the O4 foundation's Docker test backend. Never dev3.        | 1 to 24; 25 (file 5); 26, 28, 29, 31 (file 6); 33 to 37, 39 to 43 (file 7); 44 to 49 (file 8); 50 to 60 (file 9); 61 to 65, 70, 71 (file 10); 66 to 69 (file 11) |
-| `set-up/`   | A check of the test set-up (`../../test-backend/labour-care-guide/`) against a fresh Docker test backend. No browser.        | 72 |
+| `set-up/`   | A check of the test set-up (`../../test-backend/`) against a fresh Docker test backend. No browser.        | 72 |
 | `faults/`   | Plants one of the spec's planted faults in a copy of the module.                                                           | faults 1 to 6, 8 to 10, 14, 16; 18, 19, 21 to 28, 32, 35; 39, 41, 44, 56 (in the browser) |
 
 The test files end in `.test.mts` and `.scenario.ts`, which the foundation's rule on backend calls
@@ -23,7 +23,18 @@ set up made-up women and to read what was saved.
 
 ## Running them
 
-`check:module` (the foundation's one command for a module) is not built yet. Until it is:
+The whole module, with the foundation's one command, from the foundation's checkout. Start a FRESH test
+backend first and wait for it (scenario 72 needs both, and the command starts a backend only after the
+module's tests):
+
+```sh
+npm run check:module -- <this repository>/labour-care-guide
+```
+
+For the checks, `package.json` names (`o4Check`) the set-up and site settings in `../test-backend/` and
+the browser settings in `browser/`. `browser/under-check-module*.ts` point the scenarios at the site the
+command serves and give its settings file the name they read; `set-up/find-set-up.mts` says where the
+set-up is. By hand, one kind at a time:
 
 ```sh
 # The pure functions (seconds). LCG_MODULE_DIR is the module's folder, by default this one.
@@ -481,7 +492,7 @@ Described here; planting them is for a later session. Each is caught by the scen
 
 ### Not done by these checks, or not checked
 
-- **The test set-up is not changed here.** It is in `test-backend/labour-care-guide/`, outside
+- **The test set-up is not changed here.** It is in `../test-backend/`, outside
   `checks/`, and is the builder's. Until it is changed as the amendment's "The test set-up" says, the
   test site's settings file has none of the 26 new settings, so every browser scenario of 61 to 71
   that reads one fails on that as well, and scenario 72 is red.
