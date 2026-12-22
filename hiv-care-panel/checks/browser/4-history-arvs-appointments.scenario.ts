@@ -81,7 +81,7 @@ test('17. Current ARVs', async ({ page }) => {
   const enc = await encounter(api, p, '2026-01-05');
   await drugOrder(api, p, enc, lamivudineTenofovir.uuid, '2026-01-05');
   await drugOrder(api, p, enc, dolutegravir.uuid, '2026-01-05');
-  await drugOrder(api, p, enc, dolutegravir.uuid, '2026-12-18');
+  await drugOrder(api, p, enc, dolutegravir.uuid, '2026-12-18', true);
   await drugOrder(api, p, enc, aspirin.uuid, '2026-01-05');
   const efv = await drugOrder(api, p, enc, efavirenz.uuid, '2026-01-05');
   await discontinueOrder(api, p, enc, efv, efavirenz.uuid, '2026-06-01');

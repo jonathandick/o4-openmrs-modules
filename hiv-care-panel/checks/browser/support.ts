@@ -73,7 +73,7 @@ export function settings(): Settings {
  * them changed, so the same build serves. Call before the page is loaded.
  */
 export async function withSettings(page: Page, change: (s: Settings) => Settings): Promise<void> {
-  await page.route(/config\.json(\?.*)?$/, async (route) => {
+  await page.route(/(config|settings)\.json(\?.*)?$/, async (route) => {
     const response = await route.fetch();
     let all: Record<string, unknown>;
     try {
@@ -240,15 +240,19 @@ export async function encounter(api: APIRequestContext, p: Patient, date: string
 }
 
 /** An active drug order for a drug concept, begun on a day, in an encounter dated on or before it. */
-export async function drugOrder(api: APIRequestContext, p: Patient, enc: Uuid, concept: string, date: string): Promise<Uuid> {
+// `inpatient`: the backend refuses a second active order of one drug in one care setting.
+export async function drugOrder(api: APIRequestContext, p: Patient, enc: Uuid, concept: string, date: string, inpatient = false): Promise<Uuid> {
   const c = await orderContext(api);
+  const careSetting = inpatient
+    ? (await get<Results<Named>>(api, 'caresetting?v=default')).results.find((s) => /inpatient/i.test(s.display))?.uuid
+    : c.careSetting;
   return post<Uuid>(api, 'order', {
     type: 'drugorder',
     action: 'NEW',
     patient: p.uuid,
     concept,
     encounter: enc.uuid,
-    careSetting: c.careSetting,
+    careSetting,
     orderer: c.orderer,
     dateActivated: at(date, '00:05'),
     dosingType: 'org.openmrs.FreeTextDosingInstructions',

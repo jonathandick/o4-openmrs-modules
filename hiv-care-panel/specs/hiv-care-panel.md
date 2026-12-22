@@ -237,7 +237,8 @@ None beyond the spec's. Three small reading choices, none clinical:
 
 ## Checks set aside
 
-Built against the checks at `d1763cc`, unedited. Run against the built module on the Docker backend: the pure tests 37 of 37, the browser scenarios 19 of 20.
+None is set aside. Two were wrong and have been corrected:
 
-- **Scenario 17 (Current ARVs): the check's own set-up fails on this backend, before it opens the page.** It places two active dolutegravir orders in one encounter (`4-history-arvs-appointments.scenario.ts`, the order dated 2026-12-18); the backend answers HTTP 500 "Order.cannot.have.more.than.one". The spec's trial found duplicate active orders accepted; on this run the same encounter is refused. The check cannot say whether the page lists dolutegravir once. The one-line-per-drug rule is covered by the pure tests (`regimen.test.mts`, and the module's own `hiv-care.test.ts`); the page was not run against duplicate active orders. Not a module fault as far as known; not reported as green.
-- The checks fixed shapes the spec leaves open (results as `{ obsDatetime, value }`, orders as `{ uuid, concept, dateActivated }`, `currentArvs` giving `{ concept, since }`); the module's pure functions were changed to take them. No check was edited.
+- **Scenario 17, "Current ARVs".** Its set-up placed two active dolutegravir orders in one care setting, which the backend refuses (HTTP 500 "Order.cannot.have.more.than.one"). The later order is now an inpatient one.
+- **Scenarios that change a setting** (19 among them). `checks/browser/support.ts` changed only a served file ending `config.json`; `check:module` serves the module's settings as `o4-module-site-settings.json`. It now changes either.
+

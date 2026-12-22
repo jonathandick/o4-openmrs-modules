@@ -299,6 +299,11 @@ A real site would need:
 
 ## Checks set aside
 
+None is set aside. One thing was wrong and has been corrected:
+
+- **Scenarios that change a setting** (12 with the link empty, 13 with another interval, 16). `checks/browser/support.ts` changed only a served file ending `config.json`; `check:module` serves the module's settings as `o4-module-site-settings.json`. It now changes either.
+
+
 ## What it leaves out
 
 - **The programme dashboard and its lists** (counts, due for retest, due for linkage, invalid results). They need every client's tests at once; working the rules out in the browser for a whole clinic is not reasonable. A later version would need a backend report.
