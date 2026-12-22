@@ -84,7 +84,7 @@ As the contract's [own section of that name](https://github.com/jonathandick/o4-
 - **An import by an absolute path** (`/...`). Only a relative path that climbs out of the module's folder is refused.
 - **A call hidden inside a library.** The rule on backend calls reads the module's own files, not the libraries it installs.
 - **A test for each clinical function.** `check:module` is red when a module has no test file at all; it does not check that each function in `src/clinical/` has one.
-- **Types.** No part of the checks type-checks a module.
+- **Types of test files.** `check:module` type-checks a module's own TypeScript files, not its tests or scenarios.
 
 Checking someone else's module means running their code: their tests, and their set-up script, run on the computer that runs the checks.
 
@@ -99,7 +99,7 @@ Written for a coding agent and for a person; each step ends in something that ca
 - In the foundation, once: `npm ci`, then `npm run site-full:install`. That is all the rules and the build need.
 - For anything that runs against the test backend (steps 10 and 11): start it with `docker compose -f openmrs/docker-compose.yml up -d` and wait for it with `scripts/openmrs-wait.sh` (which only waits; it starts nothing). The images are public; the first start downloads about 1 GB. `check:module` starts the backend itself when it is not running.
 
-With these alone (the public copy, this repository, Node 22, Docker), `lint:module` and the build in step 10 pass on `hiv-care-panel/`, and its `try-it.sh` (step 11) sets up the backend and serves the site with the module's page in the patient chart. `check:module` has not been run on the modules here; see [What does not work yet](#what-does-not-work-yet).
+With these alone (the public copy, this repository, Node 22, Docker), `lint:module` and the build in step 10 pass on `hiv-care-panel/`, and its `try-it.sh` (step 11) sets up the backend and serves the site with the module's page in the patient chart. What `check:module` says of the modules here is under [What does not work yet](#what-does-not-work-yet).
 
 ### 1. Write the spec first
 
@@ -241,9 +241,8 @@ A module names the settings it needs (`src/settings.ts`) and a site supplies the
 ## What does not work yet
 
 - **A module cannot check itself alone.** Its checks need the foundation's checkout beside it. This ends when the foundation is published as packages with versions.
-- **The modules' tests are not yet in the form step 9 describes, so `check:module` is red on them.** Labour care's and the HIV care panel's tests are written for Node's own test runner (`node:test`): in `src/clinical/*.test.ts`, and in `checks/clinical/*.test.mts`. `check:module` runs `*.test.{js,jsx,mjs,ts,tsx}` with Vitest, which finds no suite in the first and does not look at `.mts` files. Tried on `hiv-care-panel/` with the public copy: its 10 tests pass under Node's runner, and the same file fails under `check:module`'s Vitest setting with "No test suite found". Until they are moved, run them by hand as each module's `checks/README.md` says.
+- **`check:module` is not green on any module yet.** Its type check cannot find `react-i18next` or `i18next` in the foundation's install, so it is red for every module with screens. Its site smoke test is red for a module whose test settings differ from the module's defaults: the site logs "Unknown config key" before the module has loaded. Both need a change in the foundation. Labour care is not a demonstration module and has not been repaired.
 - **Labour care does not use `o4Check` yet.** Its test set-up and site settings are in the top-level `test-backend/`, run by its `try-it.sh`, and its browser scenarios are written for the site served on port 4300.
-- **Type-checking is not part of the checks.** Labour care's `src/clinical/` and `src/data/` were type-checked once by hand, strictly, and were clean; its screens are compiled but have not been type-checked.
 - **A module is named by its folder.** Publishing modules with version numbers, and a site naming a module by version, is a later step.
 - **Contract 1 is new.** Its allowed list was drawn from very few modules. Each new one will show what is missing.
 
