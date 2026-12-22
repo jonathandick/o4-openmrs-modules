@@ -303,11 +303,9 @@ A real site would need:
 
 ## Checks set aside
 
-One, set aside by the builder on 18 Dec 2026. Nothing was edited in `checks/`.
+None is set aside. One was wrong and has been corrected:
 
-- **Scenario 19, "Another nurse"** (`checks/browser/5-panel-closing-and-another-nurse.scenario.ts`, line 117). The check records a heart rate of 77 at 09:00 and, as a second user, one of 79 at 09:20, then reads `values(page, 1, at('09:20'))` expecting one element with value 79. `values` returns every value in the **column** of that time, and by rule T1 and scenario 6 both are in the 09:00 column, so the locator finds two elements (77 and 79) and Playwright stops on its strict-mode rule. The module shows what the spec says: both values in the 09:00 column, earliest first, 79 with `data-time` of 09:20. Every earlier line of the scenario passes (the second user sees 77, the header's last entry names the first user, the second user's save works and the header names them). The fix is in the check: read the value by its time (`[data-time$="T09:20"]`) rather than by its column. It is red as written and is reported red.
-
-On this demonstration module, a check that is wrong or stuck may be corrected or set aside by the session that meets it; it is listed here with the scenario, what was wrong, and what was done. Results are still reported as they are.
+- **Scenario 19, "Another nurse"** (`checks/browser/5-panel-closing-and-another-nurse.scenario.ts`). It read the 09:20 value by its column and expected one element, but by rule T1 the 09:00 reading is in the same column. It now picks the element whose `data-time` ends `T09:20`.
 
 ## Built: what the builder states
 

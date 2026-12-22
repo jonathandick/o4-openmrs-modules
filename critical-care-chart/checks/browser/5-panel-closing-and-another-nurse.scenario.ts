@@ -114,6 +114,7 @@ test('19. Another nurse', async ({ page, browser }) => {
   await context.close();
 
   await open(page, p, at('09:30'));
-  await expect(values(page, 1, at('09:20'))).toHaveAttribute('data-critical-care-value', '79');
+  // Both readings are in the 09:00 column (rule T1); the later one is read by its time.
+  await expect(values(page, 1, at('09:20')).and(page.locator('[data-time$="T09:20"]'))).toHaveAttribute('data-critical-care-value', '79');
   await expect(lastEntry(page)).toContainText(nurse.name.split(' ').pop() ?? nurse.name);
 });
