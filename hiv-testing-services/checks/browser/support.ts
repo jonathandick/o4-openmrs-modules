@@ -46,9 +46,9 @@ export const ciel = (n: number): string => String(n).padEnd(36, 'A');
 function settingsFile(): string {
   if (process.env['HTS_SETTINGS']) return process.env['HTS_SETTINGS'];
   for (let dir = process.cwd(); ; dir = dirname(dir)) {
-    const f = join(dir, 'test-backend', 'hiv-testing-services', 'site-settings.json');
+    const f = join(dir, 'hiv-testing-services', 'test-backend', 'site-settings.json');
     if (existsSync(f)) return f;
-    if (dirname(dir) === dir) throw new Error('test-backend/hiv-testing-services/site-settings.json not found; set HTS_SETTINGS');
+    if (dirname(dir) === dir) throw new Error('hiv-testing-services/test-backend/site-settings.json not found; set HTS_SETTINGS');
   }
 }
 
@@ -64,7 +64,7 @@ export interface Settings {
   concepts: Record<string, string>;
 }
 
-/** The module's settings from `test-backend/hiv-testing-services/site-settings.json`. */
+/** The module's settings from `hiv-testing-services/test-backend/site-settings.json`. */
 export function settings(): Settings {
   const all = JSON.parse(readFileSync(settingsFile(), 'utf8')) as Record<string, unknown>;
   return (all[moduleName] ?? all) as Settings;

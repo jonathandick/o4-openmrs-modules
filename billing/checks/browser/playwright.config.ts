@@ -1,6 +1,7 @@
 // The module's browser scenarios, on a site built with this module, against the Docker test backend
 // of the O4 foundation after the module's test-backend/set-up.mjs (never a public demo server). See
 // ../README.md for how to run.
+import './under-check-module.ts';
 import { defineConfig, devices } from '@playwright/test';
 import { timezoneId } from './support.ts';
 

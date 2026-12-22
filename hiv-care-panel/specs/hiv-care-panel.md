@@ -200,11 +200,11 @@ What the checks may lean on. A builder that must change a name says so in its ha
 
 ## The test set-up
 
-`test-backend/hiv-care-panel/set-up.mjs`, outside the module's folder for the reason Labour Care's is (the contract's rule on backend calls reads every file in a module's folder). Through the REST API, looking first and leaving alone what is there (a second `POST` of a concept fails with HTTP 500, as Labour Care found):
+`hiv-care-panel/test-backend/set-up.mjs`, outside the module's folder for the reason Labour Care's is (the contract's rule on backend calls reads every file in a module's folder). Through the REST API, looking first and leaving alone what is there (a second `POST` of a concept fails with HTTP 500, as Labour Care found):
 
 - Adds under their CIEL ids, with CIEL's name, datatype and class and a SAME-AS mapping to the CIEL number: 159599; 1204 to 1207 and 1220 to 1223; 5356 with answers 1204 to 1207, 1220 to 1223 and 1067; 160034; 159492; 1085 as a set of the 11 CIEL members the test backend has (1652, 75628, 71647, 103166, 75523, 161364, 630, 161361, 80586, 70056, 165606) plus 165085 "Dolutegravir", the site's own addition, which the file says.
 - Adds no programme, patient, order or observation.
-- `test-backend/hiv-care-panel/site-settings.json` names every setting: the programme above, the concept ids above, `discontinuationReasons` [160034, 159492, 5622, 1067], `appointmentServices` [].
+- `hiv-care-panel/test-backend/site-settings.json` names every setting: the programme above, the concept ids above, `discontinuationReasons` [160034, 159492, 5622, 1067], `appointmentServices` [].
 - Checks make their own patients, results, encounters (dated on or before any past order) and orders (with quantity, quantity units CIEL 1513 "Tablet" and refills 0), and book appointments in the test backend's "General Medicine service".
 
 ## Not in this version

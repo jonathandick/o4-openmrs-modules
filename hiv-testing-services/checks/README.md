@@ -35,7 +35,7 @@ Pure tests: 70. Browser tests: 29, covering all 18 scenarios.
 node --test hiv-testing-services/checks/clinical/*.test.mts
 
 # The browser scenarios: a site built with the module on port 4300, against the foundation's
-# Docker test backend after test-backend/hiv-testing-services/set-up.mjs. Run from the repository root.
+# Docker test backend after hiv-testing-services/test-backend/set-up.mjs. Run from the repository root.
 ln -sfn <foundation>/node_modules hiv-testing-services/checks/node_modules
 hiv-testing-services/checks/node_modules/.bin/playwright test -c hiv-testing-services/checks/browser/playwright.config.ts
 ```
@@ -46,7 +46,7 @@ that needs compiling (no `enum`, no `namespace`).
 
 `HTS_SITE_URL` (default `http://localhost:4300/openmrs/spa/`), `OPENMRS_URL` (default
 `http://localhost:8080/openmrs`), `OPENMRS_USER`, `OPENMRS_PASSWORD` and `HTS_SETTINGS` (default
-`test-backend/hiv-testing-services/site-settings.json`, found upwards from the folder run in) may
+`hiv-testing-services/test-backend/site-settings.json`, found upwards from the folder run in) may
 be set. Each scenario makes its own made-up client (family name `Htscheck` and six random letters,
 born 1 Jun 1995) and their tests and enrolments, at "Outpatient Clinic", through the REST API. A
 test made this way is one encounter of `encounterTypeUuid` with the observations the spec says the
@@ -128,5 +128,5 @@ the encounter `POST` with HTTP 400 in the browser.
 - A failed read; the "Open HIV care" link's target page itself; time zones far from the server's.
 - The module's own rules 2 to 4 (only `src/data/` calls the backend; no executed strings; no
   changed or voided observation) are left to the foundation's contract checks.
-- The test set-up (`test-backend/hiv-testing-services/`) is assumed as the spec describes it, not
+- The test set-up (`hiv-testing-services/test-backend/`) is assumed as the spec describes it, not
   checked.

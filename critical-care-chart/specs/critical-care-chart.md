@@ -267,7 +267,7 @@ Fixed by this spec, as the Labour Care Guide's "Interface names" were. The build
 
 ## Test set-up
 
-As the Labour Care Guide's, in `test-backend/critical-care-chart/` (outside the module, because it calls the backend): `set-up.mjs`, `test-dictionary.json`, `site-settings.json`.
+As the Labour Care Guide's, in `critical-care-chart/test-backend/` (outside the module, because it calls the backend): `set-up.mjs`, `test-dictionary.json`, `site-settings.json`.
 
 - It adds, if not there: the encounter type "Critical care chart"; the CIEL concepts 162643 (with answers 160282, 162645, 162644, 159508), 160282, 162645, 162644, 159508, 165927, 165986, 161929, 170482 (id `33c24894-7dc0-4a07-939a-8a246f47e9cb`), 162735, 165893, 165989, 165990, 167152, 165936, 165998, each under its CIEL id with CIEL's name, datatype, units and limits and a SAME-AS mapping to its CIEL number; and the module's four own concepts (`respiratorySupport` with its seven CIEL answers, `peep`, `fluidInOther`, `fluidOutOther`), each with a fixed id of its own and the mapping named above. It looks before it makes, because a second make answers HTTP 500.
 - It uses as the test backend has them: CIEL 5087, 5085, 5086, 5242, 5092, 5088, 5089, and the encounter types "Admission" and "Discharge".

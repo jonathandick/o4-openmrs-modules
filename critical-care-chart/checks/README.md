@@ -34,7 +34,7 @@ the grid is read.
 node --test critical-care-chart/checks/clinical/*.test.mts
 
 # The browser scenarios. The site built with the module and the test set-up
-# (test-backend/critical-care-chart/, the builder's) must be up, as for the Labour Care Guide's
+# (critical-care-chart/test-backend/, the builder's) must be up, as for the Labour Care Guide's
 # try-it.sh. The scenarios need the foundation's Playwright:
 ln -sfn <foundation>/node_modules critical-care-chart/checks/node_modules
 critical-care-chart/checks/node_modules/.bin/playwright test -c critical-care-chart/checks/browser/playwright.config.ts
@@ -98,5 +98,5 @@ differs, that is for the project owner to settle, not for a check to be edited t
   be shown.
 - A second admission in the same visit (rule A3), a visit that has ended (`data-reason="visitEnded"`),
   transfers, a site's `fluidDayStartsAt` other than 07:00 on screen (it is in the pure tests).
-- The test set-up itself (`test-backend/critical-care-chart/`), which is the builder's.
+- The test set-up itself (`critical-care-chart/test-backend/`), which is the builder's.
 - Tablets, summer time, a week of hourly entries.

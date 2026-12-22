@@ -48,9 +48,9 @@ export const grouped = (n: number): RegExp => {
 function settingsFile(): string {
   if (process.env['HCP_SETTINGS']) return process.env['HCP_SETTINGS'];
   for (let dir = process.cwd(); ; dir = dirname(dir)) {
-    const f = join(dir, 'test-backend', 'hiv-care-panel', 'site-settings.json');
+    const f = join(dir, 'hiv-care-panel', 'test-backend', 'site-settings.json');
     if (existsSync(f)) return f;
-    if (dirname(dir) === dir) throw new Error('test-backend/hiv-care-panel/site-settings.json not found; set HCP_SETTINGS');
+    if (dirname(dir) === dir) throw new Error('hiv-care-panel/test-backend/site-settings.json not found; set HCP_SETTINGS');
   }
 }
 
@@ -61,7 +61,7 @@ export interface Settings {
   appointmentServices: string[];
 }
 
-/** The module's settings from `test-backend/hiv-care-panel/site-settings.json`. */
+/** The module's settings from `hiv-care-panel/test-backend/site-settings.json`. */
 export function settings(): Settings {
   const all = JSON.parse(readFileSync(settingsFile(), 'utf8')) as Record<string, unknown>;
   return (all[moduleName] ?? all) as Settings;

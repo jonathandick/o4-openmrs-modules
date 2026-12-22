@@ -30,14 +30,14 @@ agree with each other (37 of 37); that is not a run against the module.
 node --test hiv-care-panel/checks/clinical/*.test.mts
 
 # The browser scenarios: a site built with the module on port 4300, against the foundation's
-# Docker test backend after test-backend/hiv-care-panel/set-up.mjs. Run from the repository root.
+# Docker test backend after hiv-care-panel/test-backend/set-up.mjs. Run from the repository root.
 ln -sfn <foundation>/node_modules hiv-care-panel/checks/node_modules
 hiv-care-panel/checks/node_modules/.bin/playwright test -c hiv-care-panel/checks/browser/playwright.config.ts
 ```
 
 `HCP_SITE_URL` (default `http://localhost:4300/openmrs/spa/`), `OPENMRS_URL` (default
 `http://localhost:8080/openmrs`), `OPENMRS_USER`, `OPENMRS_PASSWORD` and `HCP_SETTINGS` (default
-`test-backend/hiv-care-panel/site-settings.json`, found upwards from the folder run in) may be set.
+`hiv-care-panel/test-backend/site-settings.json`, found upwards from the folder run in) may be set.
 Each scenario makes its own made-up patients (family name `Hivcheck` and six random letters) and
 their results, enrolments, orders and appointments through the REST API. "Today" is the browser's
 clock, fixed at 09:00 on 18 Dec 2026 (19 Dec in scenario 11) in the zone Africa/Nairobi. Scenario
@@ -76,4 +76,4 @@ builder's differ, the difference is in `clinical/module.mts` or `browser/support
   `appointmentServices`; time zones far from the server's.
 - The module's own rules 2 to 4 (only `src/data/` calls the backend; no writes but enrolments; no
   suggestions) are left to the foundation's contract checks.
-- The test set-up (`test-backend/hiv-care-panel/`) is assumed as the spec describes it, not checked.
+- The test set-up (`hiv-care-panel/test-backend/`) is assumed as the spec describes it, not checked.

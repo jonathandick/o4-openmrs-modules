@@ -1,6 +1,7 @@
 // The module's browser scenarios, on a site built with this module, against the Docker test
 // backend of the O4 foundation (never a public demo server). The backend is needed only for the
 // login: every order is mocked inside the module. See ../README.md for how to run.
+import './under-check-module.ts';
 import { defineConfig, devices } from '@playwright/test';
 import { timezoneId } from './support.ts';
 

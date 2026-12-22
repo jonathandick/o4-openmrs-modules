@@ -3,7 +3,7 @@
 // module needs, through the backend's ordinary REST API. Test data only: no backend code is
 // changed, and a real site points the module's settings at its own dictionary instead.
 //
-//   node test-backend/critical-care-chart/set-up.mjs
+//   node critical-care-chart/test-backend/set-up.mjs
 //
 // Safe to run twice: each entry has a fixed id (test-dictionary.json, beside this file). It looks
 // before it makes, because the backend answers HTTP 500 to making a concept twice; an entry that
@@ -14,10 +14,10 @@
 // OPENMRS_PASSWORD (default Admin123, the test backend's published password).
 import { readFileSync } from 'node:fs';
 
-const backend = process.env.OPENMRS_BACKEND ?? 'http://localhost:8080';
-const user = process.env.OPENMRS_USER ?? 'admin';
-const password = process.env.OPENMRS_PASSWORD ?? 'Admin123';
-const rest = `${backend}/openmrs/ws/rest/v1`;
+const backend = process.env.O4_BACKEND_URL ?? process.env.OPENMRS_BACKEND ?? 'http://localhost:8080';
+const user = process.env.O4_BACKEND_USER ?? process.env.OPENMRS_USER ?? 'admin';
+const password = process.env.O4_BACKEND_PASSWORD ?? process.env.OPENMRS_PASSWORD ?? 'Admin123';
+const rest = `${backend.replace(/\/+$/, '').replace(/\/openmrs$/, '')}/openmrs/ws/rest/v1`;
 const headers = {
   Authorization: `Basic ${Buffer.from(`${user}:${password}`).toString('base64')}`,
   'Content-Type': 'application/json',
