@@ -545,7 +545,8 @@ export async function settled(page: Page, which: 'pharmacy' | 'chart', state: 'r
 
 /** "Dispensing" in O3's app menu, opened if it is closed: a link or menu item of that word whose address is not a chart's. */
 export async function appMenuLink(page: Page): Promise<Locator> {
-  const notChart = page.locator(':not([href*="/chart/"])');
+  // Not a chart's entry, and not O3's own dispensing app, whose link has the same name.
+  const notChart = page.locator(':not([href*="/chart/"]):not([href$="/spa/dispensing"])');
   const link = page.getByRole('link', { name: 'Dispensing', exact: true }).or(page.getByRole('menuitem', { name: 'Dispensing', exact: true })).and(notChart);
   if (!(await link.first().isVisible())) await page.getByRole('button', { name: /app menu/i }).first().click();
   await expect(link.first()).toBeVisible();

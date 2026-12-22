@@ -244,7 +244,7 @@ export async function recordDeath(p: Patient, deathAt: string | null, coded?: st
 /** Sets the patient back to not dead through REST (scenario 21). */
 export async function unrecordDeath(p: Patient): Promise<void> {
   const api = await backend();
-  await post(api, `person/${p.uuid}`, { dead: false });
+  await post(api, `person/${p.uuid}`, { dead: false, deathDate: null });
   await api.dispose();
 }
 /** A concept's name as the backend displays it. */

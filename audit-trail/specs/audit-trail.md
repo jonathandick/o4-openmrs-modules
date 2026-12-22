@@ -371,7 +371,10 @@ Everything the mock stands in for, and a guard on who may look.
 
 ## Checks set aside
 
-- **`checks/browser/3-tabs.scenario.ts`, "16. The two tabs keep their own state; a reload starts on All activity with no filter", its last step** (`expectNoFilter(page, 'patient')` after the reload, with the patient tab at `data-state="search"`). It looks for the patient tab's filters (`[data-audit-filter="user"]`) while no patient is chosen. Spec item 7 shows the filters only after "Choose" ("shows the chosen patient's name and ID with 'Change patient', a blue notice, the filters and the list"), so the module has none in that state, and the check is left as written. Every step before it passes; it fails the same way on both runs.
+None is set aside. One was wrong and has been corrected:
+
+- **`checks/browser/3-tabs.scenario.ts`, "16. The two tabs keep their own state; a reload starts on All activity with no filter", its last step.** It looked for the patient tab's filters while no patient was chosen; spec item 7 shows them only after "Choose". The step now says that there are none.
+
 
 ## What it leaves out
 

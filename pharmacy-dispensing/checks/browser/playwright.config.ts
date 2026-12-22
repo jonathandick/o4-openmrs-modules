@@ -22,6 +22,8 @@ export default defineConfig({
     timezoneId,
     locale: 'en-GB',
     trace: 'off',
+    // These checks log in themselves, as a person does, so they start with no session (check:module would give one).
+    storageState: { cookies: [], origins: [] },
     actionTimeout: 15_000,
     navigationTimeout: 60_000,
     serviceWorkers: 'block',
