@@ -65,7 +65,8 @@ test.describe('payments', () => {
     });
     await expect(r).toContainText(p.name);
     await expect(r).toContainText(p.identifier);
-    await expect(r).toContainText(loosely('Consultation, Malaria rapid test ×2, Wound dressing'));
+    // Each item, in whatever order: the backend renumbers the lines of a bill made in one request.
+    for (const item of ['Consultation', 'Malaria rapid test ×2', 'Wound dressing']) await expect(r).toContainText(loosely(item));
     await showTab(page, 'pending');
     await expect(row(page, b.uuid), 'under Pending').toHaveCount(1);
     await showTab(page, 'partlyPaid');
