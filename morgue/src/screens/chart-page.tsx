@@ -38,7 +38,7 @@ export function ChartPage() {
   const { t } = useTranslation();
   const { patient, patientUuid } = usePatient();
   const { settings, now, refresh, options, bodies } = useMortuary();
-  const who = useMemo(() => toPatient(patient as FhirPatient | undefined, patientUuid), [patient, patientUuid]);
+  const who = useMemo(() => toPatient(patient as FhirPatient | undefined, patientUuid ?? undefined), [patient, patientUuid]);
   const [death, setDeath] = useState<DeathState>({ kind: 'loading' });
   const [body, setBody] = useState<Body | null | undefined>();
   const [panel, setPanel] = useState<'admitChart' | 'admit' | 'release' | undefined>();

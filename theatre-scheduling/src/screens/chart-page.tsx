@@ -38,7 +38,7 @@ export function ChartPage() {
   const todayOf = (now: string) => now.slice(0, 10);
   const holder = React.useRef<BookedPatient | undefined>(undefined);
   const { now, bookings, lookups, onAction, reset, panelView, setPanel } = useWorkbench(() => holder.current);
-  const who = useMemo(() => toPatient(patient as FhirPatient | undefined, patientUuid, todayOf(now)), [patient, patientUuid, now]);
+  const who = useMemo(() => toPatient(patient as FhirPatient | undefined, patientUuid ?? undefined, todayOf(now)), [patient, patientUuid, now]);
   holder.current = who;
   const ready = bookings !== undefined && who !== undefined;
   const list = ready ? patientList(bookings, who.key) : { open: [], closed: [] };

@@ -9,6 +9,7 @@
   "main": "src/index.ts",
   "source": true,
   "o4Contract": 1,
+  "o4Mocked": "The events of the all-patients-and-logins tab are made up inside the module; one patient's record is read from the backend.",
   "o4Check": {
     "setUp": "test-backend/set-up.mjs",
     "siteSettings": "test-backend/site-settings.json"

@@ -10,7 +10,7 @@ import { useConfig, Workspace2 } from '@openmrs/esm-framework';
 import { useTranslation } from 'react-i18next';
 import { closedReason } from '../clinical/admission.ts';
 import { CODED_ROWS } from '../clinical/answers.ts';
-import { readNumber, refuseTime, type DictionaryLimits } from '../clinical/entry.ts';
+import { readNumber, refuseTime, type DictionaryLimits, type Reading } from '../clinical/entry.ts';
 import {
   CONSCIOUSNESS_CODES,
   SUPPORT_CODES,
@@ -181,7 +181,7 @@ function EntryForm({
 
   const isCoded = (key: string) => CODED_ROWS.some((row) => row.key === key);
   /** The value of a field: a number, a code, nothing (left empty) or a refusal. */
-  const read = (key: string) => {
+  const read = (key: string): Reading | { value: string } => {
     const text = typed[key] ?? '';
     if (isCoded(key)) return text === '' ? ({ empty: true } as const) : ({ value: text } as const);
     return readNumber(key, text, limits[key]);

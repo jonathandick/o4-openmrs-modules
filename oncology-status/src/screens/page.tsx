@@ -125,7 +125,7 @@ function Ready({ patientUuid, data, today, settings }: { patientUuid: string; da
   };
   const intentName = { curative: t('curative', 'Curative'), palliative: t('palliative', 'Palliative') };
   const reasonName = (id: string | null, fallback: string | null): string =>
-    (id === null ? null : (data.deferralReasons.find((r) => r.uuid === id)?.name ?? null)) ?? fallback ?? '';
+    (id === null ? undefined : data.deferralReasons.find((r) => r.uuid === id)?.name) ?? fallback ?? '';
 
   const launch = (which: keyof typeof WORKSPACES) => {
     void launchWorkspace2(WORKSPACES[which], {
@@ -384,7 +384,7 @@ function Ready({ patientUuid, data, today, settings }: { patientUuid: string; da
           data-date={ecog === null ? '' : ecog.at.slice(0, 10)}
         >
           <h3>{t('performance', 'Performance status')}</h3>
-          {ecog === null || grade === undefined ? (
+          {ecog === null || !grade ? (
             <div className="onc-big">{t('ecogNotRecorded', 'Performance status not recorded')}</div>
           ) : (
             <>

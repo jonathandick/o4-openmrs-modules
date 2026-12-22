@@ -6,12 +6,12 @@
 //
 //   node audit-trail/test-backend/set-up.mjs
 //
-// Environment: O4_BACKEND_URL (default http://localhost:8080), O4_BACKEND_USER (default admin),
+// Environment: O4_BACKEND_URL (default http://localhost:8080; with or without /openmrs at its end), O4_BACKEND_USER (default admin),
 // O4_BACKEND_PASSWORD (default Admin123, the test backend's published password).
 const backend = process.env.O4_BACKEND_URL ?? process.env.OPENMRS_BACKEND ?? 'http://localhost:8080';
 const user = process.env.O4_BACKEND_USER ?? process.env.OPENMRS_USER ?? 'admin';
 const password = process.env.O4_BACKEND_PASSWORD ?? process.env.OPENMRS_PASSWORD ?? 'Admin123';
-const rest = `${backend.replace(/\/$/, '')}/openmrs/ws/rest/v1`;
+const rest = `${backend.replace(/\/+$/, '').replace(/\/openmrs$/, '')}/openmrs/ws/rest/v1`;
 const headers = {
   Authorization: `Basic ${Buffer.from(`${user}:${password}`).toString('base64')}`,
   'Content-Type': 'application/json',

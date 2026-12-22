@@ -9,6 +9,7 @@
   "main": "src/index.ts",
   "source": true,
   "o4Contract": 1,
+  "o4Mocked": "Every procedure and imaging order and its result is made up inside the module.",
   "o4Check": {
     "siteSettings": "test-backend/site-settings.json"
   },

@@ -9,6 +9,7 @@
   "main": "src/index.ts",
   "source": true,
   "o4Contract": 1,
+  "o4Mocked": "Every theatre booking is made up inside the module.",
   "o4Check": {
     "siteSettings": "test-backend/site-settings.json"
   },
