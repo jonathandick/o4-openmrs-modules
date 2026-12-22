@@ -3,7 +3,7 @@
 // module needs and the backend lacks, through the backend's ordinary REST API. Test data only: no
 // backend code is changed, and a real site points the module's settings at its own dictionary.
 //
-//   node test-backend/hiv-testing-services/set-up.mjs
+//   node hiv-testing-services/test-backend/set-up.mjs
 //
 // Safe to run twice: it looks first and leaves alone what is there (the backend answers HTTP 500 to
 // making a concept twice). Each CIEL concept is made under its CIEL id (the id padded with "A"s to
@@ -19,7 +19,7 @@
 const backend = process.env.O4_BACKEND_URL ?? process.env.OPENMRS_BACKEND ?? 'http://localhost:8080';
 const user = process.env.O4_BACKEND_USER ?? process.env.OPENMRS_USER ?? 'admin';
 const password = process.env.O4_BACKEND_PASSWORD ?? process.env.OPENMRS_PASSWORD ?? 'Admin123';
-const rest = `${backend.replace(/\/$/, '')}/openmrs/ws/rest/v1`;
+const rest = `${backend.replace(/\/+$/, '').replace(/\/openmrs$/, '')}/openmrs/ws/rest/v1`;
 const headers = {
   Authorization: `Basic ${Buffer.from(`${user}:${password}`).toString('base64')}`,
   'Content-Type': 'application/json',

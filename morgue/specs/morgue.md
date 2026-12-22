@@ -462,7 +462,10 @@ Everything the mock stands in for. The calls named were tried on the test backen
 
 ## Checks set aside
 
-- **Browser scenario 21** (`checks/browser/3-chart.scenario.ts`, "Chart: a record held, the death no longer recorded"), left as written, **fails against the Docker test backend**: its helper `setNotDead` (`checks/browser/support.ts`) sends `POST /person/<uuid>` with `{ "dead": false }` alone, and the backend answers 200 but keeps the person dead (`dead: true`, the same death date), so the chart rightly shows `data-dead="true"` and no mismatch notice. Sent with `{ "dead": false, "deathDate": null }` the person reads not dead (tried on 19 Dec 2026, 3.8.0), and the module, run by hand through the same steps, shows the admitted record, `[data-mg-death-mismatch]` and "Release body" (screenshot `docs/screens/17-chart-record-no-death.png`). The spec's own "Backend assumptions, tried" row said `dead: false` works; it does not without the date.
+None is set aside. One was wrong and has been corrected:
+
+- **Browser scenario 21** (`checks/browser/3-chart.scenario.ts`). Its helper `unrecordDeath` (`checks/browser/support.ts`) sent `{ "dead": false }` alone, which the test backend answers with 200 and ignores. It now sends `{ "dead": false, "deathDate": null }`, which works (tried on 19 Dec 2026, 3.8.0).
+
 
 ## What it leaves out
 

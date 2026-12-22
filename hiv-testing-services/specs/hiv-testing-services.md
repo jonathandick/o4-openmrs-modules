@@ -253,7 +253,7 @@ Fixed by this spec. A builder that must change a name says so in a section "Buil
 - **Pieces** (`src/routes.json`, `extensions`): `hiv-testing-services-chart-entry` in `patient-chart-dashboard-slot`, made with `createDashboard`, link text "HIV testing", `"meta": { "slot": "patient-chart-hiv-testing-dashboard-slot", "path": "hiv-testing" }`; `hiv-testing-services-page` in `patient-chart-hiv-testing-dashboard-slot`. Two workspaces in the chart's group `patient-chart`, `hiv-testing-services-record-test` and `hiv-testing-services-record-linkage`, opened with the framework's public `launchWorkspace2`.
 - **Address:** `/openmrs/spa/patient/<patient's id>/chart/hiv-testing`.
 - **Settings:** under `@o4-modules/hiv-testing-services`, named as in the Settings table: `encounterTypeUuid`, `encounterRoleUuid`, `programUuid`, `hivCarePagePath`, `retestIntervalMonths`, `inconclusiveRetestDays`, `testingPoints`, `notLinkedReasons`, and `concepts.testingPoint`, `concepts.testedBefore`, `concepts.consent`, `concepts.screeningTest`, `concepts.confirmatoryTest`, `concepts.reactive`, `concepts.nonReactive`, `concepts.finalResult`, `concepts.positive`, `concepts.negative`, `concepts.inconclusive`, `concepts.resultGiven`, `concepts.linkedToCare`, `concepts.linkageDate`, `concepts.reasonNotLinked`, `concepts.yes`, `concepts.no`. Missing means an empty `encounterTypeUuid`, `programUuid` or `concepts.*`, or an empty `testingPoints`.
-- **The site's settings file:** `test-backend/hiv-testing-services/site-settings.json`, keyed by `@o4-modules/hiv-testing-services`, with `hivCarePagePath` set to `hiv-care`.
+- **The site's settings file:** `hiv-testing-services/test-backend/site-settings.json`, keyed by `@o4-modules/hiv-testing-services`, with `hivCarePagePath` set to `hiv-care`.
 - **On the page.** Everything inside `[data-hts]`, whose `data-state` is `loading`, `settings-missing`, `failed` or `ready`.
   - `settings-missing`: one `[data-hts-missing-setting="<name>"]` per missing setting, named as above.
   - `ready`: `[data-hts-status]` with `data-status` one of `neverTested`, `negative`, `inconclusive`, `positiveNotLinked`, `positiveLinked`, and, where they apply, `data-test-date` (the deciding test, `YYYY-MM-DD`: the latest for negative and inconclusive, the earliest positive for positive), `data-retest-from` (`YYYY-MM-DD`), `data-retest-due` (`true` or `false`), `data-linked-on` (`YYYY-MM-DD`) and `data-linked-by` (`recorded` or `enrolment`), `data-reason-not-linked` (the concept id or empty).
@@ -277,7 +277,7 @@ Fixed by this spec. A builder that must change a name says so in a section "Buil
 
 ## Test set-up
 
-`test-backend/hiv-testing-services/`, outside the module's folder for the reason Labour Care's is (the contract's rule on backend calls reads every file in a module's folder): `set-up.mjs` and `site-settings.json`. Through the REST API, looking first and leaving alone what is there (a second `POST` of a concept fails with HTTP 500, as Labour Care found):
+`hiv-testing-services/test-backend/`, outside the module's folder for the reason Labour Care's is (the contract's rule on backend calls reads every file in a module's folder): `set-up.mjs` and `site-settings.json`. Through the REST API, looking first and leaving alone what is there (a second `POST` of a concept fails with HTTP 500, as Labour Care found):
 
 - Adds the encounter type "HIV testing", `a8c7e3f0-5b2d-4c1e-9f6a-3d4b2e1c0a01`.
 - Adds under their CIEL ids, with CIEL's name, datatype and class and a SAME-AS mapping to the CIEL number: 159940, 160538, 159938 (class Misc, N/A); 159936 Coded, with those of CIEL's answers the test backend then has (159940, 160542, 5485, 160538, 159938, 5622, 159937, 1459; it adds no other answer concept); 1710 Boolean; 159427 Coded with answers 703, 1138, 664; 164848 Coded with 1065, 1066, 1067; 159811 Coded with 1065, 1066, 1067; 160555 Date; 160034 "Died" (Misc, N/A).
@@ -298,6 +298,11 @@ A real site would need:
 - **For the lists AMPATH's app has** (due for retest, due for linkage, invalid results, counts by testing point): a backend report or module that works the S rules out for every client. This version has no lists; see below.
 
 ## Checks set aside
+
+None is set aside. One thing was wrong and has been corrected:
+
+- **Scenarios that change a setting** (12 with the link empty, 13 with another interval, 16). `checks/browser/support.ts` changed only a served file ending `config.json`; `check:module` serves the module's settings as `o4-module-site-settings.json`. It now changes either.
+
 
 ## What it leaves out
 

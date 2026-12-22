@@ -452,9 +452,9 @@ The backend's four existing services have no price and are never offered (P2).
 
 ## Checks set aside
 
-- **`4-payments.scenario.ts`, scenario 7 (a part payment): the row's items text "Consultation, Malaria rapid test ×2, Wound dressing".** The check makes Cash bill A through REST with all three lines in one `POST /billing/bill`. The backend renumbers `lineItemOrder` in an order of its own when a bill is made so (tried: four times the same input, three different orders; 2 of 4 runs of this check failed, 1 of 3 passed on a rerun), so the bill's lines come back in a different order and the row lists them in that order. The module shows lines in the order the backend keeps; its own `createBill` adds lines one at a time and keeps the order (scenario 2 passes). Left as written. A fix in the check would make the bill the same way.
+None is set aside. One was unsteady and has been corrected:
 
-Results of the last run on the Docker test backend: pure tests 268 of 268; browser tests 20 of 21 passed in a full run (the one above failing), no test skipped.
+- **`4-payments.scenario.ts`, scenario 7 (a part payment): the row's items text.** It expected "Consultation, Malaria rapid test ×2, Wound dressing" in that order, but the check makes the bill with all three lines in one `POST /billing/bill`, and the backend then renumbers `lineItemOrder` in an order of its own (tried: four times the same input, three different orders). The check now expects each item and no order. The order of lines added one at a time, as the module adds them, is still checked by scenario 2.
 
 ## What it leaves out
 

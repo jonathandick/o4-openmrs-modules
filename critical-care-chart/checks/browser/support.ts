@@ -11,7 +11,7 @@ import { ANSWERS } from '../clinical/expected.mts';
 export { expect, test };
 
 export const siteUrl = process.env['CCC_SITE_URL'] ?? 'http://localhost:4300/openmrs/spa/';
-/** The site's settings file for this module (the builder's try-it.sh serves test-backend/critical-care-chart/site-settings.json). */
+/** The site's settings file for this module (the builder's try-it.sh serves critical-care-chart/test-backend/site-settings.json). */
 export const settingsUrl = process.env['CCC_SETTINGS_URL'] ?? `${siteUrl}critical-care-chart.config.json`;
 const backendUrl = process.env['OPENMRS_URL'] ?? 'http://localhost:8080/openmrs';
 export const adminUser = process.env['OPENMRS_USER'] ?? 'admin';

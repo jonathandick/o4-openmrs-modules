@@ -10,7 +10,7 @@
 set -eu
 o4="${1:?give the folder of the O4 foundation checkout}"
 here="$(cd "$(dirname "$0")" && pwd)"
-test_backend="$here/../test-backend/critical-care-chart"
+test_backend="$here/test-backend"
 
 # 1. The test dictionary entries and the encounter type (safe to run again).
 node "$test_backend/set-up.mjs"

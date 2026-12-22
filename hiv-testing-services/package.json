@@ -9,6 +9,7 @@
   "main": "src/index.ts",
   "source": true,
   "o4Contract": 1,
+  "o4Check": {"setUp": "test-backend/set-up.mjs", "siteSettings": "test-backend/site-settings.json", "browserSettings": "checks/browser/playwright.config.ts"},
   "scripts": {
     "test": "vitest run"
   },

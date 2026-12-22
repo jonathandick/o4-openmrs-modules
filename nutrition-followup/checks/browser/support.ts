@@ -115,7 +115,7 @@ const concept = (name: string): string => {
  * build serves. Call before the page is loaded.
  */
 export async function withSettings(page: Page, change: (s: Settings) => Settings): Promise<void> {
-  await page.route(/config\.json(\?.*)?$/, async (route) => {
+  await page.route(/(config|settings)\.json(\?.*)?$/, async (route) => {
     const response = await route.fetch();
     let all: Record<string, unknown>;
     try {

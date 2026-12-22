@@ -54,7 +54,8 @@ test('16. The two tabs keep their own state; a reload starts on All activity wit
   await openTab(page, 'patient');
   await expect(patientBox(page), 'no patient chosen after a reload').toHaveAttribute('data-state', 'search');
   await expect(patientChosen(page)).toHaveCount(0);
-  await expectNoFilter(page, 'patient');
+  // Spec item 7: with no patient chosen the patient tab has no filters yet.
+  await expect(filter(page, 'user')).toHaveCount(0);
 });
 
 test('16. Each tab\'s own filters: a user chosen on All activity is not chosen on the patient tab', async ({ page }) => {

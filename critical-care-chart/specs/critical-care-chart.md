@@ -267,7 +267,7 @@ Fixed by this spec, as the Labour Care Guide's "Interface names" were. The build
 
 ## Test set-up
 
-As the Labour Care Guide's, in `test-backend/critical-care-chart/` (outside the module, because it calls the backend): `set-up.mjs`, `test-dictionary.json`, `site-settings.json`.
+As the Labour Care Guide's, in `critical-care-chart/test-backend/` (outside the module, because it calls the backend): `set-up.mjs`, `test-dictionary.json`, `site-settings.json`.
 
 - It adds, if not there: the encounter type "Critical care chart"; the CIEL concepts 162643 (with answers 160282, 162645, 162644, 159508), 160282, 162645, 162644, 159508, 165927, 165986, 161929, 170482 (id `33c24894-7dc0-4a07-939a-8a246f47e9cb`), 162735, 165893, 165989, 165990, 167152, 165936, 165998, each under its CIEL id with CIEL's name, datatype, units and limits and a SAME-AS mapping to its CIEL number; and the module's four own concepts (`respiratorySupport` with its seven CIEL answers, `peep`, `fluidInOther`, `fluidOutOther`), each with a fixed id of its own and the mapping named above. It looks before it makes, because a second make answers HTTP 500.
 - It uses as the test backend has them: CIEL 5087, 5085, 5086, 5242, 5092, 5088, 5089, and the encounter types "Admission" and "Discharge".
@@ -303,11 +303,9 @@ A real site would need:
 
 ## Checks set aside
 
-One, set aside by the builder on 18 Dec 2026. Nothing was edited in `checks/`.
+None is set aside. One was wrong and has been corrected:
 
-- **Scenario 19, "Another nurse"** (`checks/browser/5-panel-closing-and-another-nurse.scenario.ts`, line 117). The check records a heart rate of 77 at 09:00 and, as a second user, one of 79 at 09:20, then reads `values(page, 1, at('09:20'))` expecting one element with value 79. `values` returns every value in the **column** of that time, and by rule T1 and scenario 6 both are in the 09:00 column, so the locator finds two elements (77 and 79) and Playwright stops on its strict-mode rule. The module shows what the spec says: both values in the 09:00 column, earliest first, 79 with `data-time` of 09:20. Every earlier line of the scenario passes (the second user sees 77, the header's last entry names the first user, the second user's save works and the header names them). The fix is in the check: read the value by its time (`[data-time$="T09:20"]`) rather than by its column. It is red as written and is reported red.
-
-On this demonstration module, a check that is wrong or stuck may be corrected or set aside by the session that meets it; it is listed here with the scenario, what was wrong, and what was done. Results are still reported as they are.
+- **Scenario 19, "Another nurse"** (`checks/browser/5-panel-closing-and-another-nurse.scenario.ts`). It read the 09:20 value by its column and expected one element, but by rule T1 the 09:00 reading is in the same column. It now picks the element whose `data-time` ends `T09:20`.
 
 ## Built: what the builder states
 

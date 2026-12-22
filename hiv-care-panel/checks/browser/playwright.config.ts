@@ -1,5 +1,6 @@
 // The module's browser scenarios, on a site built with this module, against the Docker test
 // backend of the O4 foundation (never the public dev3 server). See ../README.md for how to run.
+import './under-check-module.ts';
 import { defineConfig, devices } from '@playwright/test';
 import { timezoneId } from './support.ts';
 
@@ -20,6 +21,8 @@ export default defineConfig({
     timezoneId,
     locale: 'en-GB',
     trace: 'off',
+    // These checks log in themselves, as a person does, so they start with no session (check:module would give one).
+    storageState: { cookies: [], origins: [] },
     actionTimeout: 15_000,
     navigationTimeout: 60_000,
     serviceWorkers: 'block',

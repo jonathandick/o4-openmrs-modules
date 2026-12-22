@@ -48,9 +48,9 @@ export const grouped = (n: number): RegExp => {
 function settingsFile(): string {
   if (process.env['HCP_SETTINGS']) return process.env['HCP_SETTINGS'];
   for (let dir = process.cwd(); ; dir = dirname(dir)) {
-    const f = join(dir, 'test-backend', 'hiv-care-panel', 'site-settings.json');
+    const f = join(dir, 'hiv-care-panel', 'test-backend', 'site-settings.json');
     if (existsSync(f)) return f;
-    if (dirname(dir) === dir) throw new Error('test-backend/hiv-care-panel/site-settings.json not found; set HCP_SETTINGS');
+    if (dirname(dir) === dir) throw new Error('hiv-care-panel/test-backend/site-settings.json not found; set HCP_SETTINGS');
   }
 }
 
@@ -61,7 +61,7 @@ export interface Settings {
   appointmentServices: string[];
 }
 
-/** The module's settings from `test-backend/hiv-care-panel/site-settings.json`. */
+/** The module's settings from `hiv-care-panel/test-backend/site-settings.json`. */
 export function settings(): Settings {
   const all = JSON.parse(readFileSync(settingsFile(), 'utf8')) as Record<string, unknown>;
   return (all[moduleName] ?? all) as Settings;
@@ -73,7 +73,7 @@ export function settings(): Settings {
  * them changed, so the same build serves. Call before the page is loaded.
  */
 export async function withSettings(page: Page, change: (s: Settings) => Settings): Promise<void> {
-  await page.route(/config\.json(\?.*)?$/, async (route) => {
+  await page.route(/(config|settings)\.json(\?.*)?$/, async (route) => {
     const response = await route.fetch();
     let all: Record<string, unknown>;
     try {
@@ -240,15 +240,19 @@ export async function encounter(api: APIRequestContext, p: Patient, date: string
 }
 
 /** An active drug order for a drug concept, begun on a day, in an encounter dated on or before it. */
-export async function drugOrder(api: APIRequestContext, p: Patient, enc: Uuid, concept: string, date: string): Promise<Uuid> {
+// `inpatient`: the backend refuses a second active order of one drug in one care setting.
+export async function drugOrder(api: APIRequestContext, p: Patient, enc: Uuid, concept: string, date: string, inpatient = false): Promise<Uuid> {
   const c = await orderContext(api);
+  const careSetting = inpatient
+    ? (await get<Results<Named>>(api, 'caresetting?v=default')).results.find((s) => /inpatient/i.test(s.display))?.uuid
+    : c.careSetting;
   return post<Uuid>(api, 'order', {
     type: 'drugorder',
     action: 'NEW',
     patient: p.uuid,
     concept,
     encounter: enc.uuid,
-    careSetting: c.careSetting,
+    careSetting,
     orderer: c.orderer,
     dateActivated: at(date, '00:05'),
     dosingType: 'org.openmrs.FreeTextDosingInstructions',

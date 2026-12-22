@@ -2,17 +2,17 @@
 // Makes made-up patients in a TEST backend, one for each state of the HIV care panel's mockups, so
 // that the page can be looked at by hand and photographed. Test data only. Run after set-up.mjs:
 //
-//   node test-backend/hiv-care-panel/seed-demo.mjs [out.json]
+//   node hiv-care-panel/test-backend/seed-demo.mjs [out.json]
 //
 // Every patient is new each run (names carry "(made up)"); it prints the patients' ids as JSON, and
 // writes them to out.json if a path is given. Nothing is written but patients, visits-free
 // encounters, observations, drug orders, enrolments and one appointment, all through REST.
 import { writeFileSync } from 'node:fs';
 
-const backend = process.env.OPENMRS_BACKEND ?? 'http://localhost:8080';
-const rest = `${backend}/openmrs/ws/rest/v1`;
+const backend = process.env.O4_BACKEND_URL ?? process.env.OPENMRS_BACKEND ?? 'http://localhost:8080';
+const rest = `${backend.replace(/\/+$/, '').replace(/\/openmrs$/, '')}/openmrs/ws/rest/v1`;
 const headers = {
-  Authorization: `Basic ${Buffer.from(`${process.env.OPENMRS_USER ?? 'admin'}:${process.env.OPENMRS_PASSWORD ?? 'Admin123'}`).toString('base64')}`,
+  Authorization: `Basic ${Buffer.from(`${process.env.O4_BACKEND_USER ?? process.env.OPENMRS_USER ?? 'admin'}:${process.env.O4_BACKEND_PASSWORD ?? process.env.OPENMRS_PASSWORD ?? 'Admin123'}`).toString('base64')}`,
   'Content-Type': 'application/json',
   Accept: 'application/json',
 };

@@ -422,7 +422,9 @@ Under amendment 1, in the module's own `test-backend/` folder:
 
 ## Checks set aside
 
-- **`checks/browser/1-entries.scenario.ts`, "the app menu holds "Dispensing", which opens the page on To dispense with its period" (scenario 1, first test).** Left as written; it fails (run on 19 Dec 2026). The reference site the checks run against also builds O3's own dispensing app (`@openmrs/esm-dispensing-app`), whose app-menu link is also named "Dispensing" and opens `/openmrs/spa/dispensing`. The check clicks the first link of that name, which is O3's, and then expects `/openmrs/spa/pharmacy-dispensing`. The module's own link is in the menu with `href` `/openmrs/spa/pharmacy-dispensing` (read in the browser), and the module's page opens when it is used, as every other browser scenario shows by address. The spec says the path is not `dispensing` so that a site can hold both; the check does not allow for the two links.
+None is set aside. One was wrong and has been corrected:
+
+- **`checks/browser/1-entries.scenario.ts`, scenario 1's first test.** O3's own dispensing app, built into the same site, has an app-menu link also named "Dispensing", and the check clicked that one. Its helper `appMenuLink` (`checks/browser/support.ts`) now leaves out the link to `/openmrs/spa/dispensing`.
 
 ## What it leaves out
 
