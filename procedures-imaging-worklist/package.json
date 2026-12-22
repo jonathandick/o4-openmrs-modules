@@ -10,7 +10,7 @@
   "source": true,
   "o4Contract": 1,
   "o4Mocked": "Every procedure and imaging order and its result is made up inside the module.",
-  "o4Check": {"siteSettings": "test-backend/site-settings.json", "browserSettings": "checks/browser/playwright.config.ts"},
+  "o4Check": {"browserSettings": "checks/browser/playwright.config.ts"},
   "scripts": {
     "test": "node --test src/clinical/*.test.ts src/data/*.test.ts"
   },

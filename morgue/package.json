@@ -10,7 +10,7 @@
   "source": true,
   "o4Contract": 1,
   "o4Mocked": "Every mortuary record is made up inside the module; only the death is read from the backend.",
-  "o4Check": {"siteSettings": "test-backend/site-settings.json", "browserSettings": "checks/browser/playwright.config.ts"},
+  "o4Check": {"browserSettings": "checks/browser/playwright.config.ts"},
   "scripts": {
     "test": "vitest run"
   },
