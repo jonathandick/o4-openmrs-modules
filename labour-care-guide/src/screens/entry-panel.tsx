@@ -201,7 +201,9 @@ function EntryForm({
     return kind === 'coded' || kind === 'never';
   };
   /** The value of a field: a number, a code, nothing (left empty) or a refusal. */
-  const read = (key: string) => {
+  const read = (
+    key: string,
+  ): ReturnType<typeof readNumber> | { value: string } => {
     const text = typed[key] ?? '';
     if (isCoded(key)) return text === '' ? ({ empty: true } as const) : ({ value: text } as const);
     return readNumber(key, text);

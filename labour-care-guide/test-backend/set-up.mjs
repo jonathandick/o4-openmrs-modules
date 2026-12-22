@@ -3,19 +3,24 @@
 // needs, through the backend's ordinary REST API. Test data only: no backend code is changed, and
 // a real site points the module's settings at its own dictionary instead.
 //
-//   node test-backend/labour-care-guide/set-up.mjs
+//   node labour-care-guide/test-backend/set-up.mjs
 //
 // Safe to run twice: each entry has a fixed id (test-dictionary.json, beside this file); one that is
 // already there is left as it is. The settings that name these ids for a test site are in
 // site-settings.json, beside this file.
 //
-// Environment: OPENMRS_BACKEND (default http://localhost:8080), OPENMRS_USER (default admin),
-// OPENMRS_PASSWORD (default Admin123, the test backend's published password).
+// Environment: OPENMRS_BACKEND or O4_BACKEND_URL (default http://localhost:8080; with or without
+// /openmrs at its end), OPENMRS_USER or O4_BACKEND_USER (default admin), OPENMRS_PASSWORD or
+// O4_BACKEND_PASSWORD (default Admin123, the test backend's published password).
 import { readFileSync } from 'node:fs';
 
-const backend = process.env.OPENMRS_BACKEND ?? 'http://localhost:8080';
-const user = process.env.OPENMRS_USER ?? 'admin';
-const password = process.env.OPENMRS_PASSWORD ?? 'Admin123';
+const backend = (
+  process.env.OPENMRS_BACKEND ??
+  process.env.O4_BACKEND_URL ??
+  'http://localhost:8080'
+).replace(/\/(openmrs\/?)?$/, '');
+const user = process.env.OPENMRS_USER ?? process.env.O4_BACKEND_USER ?? 'admin';
+const password = process.env.OPENMRS_PASSWORD ?? process.env.O4_BACKEND_PASSWORD ?? 'Admin123';
 const rest = `${backend}/openmrs/ws/rest/v1`;
 const headers = {
   Authorization: `Basic ${Buffer.from(`${user}:${password}`).toString('base64')}`,
