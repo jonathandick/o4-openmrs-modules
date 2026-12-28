@@ -14,8 +14,13 @@
 // its own and no mapping. It adds no patient, encounter or observation. The settings that name
 // these ids for a test site are in site-settings.json, beside this file.
 //
+// The one patient it adds, and that patient's record, are the in O3 check's (made up), at the end of
+// this file.
+//
 // Environment: O4_BACKEND_URL (default http://localhost:8080; with or without /openmrs at its end), O4_BACKEND_USER (default admin),
 // O4_BACKEND_PASSWORD (default Admin123, the test backend's published password).
+import { readFileSync } from 'node:fs';
+
 const backend = process.env.O4_BACKEND_URL ?? process.env.OPENMRS_BACKEND ?? 'http://localhost:8080';
 const user = process.env.O4_BACKEND_USER ?? process.env.OPENMRS_USER ?? 'admin';
 const password = process.env.O4_BACKEND_PASSWORD ?? process.env.OPENMRS_PASSWORD ?? 'Admin123';
@@ -168,3 +173,74 @@ for (const c of concepts) {
   console.log(`added concept: ${c.name} (${c.own ? "this module's own" : `CIEL ${c.ciel}`})`);
 }
 console.log(`Nutrition follow-up test dictionary: ${added} concepts added, ${alreadyThere} already there.`);
+
+// ---- The made-up patient of the in O3 check, with a record (o4Check.inO3.patient) ----
+// Made-up data only, saved through the same REST calls the module's browser scenarios use. Safe to
+// run twice: the patient is looked for by name, and the record is made only when it is not there.
+async function oneNamed(resource, name) {
+  const found = await get(`/${resource}?v=custom:(uuid,display)&limit=100`);
+  const one = found.results.find((entry) => entry.display === name);
+  if (one === undefined) throw new Error(`The backend has no ${resource} called "${name}"`);
+  return one.uuid;
+}
+async function locationNamed(name) {
+  const found = await get(`/location?q=${encodeURIComponent(name)}&v=custom:(uuid,display)`);
+  const one = found.results.find((entry) => entry.display === name);
+  if (one === undefined) throw new Error(`The backend has no location called "${name}"`);
+  return one.uuid;
+}
+async function madeUpPatient(givenName, familyName, gender, birthdate) {
+  const found = await get(
+    `/patient?q=${encodeURIComponent(`${givenName} ${familyName}`)}&v=custom:(uuid,person:(display))`,
+  );
+  const same = found.results.find((one) => one.person.display === `${givenName} ${familyName}`);
+  if (same !== undefined) return same.uuid;
+  const identifierType = await oneNamed('patientidentifiertype', 'OpenMRS ID');
+  const sources = await get('/idgen/identifiersource?v=full');
+  const source = sources.results.find(
+    (one) => one.identifierType.uuid === identifierType && one.retired !== true,
+  );
+  if (source === undefined) throw new Error('The backend has no source of "OpenMRS ID"');
+  const { identifier } = await post(`/idgen/identifiersource/${source.uuid}/identifier`, {});
+  const made = await post('/patient', {
+    person: { gender, birthdate, names: [{ givenName, familyName }] },
+    identifiers: [
+      { identifier, identifierType, location: await locationNamed('Outpatient Clinic'), preferred: true },
+    ],
+  });
+  return made.uuid;
+}
+/** A time of the backend's past, this many minutes ago. */
+const minutesAgo = (minutes) => new Date(Date.now() - minutes * 60_000).toISOString();
+
+// An admission to the feeding programme, two weeks ago, with a height of 73.4 cm.
+{
+  const settings = JSON.parse(readFileSync(new URL('./site-settings.json', import.meta.url), 'utf8'))[
+    '@o4-modules/nutrition-followup'
+  ];
+  const c = settings.concepts;
+  const born = new Date(Date.now() - 540 * 86_400_000).toISOString().slice(0, 10);
+  const patient = await madeUpPatient('Zuri', 'Madeupnutrition', 'F', born);
+  const made = await get(
+    `/encounter?patient=${patient}&encounterType=${settings.admissionEncounterTypeUuid}&v=custom:(uuid)`,
+  );
+  if (made.results.length === 0) {
+    const at = minutesAgo(14 * 24 * 60);
+    const obs = [
+      [c.weight, 6.7],
+      [c.height, 73.4],
+      [c.muac, 10.8],
+      [c.oedema, c.no],
+      [c.appetiteTest, c.yes],
+      [c.complications, c.no],
+      [c.rutfSachets, 20],
+    ].map(([concept, value]) => ({ concept, value, person: patient, obsDatetime: at }));
+    await post('/encounter', {
+      patient,
+      encounterType: settings.admissionEncounterTypeUuid,
+      encounterDatetime: at,
+      location: await locationNamed('Outpatient Clinic'),
+      obs,
+    });
+  }
+}

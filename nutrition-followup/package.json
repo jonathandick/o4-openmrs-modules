@@ -14,10 +14,14 @@
     "siteSettings": "test-backend/site-settings.json",
     "browserSettings": "checks/browser/playwright.config.ts",
     "inO3": {
+      "patient": {
+        "name": "Zuri Madeupnutrition",
+        "because": "The programme is for a young child, and the set-up admits this made-up one to it."
+      },
       "pieces": {
         "nutrition-followup-page": {
           "shows": [
-            "Visits"
+            "73.4 cm"
           ]
         }
       }
