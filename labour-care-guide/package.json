@@ -15,13 +15,13 @@
     "browserSettings": "checks/browser/playwright.config.ts",
     "inO3": {
       "patient": {
-        "name": "Mary Smith",
-        "because": "The labour care record is offered only for a patient recorded as female."
+        "name": "Comfort Madeuplabour",
+        "because": "The labour care record is offered only for a patient recorded as female, and the set-up gives this made-up one a record."
       },
       "pieces": {
         "labour-care-record": {
           "shows": [
-            "This patient has no active visit."
+            "Made-up risk factor for the in O3 check"
           ]
         }
       }
