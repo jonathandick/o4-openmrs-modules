@@ -14,6 +14,10 @@
     "siteSettings": "test-backend/site-settings.json",
     "browserSettings": "checks/browser/playwright.config.ts",
     "inO3": {
+      "patient": {
+        "name": "Naomi Madeupmentalhealth",
+        "because": "The set-up records one session for this made-up patient."
+      },
       "workspaces": {
         "mental-health-followup-session": {
           "handed": {
@@ -43,7 +47,7 @@
       "pieces": {
         "mental-health-followup-page": {
           "shows": [
-            "Sessions"
+            "Made-up plan for the in O3 check"
           ]
         }
       }
