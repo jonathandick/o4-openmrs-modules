@@ -10,13 +10,18 @@
   "source": true,
   "o4Contract": 1,
   "o4Check": {
+    "setUp": "test-backend/set-up.mjs",
     "browserSettings": "checks/browser/playwright.config.ts",
     "inO3": {
+      "patient": {
+        "name": "Lydia Madeupdispensing",
+        "because": "The set-up gives this made-up patient a drug order."
+      },
       "pieces": {
         "pharmacy-dispensing-chart-page": {
           "shows": [
-            "Orders",
-            "Record of dispensing"
+            "Amoxicillin 500mg",
+            "37 Tablet"
           ]
         }
       }
