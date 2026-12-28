@@ -9,7 +9,167 @@
   "main": "src/index.ts",
   "source": true,
   "o4Contract": 1,
-  "o4Check": {"setUp": "test-backend/set-up.mjs", "siteSettings": "test-backend/site-settings.json", "browserSettings": "checks/browser/playwright.config.ts"},
+  "o4Check": {
+    "setUp": "test-backend/set-up.mjs",
+    "siteSettings": "test-backend/site-settings.json",
+    "browserSettings": "checks/browser/playwright.config.ts",
+    "inO3": {
+      "workspaces": {
+        "oncology-status-diagnosis": {
+          "handed": {
+            "enrolmentId": "made-up-enrolment",
+            "recorded": null,
+            "recordedStatus": null,
+            "plan": null,
+            "course": {
+              "rows": [],
+              "given": 0,
+              "planned": 0,
+              "last": null,
+              "complete": false,
+              "moreThanPlanned": false,
+              "next": null
+            },
+            "diagnoses": [
+              {
+                "uuid": "made-up-diagnosis",
+                "name": "Made-up diagnosis"
+              }
+            ],
+            "deferralReasons": [],
+            "settings": {
+              "concepts": {
+                "otherReason": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              }
+            }
+          },
+          "shows": [
+            "Made-up diagnosis"
+          ]
+        },
+        "oncology-status-plan": {
+          "handed": {
+            "enrolmentId": "made-up-enrolment",
+            "recorded": null,
+            "recordedStatus": null,
+            "plan": {
+              "id": "made-up-plan",
+              "at": "2026-01-05T09:00",
+              "name": "Made-up plan",
+              "intent": "curative",
+              "cycles": 6,
+              "lengthDays": 21,
+              "by": null
+            },
+            "course": {
+              "rows": [],
+              "given": 2,
+              "planned": 6,
+              "last": "2026-02-16",
+              "complete": false,
+              "moreThanPlanned": false,
+              "next": {
+                "number": 3,
+                "due": "2026-03-09",
+                "dueState": null,
+                "daysLate": null,
+                "deferral": null
+              }
+            },
+            "diagnoses": [],
+            "deferralReasons": [],
+            "settings": {
+              "concepts": {
+                "otherReason": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              }
+            }
+          },
+          "shows": [
+            "This replaces Made-up plan (2 of 6 cycles given)."
+          ]
+        },
+        "oncology-status-cycle": {
+          "handed": {
+            "enrolmentId": "made-up-enrolment",
+            "recorded": null,
+            "recordedStatus": null,
+            "plan": {
+              "id": "made-up-plan",
+              "at": "2026-01-05T09:00",
+              "name": "Made-up plan",
+              "intent": "curative",
+              "cycles": 6,
+              "lengthDays": 21,
+              "by": null
+            },
+            "course": {
+              "rows": [],
+              "given": 2,
+              "planned": 6,
+              "last": "2026-02-16",
+              "complete": false,
+              "moreThanPlanned": false,
+              "next": {
+                "number": 3,
+                "due": "2026-03-09",
+                "dueState": null,
+                "daysLate": null,
+                "deferral": null
+              }
+            },
+            "diagnoses": [],
+            "deferralReasons": [],
+            "settings": {
+              "concepts": {
+                "otherReason": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              }
+            }
+          },
+          "shows": [
+            "Cycle 3 of 6 · Made-up plan"
+          ]
+        },
+        "oncology-status-status": {
+          "handed": {
+            "enrolmentId": "made-up-enrolment",
+            "recorded": {
+              "status": "onTreatment",
+              "start": "2026-01-05",
+              "end": null
+            },
+            "recordedStatus": "onTreatment",
+            "plan": null,
+            "course": {
+              "rows": [],
+              "given": 0,
+              "planned": 0,
+              "last": null,
+              "complete": false,
+              "moreThanPlanned": false,
+              "next": null
+            },
+            "diagnoses": [],
+            "deferralReasons": [],
+            "settings": {
+              "concepts": {
+                "otherReason": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              }
+            }
+          },
+          "shows": [
+            "Recorded: On treatment since 5 Jan 2026"
+          ]
+        }
+      },
+      "pieces": {
+        "oncology-status-page": {
+          "shows": [
+            "This patient is not in the oncology programme."
+          ]
+        }
+      }
+    }
+  },
   "scripts": {
     "test": "vitest run"
   },

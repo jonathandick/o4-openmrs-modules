@@ -10,7 +10,18 @@
   "source": true,
   "o4Contract": 1,
   "o4Mocked": "Every theatre booking is made up inside the module.",
-  "o4Check": {"browserSettings": "checks/browser/playwright.config.ts"},
+  "o4Check": {
+    "browserSettings": "checks/browser/playwright.config.ts",
+    "inO3": {
+      "pieces": {
+        "theatre-scheduling-chart-page": {
+          "shows": [
+            "No theatre booking for this patient."
+          ]
+        }
+      }
+    }
+  },
   "scripts": {
     "test": "vitest run"
   },
