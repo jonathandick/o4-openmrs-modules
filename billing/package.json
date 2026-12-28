@@ -13,10 +13,14 @@
     "setUp": "test-backend/set-up.mjs",
     "browserSettings": "checks/browser/playwright.config.ts",
     "inO3": {
+      "patient": {
+        "name": "Stella Madeupbilling",
+        "because": "The set-up raises one bill for this made-up patient."
+      },
       "pieces": {
         "billing-chart-page": {
           "shows": [
-            "Balance owing"
+            "Wound dressing ×3"
           ]
         }
       }
