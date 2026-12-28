@@ -14,10 +14,14 @@
     "siteSettings": "test-backend/site-settings.json",
     "browserSettings": "checks/browser/playwright.config.ts",
     "inO3": {
+      "patient": {
+        "name": "Rhoda Madeupcritical",
+        "because": "The set-up gives this made-up patient an admission and a chart holding a weight."
+      },
       "pieces": {
         "critical-care-chart-record": {
           "shows": [
-            "This patient has no active visit."
+            "83.7 kg"
           ]
         }
       }
