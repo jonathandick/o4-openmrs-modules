@@ -14,6 +14,10 @@
     "siteSettings": "test-backend/site-settings.json",
     "browserSettings": "checks/browser/playwright.config.ts",
     "inO3": {
+      "patient": {
+        "name": "Miriam Madeuponcology",
+        "because": "The set-up enrols this made-up patient in the oncology programme and records a treatment plan."
+      },
       "workspaces": {
         "oncology-status-diagnosis": {
           "handed": {
@@ -164,7 +168,7 @@
       "pieces": {
         "oncology-status-page": {
           "shows": [
-            "This patient is not in the oncology programme."
+            "Made-up plan for the in O3 check"
           ]
         }
       }
