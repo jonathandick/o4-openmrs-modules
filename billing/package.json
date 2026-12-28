@@ -9,7 +9,19 @@
   "main": "src/index.ts",
   "source": true,
   "o4Contract": 1,
-  "o4Check": {"setUp": "test-backend/set-up.mjs", "browserSettings": "checks/browser/playwright.config.ts"},
+  "o4Check": {
+    "setUp": "test-backend/set-up.mjs",
+    "browserSettings": "checks/browser/playwright.config.ts",
+    "inO3": {
+      "pieces": {
+        "billing-chart-page": {
+          "shows": [
+            "Balance owing"
+          ]
+        }
+      }
+    }
+  },
   "scripts": {
     "test": "vitest run"
   },

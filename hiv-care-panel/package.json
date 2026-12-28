@@ -9,7 +9,31 @@
   "main": "src/index.ts",
   "source": true,
   "o4Contract": 1,
-  "o4Check": {"setUp": "test-backend/set-up.mjs", "siteSettings": "test-backend/site-settings.json", "browserSettings": "checks/browser/playwright.config.ts"},
+  "o4Check": {
+    "setUp": "test-backend/set-up.mjs",
+    "siteSettings": "test-backend/site-settings.json",
+    "browserSettings": "checks/browser/playwright.config.ts",
+    "inO3": {
+      "workspaces": {
+        "hiv-care-panel-discontinue": {
+          "handed": {
+            "enrolmentId": "made-up-enrolment",
+            "enrolled": "2026-01-05"
+          },
+          "shows": [
+            "Date discontinued"
+          ]
+        }
+      },
+      "pieces": {
+        "hiv-care-panel-page": {
+          "shows": [
+            "Latest viral load"
+          ]
+        }
+      }
+    }
+  },
   "scripts": {
     "test": "node --test src/clinical/*.test.ts"
   },

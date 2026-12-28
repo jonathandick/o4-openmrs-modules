@@ -9,7 +9,43 @@
   "main": "src/index.ts",
   "source": true,
   "o4Contract": 1,
-  "o4Check": {"setUp": "test-backend/set-up.mjs", "siteSettings": "test-backend/site-settings.json", "browserSettings": "checks/browser/playwright.config.ts"},
+  "o4Check": {
+    "setUp": "test-backend/set-up.mjs",
+    "siteSettings": "test-backend/site-settings.json",
+    "browserSettings": "checks/browser/playwright.config.ts",
+    "inO3": {
+      "workspaces": {
+        "family-and-contacts-add": {
+          "handed": {
+            "current": []
+          },
+          "shows": [
+            "Search by name or identifier"
+          ],
+          "otherPatients": "Once two or more characters are typed into its search, it reads other patients' names, sex, ages and identifiers, so that one of them can be added as this patient's contact."
+        },
+        "family-and-contacts-end": {
+          "handed": {
+            "relationshipId": "made-up-relationship",
+            "name": "Made-up contact",
+            "label": "Partner",
+            "startDate": "2026-01-05"
+          },
+          "shows": [
+            "Made-up contact"
+          ]
+        }
+      },
+      "pieces": {
+        "family-and-contacts-page": {
+          "shows": [
+            "Add a contact",
+            "Current"
+          ]
+        }
+      }
+    }
+  },
   "scripts": {
     "test": "vitest run"
   },
