@@ -163,7 +163,6 @@ async function madeUpPatient(givenName, familyName, gender, birthdate) {
       { identifier, identifierType, location: await locationNamed('Outpatient Clinic'), preferred: true },
     ],
   });
-  console.log(`made the made-up patient ${givenName} ${familyName}`);
   return made.uuid;
 }
 /** A time of the backend's past, this many minutes ago. */
@@ -197,6 +196,5 @@ const minutesAgo = (minutes) => new Date(Date.now() - minutes * 60_000).toISOStr
     await encounter(settings.encounterTypeUuid, 180, [
       { concept: settings.concepts.weight, value: 83.7, obsDatetime: minutesAgo(180) },
     ]);
-    console.log('made the made-up chart: an admission and a weight of 83.7 kg');
   }
 }
