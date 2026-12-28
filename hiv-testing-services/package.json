@@ -14,6 +14,10 @@
     "siteSettings": "test-backend/site-settings.json",
     "browserSettings": "checks/browser/playwright.config.ts",
     "inO3": {
+      "patient": {
+        "name": "Peris Madeuphivtest",
+        "because": "The set-up records one HIV test for this made-up patient."
+      },
       "workspaces": {
         "hiv-testing-services-record-linkage": {
           "handed": {
@@ -29,8 +33,7 @@
       "pieces": {
         "hiv-testing-services-page": {
           "shows": [
-            "Record a test",
-            "Tests"
+            "Last test negative 4 Mar 2025."
           ]
         }
       }
