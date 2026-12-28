@@ -14,6 +14,10 @@
     "siteSettings": "test-backend/site-settings.json",
     "browserSettings": "checks/browser/playwright.config.ts",
     "inO3": {
+      "patient": {
+        "name": "Esther Madeupfamily",
+        "because": "The set-up records a made-up partner for this made-up patient."
+      },
       "workspaces": {
         "family-and-contacts-add": {
           "handed": {
@@ -39,8 +43,7 @@
       "pieces": {
         "family-and-contacts-page": {
           "shows": [
-            "Add a contact",
-            "Current"
+            "Daudi Madeupcontact"
           ]
         }
       }
