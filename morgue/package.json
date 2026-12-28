@@ -11,13 +11,17 @@
   "o4Contract": 1,
   "o4Mocked": "Every mortuary record is made up inside the module; only the death is read from the backend.",
   "o4Check": {
+    "setUp": "test-backend/set-up.mjs",
     "browserSettings": "checks/browser/playwright.config.ts",
     "inO3": {
+      "patient": {
+        "name": "Naomi Madeupmorgue",
+        "because": "The set-up records the death of this made-up patient, with a made-up cause."
+      },
       "pieces": {
         "morgue-chart-page": {
           "shows": [
-            "The death, as recorded",
-            "The mortuary record"
+            "Made-up cause of death for the in O3 check"
           ]
         }
       }
