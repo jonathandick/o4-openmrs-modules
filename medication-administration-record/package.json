@@ -9,7 +9,49 @@
   "main": "src/index.ts",
   "source": true,
   "o4Contract": 1,
-  "o4Check": {"setUp": "test-backend/set-up.mjs", "siteSettings": "test-backend/site-settings.json", "browserSettings": "checks/browser/playwright.config.ts"},
+  "o4Check": {
+    "setUp": "test-backend/set-up.mjs",
+    "siteSettings": "test-backend/site-settings.json",
+    "browserSettings": "checks/browser/playwright.config.ts",
+    "inO3": {
+      "workspaces": {
+        "medication-administration-record-dose": {
+          "handed": {
+            "orderId": "made-up-order",
+            "due": "2026-01-05T08:00",
+            "order": {
+              "id": "made-up-order",
+              "name": "Made-up paracetamol",
+              "dose": 500,
+              "doseUnit": "mg",
+              "route": "Oral",
+              "frequency": "Twice daily",
+              "perDay": 2,
+              "asNeeded": false,
+              "asNeededCondition": null,
+              "instructions": null,
+              "start": "2026-01-05T08:00",
+              "end": null,
+              "discontinue": false
+            },
+            "notGivenReasons": [],
+            "heldReasons": []
+          },
+          "shows": [
+            "Made-up paracetamol",
+            "500 mg"
+          ]
+        }
+      },
+      "pieces": {
+        "medication-administration-record-page": {
+          "shows": [
+            "Previous day"
+          ]
+        }
+      }
+    }
+  },
   "scripts": {
     "test": "vitest run"
   },

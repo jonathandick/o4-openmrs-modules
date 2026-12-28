@@ -9,7 +9,46 @@
   "main": "src/index.ts",
   "source": true,
   "o4Contract": 1,
-  "o4Check": {"setUp": "test-backend/set-up.mjs", "siteSettings": "test-backend/site-settings.json", "browserSettings": "checks/browser/playwright.config.ts"},
+  "o4Check": {
+    "setUp": "test-backend/set-up.mjs",
+    "siteSettings": "test-backend/site-settings.json",
+    "browserSettings": "checks/browser/playwright.config.ts",
+    "inO3": {
+      "workspaces": {
+        "mental-health-followup-session": {
+          "handed": {
+            "kind": "followUp",
+            "notBefore": "2026-01-05"
+          },
+          "shows": [
+            "Record a session"
+          ]
+        },
+        "mental-health-followup-close": {
+          "handed": {
+            "notBefore": "2026-01-12",
+            "start": "2026-01-05",
+            "sessions": 2,
+            "baselineScore": 15,
+            "latestScore": 8,
+            "cgiS": null,
+            "cgiI": null
+          },
+          "shows": [
+            "Episode started 5 Jan 2026, 2 sessions",
+            "PHQ-9: baseline 15, latest 8"
+          ]
+        }
+      },
+      "pieces": {
+        "mental-health-followup-page": {
+          "shows": [
+            "Sessions"
+          ]
+        }
+      }
+    }
+  },
   "scripts": {
     "test": "vitest run"
   },

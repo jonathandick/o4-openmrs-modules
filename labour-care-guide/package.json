@@ -9,7 +9,24 @@
   "main": "src/index.ts",
   "source": true,
   "o4Contract": 1,
-  "o4Check": {"setUp": "test-backend/set-up.mjs", "siteSettings": "test-backend/site-settings.json", "browserSettings": "checks/browser/playwright.config.ts"},
+  "o4Check": {
+    "setUp": "test-backend/set-up.mjs",
+    "siteSettings": "test-backend/site-settings.json",
+    "browserSettings": "checks/browser/playwright.config.ts",
+    "inO3": {
+      "patient": {
+        "name": "Mary Smith",
+        "because": "The labour care record is offered only for a patient recorded as female."
+      },
+      "pieces": {
+        "labour-care-record": {
+          "shows": [
+            "This patient has no active visit."
+          ]
+        }
+      }
+    }
+  },
   "scripts": {
     "test": "node --test src/clinical/*.test.ts"
   },

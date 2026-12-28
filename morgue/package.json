@@ -10,7 +10,19 @@
   "source": true,
   "o4Contract": 1,
   "o4Mocked": "Every mortuary record is made up inside the module; only the death is read from the backend.",
-  "o4Check": {"browserSettings": "checks/browser/playwright.config.ts"},
+  "o4Check": {
+    "browserSettings": "checks/browser/playwright.config.ts",
+    "inO3": {
+      "pieces": {
+        "morgue-chart-page": {
+          "shows": [
+            "The death, as recorded",
+            "The mortuary record"
+          ]
+        }
+      }
+    }
+  },
   "scripts": {
     "test": "vitest run"
   },
