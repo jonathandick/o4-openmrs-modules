@@ -14,6 +14,10 @@
     "siteSettings": "test-backend/site-settings.json",
     "browserSettings": "checks/browser/playwright.config.ts",
     "inO3": {
+      "patient": {
+        "name": "Joyce Madeupmedication",
+        "because": "The set-up gives this made-up patient an inpatient drug order."
+      },
       "workspaces": {
         "medication-administration-record-dose": {
           "handed": {
@@ -46,7 +50,7 @@
       "pieces": {
         "medication-administration-record-page": {
           "shows": [
-            "Previous day"
+            "Made-up instructions for the in O3 check"
           ]
         }
       }
